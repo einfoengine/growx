@@ -85,14 +85,14 @@ export default function FulfillmentReasons({ moduleTitle }: { moduleTitle?: stri
       id="gw-mod-fulfillment-reasons"
       data-nav-theme="dark" data-dark-surface
       // Deep Pine, the brand's dark green — the one green section on home.
-      className="relative isolate overflow-clip bg-[#07533a] text-background"
+      className="relative isolate overflow-clip bg-[#011d38] text-background"
     >
       {/* Living backdrop: three oversized aurora blobs drifting on their own
           clocks over the Deep Pine, so the cards always have motion behind them. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="animate-aurora absolute -top-32 left-[12%] h-96 w-120 rounded-full bg-brand/25 blur-[110px]" />
-        <div className="animate-aurora absolute right-[8%] top-1/4 h-80 w-96 rounded-full bg-[#6ee7b7]/15 blur-[120px] [animation-delay:-9s] [animation-duration:26s]" />
-        <div className="animate-aurora absolute -bottom-24 left-1/3 h-96 w-140 rounded-full bg-[#022c22]/60 blur-[130px] [animation-delay:-16s] [animation-duration:32s]" />
+        <div className="animate-aurora absolute right-[8%] top-1/4 h-80 w-96 rounded-full bg-[#93c5fd]/15 blur-[120px] [animation-delay:-9s] [animation-duration:26s]" />
+        <div className="animate-aurora absolute -bottom-24 left-1/3 h-96 w-140 rounded-full bg-[#03101d]/60 blur-[130px] [animation-delay:-16s] [animation-duration:32s]" />
       </div>
       <div
         aria-hidden="true"
@@ -156,7 +156,7 @@ export default function FulfillmentReasons({ moduleTitle }: { moduleTitle?: stri
                           whileInView={{ scaleX: 1 }}
                           viewport={{ once: false, margin: "-80px" }}
                           transition={{ delay: 0.55, duration: 0.4, ease: "easeInOut" }}
-                          className="absolute inset-x-0 top-1/2 h-0.5 origin-left bg-[#d1fae5]/80"
+                          className="absolute inset-x-0 top-1/2 h-0.5 origin-left bg-[#dbeafe]/80"
                         />
                       </span>
                     </p>
@@ -195,7 +195,7 @@ export default function FulfillmentReasons({ moduleTitle }: { moduleTitle?: stri
           <p className="mt-10 text-center">
             <a
               href="#gw-mod-services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#d1fae5] transition-colors hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#dbeafe] transition-colors hover:text-white"
             >
               See everything we deliver under your brand
               <ArrowRight size={15} aria-hidden="true" />

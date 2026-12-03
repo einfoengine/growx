@@ -59,6 +59,11 @@
       ]
     },
     {
+      "id": "nav-work",
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
       "id": "nav-process",
       "label": "Process",
       "href": "/process"

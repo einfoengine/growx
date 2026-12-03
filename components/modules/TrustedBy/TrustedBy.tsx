@@ -45,9 +45,9 @@ export default function TrustedBy({ title }: { title?: ReactNode } = {}) {
             {COMPANIES.map((name) => (
               <li
                 key={name}
-                className="group card card-hover flex h-20 items-center justify-center px-4 text-center sm:h-24"
+                className="group card-ink card-lift flex h-20 items-center justify-center px-4 text-center sm:h-24"
               >
-                <span className="text-sm font-bold tracking-tight text-foreground/40 transition-colors group-hover:text-foreground/70 sm:text-base">
+                <span className="font-heading text-sm font-bold tracking-tight text-foreground/45 transition-colors group-hover:text-foreground sm:text-base">
                   {name}
                 </span>
               </li>

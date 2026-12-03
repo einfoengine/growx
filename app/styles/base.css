@@ -8,22 +8,20 @@
 
 @layer base {
   body {
-    /* Dark page canvas — matches the hero/footer (#0a0a0a) so the area around
-       and below the sections reads dark instead of white. Section-level
-       `bg-background`/`bg-surface` still paint their own light surfaces on top,
-       so this only changes the exposed body backdrop, not the components.
+    /* The page canvas. <html> has no background of its own, so CSS background
+       propagation hands this to the viewport: it paints the 5px frame gutters
+       around every section card, the gap above the hero, the gap below the
+       footer, and the overscroll region.
 
-       INVERTED CANVAS: the 5px frame gaps between the section cards show the
-       OPPOSITE of the active theme — a white canvas behind the dark site, a
-       black canvas behind the light site — so the framed cards always sit on
-       a contrasting ground and the seams stay visible in both themes. */
-    background: #ffffff;
+       BLACK CANVAS, both themes (--canvas, defined in theme.css). It used to be
+       white behind the dark site for contrast, which is what made the page read
+       as "white background" — a 5px white rail down the full height of every
+       page. The card edges are carried by --frame-edge in components.css now,
+       not by an inverted ground. The light theme's own canvas rule lives
+       unlayered in theme.css and wins over this one. */
+    background: var(--canvas);
     color: var(--foreground);
     font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  }
-
-  :root[data-theme="light"] body {
-    background: var(--foreground);
   }
 
   h1,

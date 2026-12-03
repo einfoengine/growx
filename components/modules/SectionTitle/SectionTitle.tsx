@@ -43,8 +43,8 @@ export default function SectionTitle({
           headline={headline}
           sub={sub}
           align="left"
-          highlightClassName="text-gradient-brand"
-          headlineClassName="mt-4 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl"
+          highlightClassName="sticker-highlight"
+          headlineClassName="mt-5 font-heading text-3xl font-bold leading-[1.28] tracking-tight text-balance sm:text-4xl md:text-5xl"
           subClassName="mt-5 text-base opacity-70 sm:text-lg"
         />
       </ScrollFadeIn>

@@ -1,25 +1,54 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Dark token overrides - scoped to the header so its token-based children
- *  (links, borders, CTA, dropdown) flip to a dark treatment automatically. */
+ *  (links, borders, CTA, dropdown) flip to the navy treatment automatically. */
 const DARK_TOKENS = {
-  "--background": "#070707",
-  "--foreground": "#fafafa",
-  "--muted": "#a1a1aa",
+  "--background": "#04162b",
+  "--foreground": "#f5f7fa",
+  "--muted": "#a3b1c4",
   "--border": "rgba(255,255,255,0.16)",
-  "--surface": "#161616",
+  "--surface": "#07223d",
 } as React.CSSProperties;
 
-/** Sticky top bar that turns dark when a `[data-nav-theme="dark"]` section sits
- *  beneath it, and light when a normal (light) section scrolls up to meet it. */
+/** Explicit light tokens, so the bar reads light over a white band even when
+ *  the page itself is in the dark theme. */
+const LIGHT_TOKENS = {
+  "--background": "#ffffff",
+  "--foreground": "#07223d",
+  "--muted": "#4b5563",
+  "--border": "#e5e7eb",
+  "--surface": "#f4f8fd",
+} as React.CSSProperties;
+
+/** Anything painted dark under the bar: navy bands, legacy black bands that
+ *  are not repainted light, and the footer. */
+const DARK_BELOW =
+  '[data-band="dark"], section[data-nav-theme="dark"]:not([data-dark-surface]), footer';
+
+/** In the dark theme only the white bands sit under the bar as light. */
+const LIGHT_BELOW = '[data-band="light"]';
+
+/** True when what sits directly beneath the bar's bottom edge matches. */
+function below(header: HTMLElement, selector: string) {
+  const y = header.getBoundingClientRect().bottom + 1;
+  return document
+    .elementsFromPoint(window.innerWidth / 2, y)
+    .some((el) => !header.contains(el) && el.closest(selector) !== null);
+}
+
+function darkBelow(header: HTMLElement) {
+  return document.documentElement.dataset.theme === "dark"
+    ? !below(header, LIGHT_BELOW)
+    : below(header, DARK_BELOW);
+}
+
+/** Fixed top bar that turns navy while a dark section sits beneath it. */
 export default function HeaderShell({ children }: { children: React.ReactNode }) {
-  // Initial value matches the SITE default (dark); the mount effect corrects
-  // it immediately if a persisted light theme is active. suppressHydration on
-  // the header absorbs the one-attribute diff in that case.
-  const [dark, setDark] = useState(true);
+  const headerRef = useRef<HTMLElement>(null);
+  const [dark, setDark] = useState(false);
   const [animate, setAnimate] = useState(false);
   // Condensed state: once the page scrolls, the bar narrows from the section
   // container's outer box to its padded content width.
@@ -28,12 +57,7 @@ export default function HeaderShell({ children }: { children: React.ReactNode })
   useEffect(() => {
     let raf = 0;
     const compute = () => {
-      // The bar simply follows the SITE theme now. Light theme repaints every
-      // dark band white → bar reads light everywhere; the true-dark theme
-      // renders every section as a dark card → bar reads dark everywhere.
-      // (The old per-section probe predates the true-dark theme, when dark
-      // pages still contained light sections — that mix no longer exists.)
-      setDark(document.documentElement.dataset.theme !== "light");
+      if (headerRef.current) setDark(darkBelow(headerRef.current));
       // Hysteresis: engage past 32px, release under 8px. A single threshold
       // made the bar's width toggle back and forth when the page idled right
       // at the boundary (or shifted a pixel from late-loading content).
@@ -51,7 +75,6 @@ export default function HeaderShell({ children }: { children: React.ReactNode })
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    // Re-read immediately when the theme toggle flips <html data-theme>.
     window.addEventListener("growx-themechange", onScroll);
     return () => {
       cancelAnimationFrame(raf);
@@ -63,10 +86,11 @@ export default function HeaderShell({ children }: { children: React.ReactNode })
 
   return (
     <header
+      ref={headerRef}
       id="gw-header-shell"
       suppressHydrationWarning
       data-theme={dark ? "dark" : "light"}
-      style={dark ? DARK_TOKENS : undefined}
+      style={dark ? DARK_TOKENS : LIGHT_TOKENS}
       // Fixed, not sticky: the bar occupies zero flow space, so the page
       // (and the hero's dark background) starts at the very top of the
       // viewport with no background strip above it.

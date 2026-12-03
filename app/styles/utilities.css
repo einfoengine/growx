@@ -78,10 +78,10 @@
 
 @utility text-gradient-brand-rotate {
   /* Same ramp as the buttons, but the light end starts near-white mint
-     (#d1fae5) so the rotating gradient reads light-to-deep on text. */
+     (#dbeafe) so the rotating gradient reads light-to-deep on text. */
   background-image: linear-gradient(
     var(--gw-text-grad-angle, 125deg),
-    #d1fae5 0%,
+    #dbeafe 0%,
     var(--brand-grad-from) 42%,
     var(--brand-strong) 70%,
     var(--brand-grad-to) 100%
@@ -120,9 +120,9 @@
   mix-blend-mode: overlay;
 }
 
-/* Brand fill with dimension: a diagonal emerald base lit by a soft radial
+/* Brand fill with dimension: a diagonal blue base lit by a soft radial
    sheen in the top-left, so the surface reads as catching light rather than a
-   flat top-to-bottom band. Pair with text-black like bg-brand; on hover use
+   flat top-to-bottom band. Pair with text-white; on hover use
    brightness, not a background-color swap (the gradient image paints over
    background-color, so hover:bg-* is a silent no-op). */
 @utility bg-gradient-brand {
@@ -140,10 +140,10 @@
     );
 }
 
-/* Site-wide brand-primary surface: a slowly panning emerald gradient. This is
+/* Site-wide brand-primary surface: a slowly panning blue gradient. This is
    the standard treatment for brand-colored backgrounds. The oversized
    background-size gives the pan room to travel; the reduced-motion safety net
-   below freezes it. Pair with dark text (text-black) — brand green is a
+   below freezes it. Pair with white text — the gradient is a
    background colour, not a text colour. */
 @keyframes brand-gradient-pan {
   0% {
@@ -387,4 +387,89 @@
 
 @utility animate-brand-pulse {
   animation: brand-pulse 2s ease-in-out infinite;
+}
+
+/* Attention CTA: a breathing blue halo plus a light sheen that sweeps across
+   every few seconds, so the primary action reads unmistakably as a button.
+   Reduced motion: frozen by the global net above. */
+@keyframes cta-halo {
+  0%,
+  100% {
+    box-shadow: 0 12px 28px rgba(61, 74, 255, 0.35), 0 0 0 0 rgba(24, 139, 246, 0.55);
+  }
+  60% {
+    box-shadow: 0 12px 28px rgba(61, 74, 255, 0.35), 0 0 0 14px rgba(24, 139, 246, 0);
+  }
+}
+@keyframes cta-sheen {
+  0%,
+  55% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  85%,
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+@keyframes cta-nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+@utility cta-attention {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: cta-halo 2.4s ease-out infinite;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: cta-sheen 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  & > svg {
+    animation: cta-nudge 1.6s ease-in-out infinite;
+  }
+}
+
+/* ── Hero design language, shared by every section ─────────────────────────
+   sticker-highlight: the hero's sticker, as an inline marker that wraps line
+   by line (box-decoration-break), yellow by default, green on dark bands.
+   card-ink: white card with the illustration's ink outline + soft drop.
+   card-lift: hover lift for interactive cards. */
+@utility sticker-highlight {
+  display: inline;
+  padding: 0 0.22em 0.05em;
+  border-radius: var(--radius-xl);
+  background-color: var(--sticker, var(--ghl-yellow));
+  color: #03101d;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: 0 0 0 4px #fff, 0 12px 28px rgba(3, 16, 29, 0.14);
+}
+
+@utility card-ink {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  box-shadow: 0 10px 26px rgba(3, 16, 29, 0.08);
+}
+
+@utility card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(3, 16, 29, 0.16);
+  }
 }

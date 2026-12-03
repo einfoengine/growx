@@ -43,8 +43,13 @@ export type FooterColumn = {
 export type FooterContent = {
   id: string;
   brandBlurb: string;
+  disclaimer: string;
   columns: FooterColumn[];
   legal: Link[];
+  newsletter: { heading: string; body: string; placeholder: string; cta: string };
+  parentCompany: string;
+  hlDisclaimer: string;
+  revealTagline: string;
 };
 
 export type HeadlinePart =

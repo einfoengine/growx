@@ -34,8 +34,7 @@ export default async function PricingPage({ pageData }: Props) {
       {/* Hero */}
       <section
         id="gw-pricing-hero"
-        data-nav-theme="dark" data-dark-surface
-        className="relative isolate overflow-hidden bg-foreground text-background"
+        className="relative isolate overflow-hidden bg-background text-foreground"
       >
         <InnerHeroBackdrop />
         <div className="container-1200 pb-14 pt-24 text-center sm:pb-16 sm:pt-28 lg:pt-30">
@@ -43,15 +42,15 @@ export default async function PricingPage({ pageData }: Props) {
             eyebrow={pageData.hero.eyebrow}
             headline={pageData.hero.headline.parts}
             as="h1"
-            headlineClassName="mx-auto mt-4 max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl"
-            highlightClassName="text-gradient-brand"
+            headlineClassName="mx-auto mt-5 max-w-3xl font-heading text-4xl font-bold leading-[1.28] tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            highlightClassName="sticker-highlight"
             sub={pageData.hero.sub}
-            subClassName="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg"
+            subClassName="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
             align="center"
           />
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <PlanButton label="Join free" planKey="free" id="gw-plan-button-free-hero" className="btn btn-brand" />
-            <PlanButton label="How it works" href="#how-it-works" className="btn btn-secondary-dark" />
+            <PlanButton label="How it works" href="#how-it-works" className="btn btn-secondary" />
           </div>
         </div>
       </section>

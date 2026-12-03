@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
-import Eyebrow from "@/components/elements/Eyebrow";
+import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import { TIERS, TIER_ORDER, buildEstimate, breakEven, type TierKey } from "@/lib/config/pricing";
 import { useCart } from "@/lib/cart/useCart";
 
@@ -23,18 +23,16 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
   const hasServices = services.length > 0;
 
   return (
-    <section id="gw-pricing-estimate" className="relative isolate bg-surface">
-      <div className="container-1200 py-24 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow text="Your estimate" />
-          <h2 className="mt-4 text-3xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-4xl">
-            Build your plan, see the math.
-          </h2>
-          <p className="mt-5 text-base text-muted sm:text-lg">
-            Choose a membership and your services. We show what it costs with
-            growX, what it would cost anywhere else, and what you keep.
-          </p>
-        </div>
+    <section id="gw-pricing-estimate" className="relative isolate bg-background text-foreground">
+      <div className="container-1200 px-6 sm:px-8 py-24 sm:py-28 lg:py-32">
+        <SectionTitle
+          eyebrow="Your estimate"
+          headline={[
+            { type: "text", value: "Build your plan, " },
+            { type: "highlight", value: "see the math." },
+          ]}
+          sub="Choose a membership and your services. We show what it costs with growX, what it would cost anywhere else, and what you keep."
+        />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
           {/* Left: build the order */}
@@ -52,16 +50,16 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
                     type="button"
                     onClick={() => setPlan(key)}
                     aria-pressed={active}
-                    className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                      active ? "border-brand bg-brand/5" : "border-border bg-background hover:border-foreground/20"
+                    className={`card-ink card-lift flex flex-col items-start p-4 text-left hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--ink)] ${
+                      active ? "bg-gradient-brand text-white" : ""
                     }`}
                   >
-                    <span className="text-sm font-bold text-foreground">{tier.name}</span>
-                    <span className="mt-1 font-mono text-xs text-muted">
+                    <span className={`font-heading text-sm font-bold ${active ? "text-white" : "text-foreground"}`}>{tier.name}</span>
+                    <span className={`mt-1 font-mono text-xs ${active ? "text-white/85" : "text-muted"}`}>
                       {tier.fee === 0 ? "$0" : `${usd(tier.fee)}/mo`}
                     </span>
                     {tier.discount > 0 && (
-                      <span className="mt-1 text-[11px] font-semibold text-brand">
+                      <span className={`mt-1 rounded-full border-2 border-[#03101d] px-2 text-[11px] font-bold text-[#03101d] ${active ? "bg-ghl-yellow" : "bg-ghl-green"}`}>
                         {Math.round(tier.discount * 100)}% off
                       </span>
                     )}
@@ -80,11 +78,11 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
               2. Your services
             </p>
             {hasServices ? (
-              <ul className="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border bg-background">
+              <ul className="mt-4 card-ink divide-y divide-border overflow-hidden">
                 {est.lines.map(({ service, ourPrice }) => (
                   <li key={service.slug} className="flex items-center justify-between gap-3 px-4 py-3">
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium text-foreground">{service.title}</span>
+                      <span className="block truncate font-heading text-sm font-semibold text-foreground">{service.title}</span>
                       <span className="font-mono text-xs text-muted">
                         {usd(ourPrice)}
                         {service.billing === "monthly" ? "/mo" : " one-off"}
@@ -103,7 +101,7 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
                 ))}
               </ul>
             ) : (
-              <div className="mt-4 rounded-xl border border-dashed border-border bg-background px-4 py-8 text-center text-sm text-muted">
+              <div className="mt-4 rounded-xl border-2 border-dashed border-[#03101d] bg-surface px-4 py-8 text-center text-sm font-medium text-muted">
                 No services yet. Add them from the catalog above.
               </div>
             )}
@@ -111,7 +109,7 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
 
           {/* Right: the verdict */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-foreground text-background shadow-2xl shadow-black/30">
+            <div className="overflow-hidden rounded-xl border-2 border-[#03101d] bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,#123fbf_0%,#06205e_45%,#03101d_100%)] text-white shadow-[6px_6px_0_var(--ink)]">
               <div className="space-y-px">
                 <Row label="With growX" primary>
                   {est.oneOffWithUs > 0 && <Amount value={`${usd(est.oneOffWithUs)} one-off`} />}
@@ -123,11 +121,11 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
                 </Row>
               </div>
 
-              <div className="bg-brand/10 px-6 py-5 text-center">
-                <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-brand">
+              <div className="bg-white/5 px-6 py-5 text-center">
+                <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-white/80">
                   Your year-one saving
                 </p>
-                <p className="mt-1 font-mono text-4xl font-bold text-background">{usd(est.yearOneSavings)}</p>
+                <p className="mt-2 inline-block -rotate-1 rounded-xl border-2 border-[#03101d] bg-ghl-yellow px-5 py-1 font-heading text-4xl font-bold text-[#03101d]">{usd(est.yearOneSavings)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">
                   You keep {usd(est.yearOneSavings)} in year one and gain a team you never
                   have to hire, manage, or carry.
@@ -142,7 +140,7 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
                   {[...(planInfo?.features.slice(0, 4) ?? []), "100% white-label, full commercial rights", "Fixed prices, cancel anytime"].map(
                     (b) => (
                       <li key={b} className="flex items-start gap-2.5 text-sm text-white/80">
-                        <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+                        <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-ghl-green" aria-hidden="true" />
                         {b}
                       </li>
                     ),
@@ -151,7 +149,7 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
 
                 <Link
                   href="/checkout"
-                  className="btn btn-brand mt-6 w-full"
+                  className="cta-attention mt-6 inline-flex w-full items-center justify-center rounded-full border-2 border-[#03101d] bg-white px-6 py-3 font-heading text-sm font-bold text-[#03101d]"
                   aria-disabled={!hasServices && activePlan === "free"}
                 >
                   Proceed to checkout
@@ -191,7 +189,7 @@ function Amount({ value, strong = false, muted = false }: { value: string; stron
   return (
     <span
       className={`font-mono text-sm font-semibold ${
-        strong ? "text-background" : muted ? "text-white/50 line-through" : "text-white/80"
+        strong ? "text-white" : muted ? "text-white/50 line-through" : "text-white/80"
       }`}
     >
       {value}

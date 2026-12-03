@@ -1,17 +1,9 @@
 import Script from "next/script";
 
-/**
- * No-flash theme bootstrap. Sets `<html data-theme>` from the persisted choice
- * BEFORE hydration (next/script beforeInteractive — injected into the initial
- * server HTML and executed ahead of any Next.js code), so the page never
- * flashes the wrong theme on load.
- *
- * Default is "dark" (the site's designed look); a persisted "light" choice wins.
- * The matching interactive control is <ThemeToggle>. Keep the storage key
- * (`growx-theme`) in sync between the two.
- */
+/** Sets <html data-theme> before paint: the visitor's saved choice, else their
+ *  system preference, else light. Pairs with <ThemeToggle> (key `growx-theme`). */
 export default function ThemeScript() {
-  const js = `(function(){try{var t=localStorage.getItem('growx-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+  const js = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('growx-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.dataset.theme=t;}catch(e){d.dataset.theme='light';}})();`;
   return (
     <Script id="growx-theme-bootstrap" strategy="beforeInteractive">
       {js}

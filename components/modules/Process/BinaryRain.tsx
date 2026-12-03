@@ -55,7 +55,7 @@ export default function BinaryRain() {
           ctx.fillStyle =
             Math.random() < 0.015
               ? "rgba(209,250,229,0.85)"
-              : "rgba(16,185,129,0.45)";
+              : "rgba(24,139,246,0.45)";
           ctx.fillText(ch, x, y);
 
           if (y > height && Math.random() > 0.975) drops[i] = 0;

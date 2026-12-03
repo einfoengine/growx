@@ -1,34 +1,18 @@
-import HeroDots from "@/components/modules/Hero/HeroDots";
+import WaveStripes from "@/components/elements/WaveStripes";
 
-/** Shared dark hero backdrop for inner/subpages. Mirrors the home hero's
- *  atmosphere — near-black ground, emerald aurora wash, interactive dot field,
- *  and drifting brand glows — but without the home hero's robots scene photo or
- *  VSL video, so every inner hero reads as the same family as home without
- *  competing with it. Drop inside a `relative isolate overflow-hidden
- *  bg-foreground text-background` section; all layers are decorative and
- *  click-through. */
+/** Shared backdrop for inner-page heroes: the home hero's poster atmosphere
+ *  (cream-to-white ground, yellow sun, faint ink grid, striped corner blobs)
+ *  at a quieter scale. Drop inside a `relative isolate overflow-hidden`
+ *  section; every layer is decorative and click-through. */
 export default function InnerHeroBackdrop() {
   return (
-    <>
-      {/* Emerald aurora wash from the top edge. */}
-      <div
-        id="gw-inner-hero-backdrop"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_55%_at_50%_-5%,var(--brand-soft),transparent_60%)]"
-      />
-      {/* Interactive dot field: brightens under the cursor, random sparkles.
-          White dots — invisible on the light hero, so hidden there. */}
-      <HeroDots className="-z-10 mask-[radial-gradient(ellipse_80%_70%_at_50%_30%,#000_15%,transparent_80%)] light:hidden" />
-      {/* Slow-pulsing wide glow behind the copy. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -z-10 left-1/2 -top-24 h-64 w-375 max-w-none -translate-x-1/2 animate-hero-glow bg-brand/12 blur-[130px]"
-      />
-      {/* Bottom-right corner bloom. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -z-10 -right-40 -bottom-40 h-96 w-96 rounded-full bg-(--brand-soft) blur-[130px]"
-      />
-    </>
+    <div id="gw-inner-hero-backdrop" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#fbfdf2_0%,#ffffff_75%)] dark:bg-[radial-gradient(ellipse_90%_80%_at_50%_0%,#123fbf_0%,#06205e_50%,#03101d_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(3,16,29,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(3,16,29,0.05)_1px,transparent_1px)] bg-size-[48px_48px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] mask-[radial-gradient(ellipse_70%_70%_at_50%_35%,#000,transparent_85%)]" />
+      <div className="absolute -top-28 right-[8%] h-80 w-80 rounded-full bg-ghl-yellow/45 blur-[110px] dark:bg-ghl-yellow/30" />
+      <div className="absolute -bottom-32 left-[6%] h-72 w-72 rounded-full bg-brand/20 blur-[120px]" />
+      <WaveStripes className="absolute -right-8 bottom-0 hidden h-28 w-64 md:block" />
+      <WaveStripes className="absolute -left-8 bottom-0 hidden h-20 w-48 -scale-x-100 md:block" />
+    </div>
   );
 }

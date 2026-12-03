@@ -114,7 +114,7 @@ export default function EvervaultBackground({
     >
       {/* Dark brand gradient revealed under the cursor */}
       <motion.div
-        className="absolute inset-0 bg-linear-to-br from-emerald-800 via-emerald-950 to-teal-950 transition-opacity duration-500"
+        className="absolute inset-0 bg-linear-to-br from-blue-800 via-blue-950 to-teal-950 transition-opacity duration-500"
         style={{
           maskImage: mask,
           WebkitMaskImage: mask,
@@ -130,7 +130,7 @@ export default function EvervaultBackground({
           opacity: show ? 0.4 : 0,
         }}
       >
-        <p className="absolute inset-0 wrap-break-word whitespace-pre-wrap p-2 font-mono text-[10px] font-bold leading-[1.1] text-emerald-300/40">
+        <p className="absolute inset-0 wrap-break-word whitespace-pre-wrap p-2 font-mono text-[10px] font-bold leading-[1.1] text-blue-300/40">
           {str}
         </p>
       </motion.div>

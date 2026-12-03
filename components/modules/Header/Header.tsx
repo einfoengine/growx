@@ -14,14 +14,11 @@ export default async function Header() {
   return (
     <HeaderShell>
       <div id={data.id} className="container-1200 flex h-16 items-center justify-between gap-6">
-        {/* Two logo tones - only one shows per bar theme */}
-        {/* Theme pair via CSS (not the bar's JS state): white logo on the
-            dark site, black logo on the light site — correct from the very
-            first paint, immune to hydration/state timing. */}
-        <span className="light:hidden">
+        {/* Two logo tones; the bar's data-theme (set by HeaderShell) picks one. */}
+        <span className="hidden group-data-[theme=dark]/nav:block">
           <Logo id="el-logo-header-light" tone="light" width={140} eager />
         </span>
-        <span className="hidden light:block">
+        <span className="group-data-[theme=dark]/nav:hidden">
           <Logo id="el-logo-header" tone="dark" width={140} eager />
         </span>
 
@@ -56,10 +53,8 @@ export default async function Header() {
         {/* Right side: cart (always visible), then desktop login + CTA, then
             the mobile menu trigger. */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Glass icon controls (theme + portal) and the labeled partner CTA.
-              Theme toggle stays visible everywhere; portal + partner join from
-              lg up (below lg they live in the mobile drawer). */}
           <ThemeToggle />
+          {/* Portal + partner CTA from lg up (below lg they live in the drawer). */}
           <div className="hidden lg:flex items-center gap-2">
             <PortalLoginLink iconOnly />
             <Link
@@ -67,7 +62,7 @@ export default async function Header() {
               href={data.cta.href}
               // "Become a partner": the one brand-colored control at the top
               // right — solid logo-gradient fill, handshake glyph + label.
-              className="group inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-gradient-brand px-4 text-sm font-semibold text-black shadow-lg shadow-black/10 transition-[filter] hover:brightness-110"
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-gradient-brand px-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-[filter] hover:brightness-110"
             >
               <Handshake
                 size={17}

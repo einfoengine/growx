@@ -74,6 +74,9 @@ export type PricingService = {
   price: number;
   /** Typical cost of the same work elsewhere. Placeholder. */
   marketPrice: number;
+  /** Typical in-house hours one order takes (per project, month or video).
+   *  Drives the "time back" maths on the home page. Placeholder. */
+  hours: number;
   billing: ServiceBilling;
   /** Optional unit qualifier, e.g. "per video". */
   unit?: string;
@@ -87,6 +90,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Conversion-ready sites and funnels built to spec and shipped under your brand.",
     price: 1500,
     marketPrice: 2800,
+    hours: 40,
     billing: "one-off",
     benefits: ["Fixed scope and price", "2 to 4 week build", "Handed over white-label"],
   },
@@ -96,6 +100,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Search and answer-engine optimisation that compounds month over month.",
     price: 400,
     marketPrice: 750,
+    hours: 15,
     billing: "monthly",
     benefits: ["Traditional and AI search", "White-label reporting", "Compounding retainer"],
   },
@@ -105,6 +110,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Paid media managed for revenue, never vanity metrics, on any platform.",
     price: 800,
     marketPrice: 1500,
+    hours: 12,
     billing: "monthly",
     benefits: ["No markup on ad spend", "Platform-flexible", "Reported on conversions"],
   },
@@ -114,6 +120,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "SEO-aware content and copy written in your client's voice, on a fixed cadence.",
     price: 250,
     marketPrice: 500,
+    hours: 10,
     billing: "monthly",
     benefits: ["SEO built in", "Voice matched", "Predictable delivery"],
   },
@@ -123,6 +130,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Platform-native social handled end to end so your bandwidth stays free.",
     price: 350,
     marketPrice: 700,
+    hours: 16,
     billing: "monthly",
     benefits: ["Hands-off for you", "Built per platform", "Recurring revenue"],
   },
@@ -132,6 +140,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Animated video produced in-house, styled to your client's brand.",
     price: 1200,
     marketPrice: 2200,
+    hours: 30,
     billing: "one-off",
     unit: "per video",
     benefits: ["Script to delivery", "Every platform cutdown", "No growX watermark"],
@@ -142,6 +151,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Short and long-form editing built to hold attention and drive action.",
     price: 150,
     marketPrice: 300,
+    hours: 4,
     billing: "monthly",
     unit: "per video",
     benefits: ["Fast turnaround", "Captions and grading", "All aspect ratios"],
@@ -152,6 +162,7 @@ export const PRICING_SERVICES: PricingService[] = [
     intro: "Onboarding, admin, and custom builds across your HighLevel accounts.",
     price: 500,
     marketPrice: 1000,
+    hours: 12,
     billing: "monthly",
     benefits: ["Onboarding and admin", "Automations and builds", "Runs under your brand"],
   },

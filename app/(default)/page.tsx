@@ -1,10 +1,11 @@
 import Hero from "@/components/modules/Hero";
 import PartnerMarquee from "@/components/modules/PartnerMarquee/PartnerMarquee";
+import ProfitMath from "@/components/modules/ProfitMath/ProfitMath";
 import ServicesCatalog from "@/components/modules/Services/ServicesCatalog";
 import GrowthPillars from "@/components/modules/GrowthPillars/GrowthPillars";
 import ProcessJourney from "@/components/modules/ProcessJourney/ProcessJourney";
 import Testimonials from "@/components/modules/Testimonials/Testimonials";
-import TrustedBy from "@/components/modules/TrustedBy/TrustedBy";
+import Portfolio from "@/components/modules/Portfolio/Portfolio";
 import PricingPlans from "@/components/modules/Pricing/PricingPlans";
 import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
@@ -13,13 +14,14 @@ import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import {
   getComparison,
   getFaq,
+  getPortfolio,
   getPricing,
   getTestimonials,
 } from "@/lib/content";
 
 /** Home — hero, then the body (#gw-home-body): benefits marquee, the 12-service
  *  catalog, the problem/pillars section, how-it-works, partner testimonials,
- *  the endorsing-agency logo wall, then the offer + trust run: partnership
+ *  then the offer + trust run: partnership
  *  tiers → why-us comparison → FAQ. The footer's
  *  global CtaBanner ("Ready when you are") closes the page.
  *
@@ -27,11 +29,12 @@ import {
  *  module's `title` prop as a background-less SectionTitle, so the heading
  *  inherits the module's own surface and padding. */
 export default async function HomePage() {
-  const [testimonials, tiers, comparison, faq] = await Promise.all([
+  const [testimonials, tiers, comparison, faq, portfolio] = await Promise.all([
     getTestimonials(),
     getPricing(),
     getComparison(),
     getFaq(),
+    getPortfolio(),
   ]);
 
   return (
@@ -39,6 +42,7 @@ export default async function HomePage() {
       <Hero />
       <div id="gw-home-body">
         <PartnerMarquee />
+        <ProfitMath />
         <ServicesCatalog />
         {/* [ WHAT WE TAKE OFF YOUR PLATE ] — the problem/pillars section. */}
         <GrowthPillars
@@ -55,8 +59,22 @@ export default async function HomePage() {
           }
         />
         <ProcessJourney />
-        {/* Trust cluster: quotes → logo wall → lineage, so the offer below
-            lands on maximum credibility. */}
+        {/* [ OUR WORK ] — proof first, then the people who received it. */}
+        <Portfolio
+          id="work"
+          tone="surface"
+          title={
+            <SectionTitle
+              id="gw-mod-portfolio-title"
+              eyebrow={portfolio.eyebrow}
+              headline={portfolio.headline.parts}
+              sub={portfolio.sub}
+            />
+          }
+        />
+        {/* Trust cluster: quotes → lineage, so the offer below lands on
+            maximum credibility. (Logo wall returns once real partner logos
+            are cleared for use.) */}
         <Testimonials
           title={
             <SectionTitle
@@ -67,7 +85,6 @@ export default async function HomePage() {
             />
           }
         />
-        <TrustedBy />
         {/* [ THREE BRANDS. ONE MISSION. ] */}
         <SisterBrands />
         {/* [ PARTNERSHIP TIERS ] — the offer, on the trust just built. */}

@@ -9,7 +9,6 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 
 /** What an agency owner actually gets by partnering with growX — the
@@ -59,20 +58,13 @@ export default function PartnerMarquee({
     <section
       id={id}
       aria-label={ariaLabel}
-      // Theme-aware: black band on the dark site, flips light on the white
-      // site (data-dark-surface remap) — per the user's light-theme standard.
-      data-nav-theme="dark"
-      data-dark-surface
-      className="relative isolate overflow-hidden bg-foreground text-white"
+      // White ticker tape between the hero's striped hills and the catalog —
+      // white in every theme.
+      data-band="light"
+      className="relative isolate overflow-hidden bg-background text-foreground"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="animate-aurora absolute -top-20 left-[12%] h-48 w-80 rounded-full bg-brand/30 blur-[90px]" />
-        <div className="animate-aurora absolute -bottom-20 right-[12%] h-48 w-80 rounded-full bg-brand-strong/25 blur-[90px] [animation-delay:-9s] [animation-duration:22s]" />
-      </div>
-
-      <div className="relative border-y border-white/15 bg-white/8 py-6 backdrop-blur-xl sm:py-7">
+      <div className="relative border-y-2 border-ink py-5 sm:py-6">
         {moduleTitle && <ModuleTitle id="gw-partner-marquee-module-title">{moduleTitle}</ModuleTitle>}
-        <ScrollFadeIn delay={0.1}>
         <div className="relative flex w-full overflow-hidden mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
           <div className="flex w-fit animate-marquee hover:[animation-play-state:paused]">
             {[0, 1].map((copy) => (
@@ -87,21 +79,19 @@ export default function PartnerMarquee({
                         className="shrink-0 text-brand"
                       />
                     )}
-                    <span className="mx-2.5 whitespace-nowrap text-sm font-bold uppercase tracking-wider text-white/85 sm:mx-3 sm:text-base">
+                    <span className="mx-2.5 whitespace-nowrap font-heading text-sm font-bold uppercase tracking-wider text-foreground sm:mx-3 sm:text-base">
                       {label}
                     </span>
                     {/* Dot separator between items. */}
-                    <span
-                      aria-hidden="true"
-                      className="mr-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60 sm:mr-3"
-                    />
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="mr-2.5 h-3.5 w-3.5 shrink-0 sm:mr-3">
+                      <path d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0Z" fill="var(--ghl-yellow)" stroke="var(--ink)" strokeWidth="1.2" />
+                    </svg>
                   </div>
                 ))}
               </div>
             ))}
           </div>
         </div>
-        </ScrollFadeIn>
       </div>
     </section>
   );

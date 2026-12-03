@@ -1,7 +1,7 @@
 import ModuleTitle from "@/components/elements/ModuleTitle";
 import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
 import PortfolioGallery from "@/components/modules/Portfolio/PortfolioGallery";
-import { getPortfolio } from "@/lib/content";
+import { getPortfolio, getProcess } from "@/lib/content";
 import type { PortfolioCategory } from "@/lib/content";
 import type { ReactNode } from "react";
 
@@ -28,7 +28,7 @@ export default async function Portfolio({
   title,
   moduleTitle,
 }: Props = {}) {
-  const data = await getPortfolio();
+  const [data, processData] = await Promise.all([getPortfolio(), getProcess()]);
 
   const items = category
     ? data.items.filter((item) => item.category === category)
@@ -44,7 +44,7 @@ export default async function Portfolio({
         {moduleTitle && <ModuleTitle id="gw-portfolio-module-title">{moduleTitle}</ModuleTitle>}
       </div>
 
-      {/* Masonry filter gallery of work tiles. */}
+      {/* Filterable carousel of work tiles. */}
       <div
         className={`container-1200 ${
           title || moduleTitle ? "mt-0" : "mt-14 sm:mt-16"
@@ -56,6 +56,7 @@ export default async function Portfolio({
             items={items}
             hideFilters={Boolean(category)}
             linkItems={false}
+            steps={processData.steps.map((s) => s.title)}
           />
         </ScrollFadeIn>
       </div>

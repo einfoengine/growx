@@ -183,7 +183,7 @@ export default function OnboardingModal() {
                           {plan.name} Plan
                         </span>
                         {plan.badge && (
-                          <span className="rounded-full bg-gradient-brand px-2.5 py-0.5 text-xs font-semibold text-black">
+                          <span className="rounded-full bg-gradient-brand px-2.5 py-0.5 text-xs font-semibold text-white">
                             {plan.badge}
                           </span>
                         )}
@@ -268,7 +268,7 @@ export default function OnboardingModal() {
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-black transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+                    className="w-full rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
                   >
                     Continue to scheduling
                   </button>
@@ -345,7 +345,7 @@ function UnavailableState({
       <a
         href="#book"
         onClick={onClose}
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 text-sm font-semibold text-black transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
       >
         <Calendar size={16} aria-hidden="true" />
         Book your onboarding call

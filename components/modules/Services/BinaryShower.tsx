@@ -14,7 +14,7 @@ type Props = {
 const SPACING = 16; // px between columns / rows
 const FONT = 14;
 const TRAIL = 12; // chars in each falling streak
-const BRAND = "16,185,129"; // --brand rgb
+const BRAND = "24,139,246"; // --brand rgb
 
 /** Matrix-style "binary shower": columns of 0/1 streak downward, brightest at
  *  the head and fading up the trail. Transparent canvas so the section shows

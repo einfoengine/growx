@@ -15,35 +15,27 @@ export default function JoinCta({ title, moduleTitle }: { title?: ReactNode; mod
   return (
     <section
       id="gw-pricing-join"
-      data-nav-theme="dark" data-dark-surface
-      className="relative isolate overflow-hidden bg-foreground text-background"
+      className="relative isolate overflow-hidden bg-background text-foreground"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 left-1/2 h-130 w-[760px] -translate-x-1/2 rounded-full bg-(--brand-soft) blur-[140px]" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000,transparent_85%)]"
-      />
-
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-[560px] -translate-x-1/2 rounded-full bg-ghl-yellow/30 blur-[120px]" />
       <div className="container-1200 text-center gw-section">
         {title}
         {moduleTitle && <ModuleTitle id="gw-join-cta-module-title">{moduleTitle}</ModuleTitle>}
 
         <ul className={`mx-auto grid max-w-2xl grid-cols-1 gap-3 text-left sm:grid-cols-2 ${title || moduleTitle ? "mt-0" : "mt-10"}`}>
           {REASONS.map((r) => (
-            <li key={r} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/20">
-                <Check size={12} strokeWidth={3} className="text-brand" aria-hidden="true" />
+            <li key={r} className="card-ink flex items-start gap-3 px-4 py-3">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-[#03101d] bg-ghl-green">
+                <Check size={11} strokeWidth={3.5} className="text-[#03101d]" aria-hidden="true" />
               </span>
-              <span className="text-sm text-white/85">{r}</span>
+              <span className="font-heading text-sm font-medium">{r}</span>
             </li>
           ))}
         </ul>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <PlanButton label="Join free" planKey="free" id="gw-plan-button-free-join" className="btn btn-brand" />
-          <PlanButton label="Book a call" href="#book" className="btn btn-secondary-dark" />
+          <PlanButton label="Join free" planKey="free" id="gw-plan-button-free-join" className="btn btn-brand cta-attention" />
+          <PlanButton label="Book a call" href="#book" className="btn btn-secondary" />
         </div>
       </div>
     </section>

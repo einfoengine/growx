@@ -140,7 +140,7 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
                 onClick={() => setMarkup(m)}
                 className={`flex-1 rounded-lg border px-3 py-2.5 font-mono text-sm font-bold transition-colors ${
                   on
-                    ? "border-transparent bg-gradient-brand text-black"
+                    ? "border-transparent bg-gradient-brand text-white"
                     : "border-border text-foreground/80 hover:border-foreground/20"
                 }`}
               >
@@ -188,7 +188,7 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
 
         <a
           href="#book"
-          className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-semibold text-black transition-[filter] hover:brightness-110"
+          className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-semibold text-white transition-[filter] hover:brightness-110"
         >
           Lock this margin — book the call
           <ArrowRight

@@ -74,7 +74,7 @@ export default function HowItWorks({
             >
               {active && (
                 <motion.span
-                  className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_12px_4px_rgba(16,185,129,0.85)]"
+                  className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_12px_4px_rgba(24,139,246,0.85)]"
                   initial={{ left: POS[0] }}
                   animate={{ left: POS[target] }}
                   transition={{ duration: TRAVEL_S, ease: "easeInOut" }}
@@ -90,7 +90,7 @@ export default function HowItWorks({
                 <div
                   className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full border bg-foreground text-2xl font-bold text-brand transition-[border-color,box-shadow] duration-500 ${
                     active && lit === i
-                      ? "border-brand shadow-[0_0_24px_3px_rgba(16,185,129,0.55)]"
+                      ? "border-brand shadow-[0_0_24px_3px_rgba(24,139,246,0.55)]"
                       : "border-brand/40"
                   }`}
                 >

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
+import HeroGlobe from "./HeroGlobe";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 /** Seeded PRNG (mulberry32) so the star field is identical on server and
@@ -22,7 +23,7 @@ type Star = {
   size: number; // px
   delay: number; // s
   duration: number; // s
-  emerald: boolean;
+  blue: boolean;
 };
 
 function makeStars(count: number): Star[] {
@@ -34,7 +35,7 @@ function makeStars(count: number): Star[] {
     size: 1 + rand() * 1.6,
     delay: rand() * 4,
     duration: 2.4 + rand() * 3,
-    emerald: rand() < 0.18,
+    blue: rand() < 0.18,
   }));
 }
 
@@ -44,55 +45,38 @@ function makeStars(count: number): Star[] {
  *
  *  Source is /hero-dark.png rendered through next/image, so it's auto-optimized
  *  (WebP/AVIF, responsive sizes) AND reflects the file whenever it's replaced —
- *  no manual re-export step.
+ *  no manual re-export step. On the dark site it is held at 12% and masked off
+ *  the left: the ground is meant to read black, and the left belongs to
+ *  <HeroGlobe>. The light site still shows its scene at full strength.
  *
- *  Layout: the layer fills the whole section (inset-0) and object-cover scales
+ *  Layout: the layer overhangs the section (see Parallax) and object-cover scales
  *  the image to cover it, so there's never a gap. For that to be full-width with
  *  no side cropping, the source should be TALLER than the section (a square-ish
  *  ~1:1 or portrait ~4:5 crop) — cover then fills by width and trims a little off
  *  top/bottom instead of the sides.
  *
- *  Parallax: a small downward drift as the hero scrolls away. It rides inside the
- *  vertical overflow that cover already creates (the trimmed top/bottom), so no
- *  CSS overscale is needed and the sides are never re-cropped. A layered scrim
- *  keeps the copy legible; film grain adds texture. Decorative. */
+ *  Parallax: the image layer is overscaled (120% tall, pulled up 10%) and drifts
+ *  down as the hero scrolls away, so the scene moves against the copy. The
+ *  overscale is what makes it gap-free — translating an inset-0 layer would slide
+ *  the section's flat ground into view at the top edge, since object-cover clips
+ *  the picture to the box and the clip travels with it. With a ~1:1 source, cover
+ *  still fills the taller box by WIDTH on any hero wider than ~1.28:1, so on
+ *  desktop the extra height costs no side crop; narrower viewports trim a few
+ *  percent more off the sides, which the composition has room for.
+ *  A layered scrim keeps the copy legible; film grain adds texture. Decorative. */
 export default function HeroScene({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  // Downward drift as the hero scrolls away, riding inside the vertical overflow
-  // cover already creates — no CSS overscale, so the sides stay uncropped.
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  // Percentages resolve against the LAYER's own height (120% of the section), so
+  // the scene travels from -6% to +8.4% of the section as the hero scrolls away.
+  // The range stays inside the 10% overhang at each edge, so no gap can open.
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "7%"]);
 
   const stars = useMemo(() => makeStars(70), []);
-
-  // Dark-theme spotlight: the heavy overlay opens around the cursor so the
-  // scene shows through where the visitor points. CSS vars are mutated on the
-  // element directly (no React state) so mousemove never re-renders, rAF-
-  // throttled. Until the first move the hole sits off-screen (uniformly dark).
-  useEffect(() => {
-    let raf = 0;
-    const onMove = (e: MouseEvent) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = spotlightRef.current;
-        const host = ref.current;
-        if (!el || !host) return;
-        const r = host.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
-    };
-  }, []);
 
   return (
     <div
@@ -101,14 +85,15 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      {/* Fills the section via cover. With a taller-than-section source this
-          fills by width (no side crop) and trims a little off top/bottom.
+      {/* Fills the section via cover, with 10% of overhang above and below for
+          the parallax to travel in. With a taller-than-section source this still
+          fills by width (no side crop) and trims off top/bottom.
           Theme pair: the dark scene renders by default, the white scene in
           [data-theme="light"]. The inactive one is display:none AND lazy, so
           browsers don't fetch it until the theme actually shows it. */}
       <motion.div
         style={{ y: reduceMotion ? 0 : y }}
-        className="absolute inset-0"
+        className="absolute inset-x-0 -top-[10%] h-[120%]"
       >
         <Image
           src="/hero-dark.png"
@@ -117,7 +102,13 @@ export default function HeroScene({ className = "" }: { className?: string }) {
           priority
           quality={90}
           sizes="100vw"
-          className="object-cover object-center light:hidden"
+          // Held to a whisper so the hero ground reads as true black (the brief
+          // is a black page, like the reference site) while the scene still
+          // gives the black some depth instead of being a flat fill. Masked
+          // away on the left: the source has a planet PAINTED into that edge,
+          // and two planets — one lit from the left with a hard terminator, one
+          // a uniformly lit dot matrix — in the same corner read as a mistake.
+          className="object-cover object-center opacity-[0.12] mask-[linear-gradient(to_right,transparent_0%,transparent_24%,#000_50%)] light:hidden"
         />
         <Image
           src="/hero-white.png"
@@ -142,18 +133,12 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         className="hidden light:block absolute inset-0 bg-[radial-gradient(66%_56%_at_50%_36%,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.25)_56%,transparent_82%),linear-gradient(to_bottom,rgba(255,255,255,0.6)_0%,rgba(255,255,255,0.15)_28%,rgba(255,255,255,0.2)_58%,rgba(255,255,255,0.9)_100%)]"
       />
 
-      {/* Dark theme only: heavy overlay that deepens the whole scene, with a
-          soft spotlight hole tracking the cursor — the image is dim everywhere
-          and reveals itself where the visitor points. Default hole position is
-          off-screen so touch/idle viewers just get the deep-dark scene. */}
-      <div
-        ref={spotlightRef}
-        className="absolute inset-0 light:hidden"
-        style={{
-          background:
-            "radial-gradient(circle 380px at var(--mx, 50%) var(--my, -40%), rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.45) 55%, rgba(10,10,10,0.72) 100%)",
-        }}
-      />
+      {/* The globe. Anchored so roughly a quarter of it hangs off the left
+          edge — the same framing the painted planet had, which keeps the
+          centred headline clear while the sphere still reads whole. Sits after
+          the scrim so nothing dims it, and before the feather so it dissolves
+          into the section floor like everything else. */}
+      <HeroGlobe className="left-[-8rem] top-[34%] h-[26rem] w-[26rem] -translate-y-1/2 sm:left-[-12rem] sm:h-[38rem] sm:w-[38rem] lg:left-[-17rem] lg:h-[46rem] lg:w-[46rem]" />
 
       {/* Dark theme only: twinkling stars over the darkened sky. Positions are
           seeded (SSR-stable); per-star delay/duration desynchronize the field. */}
@@ -167,7 +152,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
               top: `${s.top}%`,
               width: s.size,
               height: s.size,
-              backgroundColor: s.emerald ? "#34d399" : "#e5e7eb",
+              backgroundColor: s.blue ? "#4fa8fa" : "#e5e7eb",
               animationDelay: `${s.delay}s`,
               animationDuration: `${s.duration}s`,
             }}

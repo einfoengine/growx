@@ -74,7 +74,7 @@ export default function HeroVideo({ videoId, title = "growX" }: Props) {
           onClick={toggleSound}
           aria-label={muted ? "Unmute video" : "Mute video"}
           aria-pressed={!muted}
-          className="absolute bottom-4 left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-brand text-black shadow-lg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:bottom-6 sm:left-6"
+          className="absolute bottom-4 left-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-brand text-white shadow-lg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:bottom-6 sm:left-6"
         >
           {muted ? (
             <VolumeX size={18} aria-hidden="true" />

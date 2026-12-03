@@ -6,6 +6,7 @@ import type { ProcessContent } from "@/lib/content";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import { STEP_ART } from "./StepArt";
+import { accentTile } from "@/lib/ui/accents";
 
 /** One line icon per step, in step order (Book a call → Order → Produce →
  *  Deliver) — cycles with modulo if the counts ever diverge. */
@@ -19,7 +20,7 @@ const STEP_MS = 4600;
  *  the left with an illustration panel on the right that is aligned to the
  *  step buttons (not the title/description). The active step auto-advances on
  *  an interval and can be jumped to by click; the panel crossfades to the
- *  matching illustration — same light, emerald-accented art language as the
+ *  matching illustration — same light, blue-accented art language as the
  *  GrowthPillars cards. */
 export default function ProcessJourneyClient({
   data,
@@ -48,7 +49,9 @@ export default function ProcessJourneyClient({
   return (
     <section
       id="gw-mod-process-journey"
-      className="relative border-b border-border bg-surface text-foreground gw-section"
+      data-band="dark"
+      data-nav-theme="dark"
+      className="relative border-b border-border bg-surface bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,#123fbf_0%,#06205e_45%,#04162b_100%)] text-foreground gw-section"
     >
       <div className="container-1200">
         {title ?? (
@@ -74,32 +77,28 @@ export default function ProcessJourneyClient({
                     type="button"
                     onClick={() => setActive(i)}
                     aria-current={on ? "step" : undefined}
-                    className={`flex w-full gap-4 rounded-xl border p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                    className={`flex w-full gap-4 rounded-xl border-2 p-5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ghl-yellow ${
                       on
-                        ? "border-brand/40 bg-background shadow-sm shadow-black/5"
-                        : "border-transparent hover:bg-background/60"
+                        ? "border-[#03101d] bg-white shadow-[0_16px_34px_rgba(0,0,0,0.28)]"
+                        : "border-transparent hover:bg-white/6"
                     }`}
                   >
-                    {/* Black icon sticker — a line glyph for the step, brand
-                        green when the step is active. */}
                     <span
-                      className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground transition-colors ${
-                        on ? "text-brand" : "text-white"
-                      }`}
+                      className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform ${accentTile(i)} ${on ? "-rotate-6" : ""}`}
                     >
                       <Icon size={17} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`block text-base font-semibold tracking-tight transition-colors sm:text-lg ${
-                          on ? "text-foreground" : "text-foreground/70"
+                        className={`block font-heading text-base font-semibold tracking-tight transition-colors sm:text-lg ${
+                          on ? "text-[#03101d]" : "text-foreground/80"
                         }`}
                       >
                         {step.title}
                       </span>
                       <span
                         className={`mt-1 block text-sm leading-relaxed transition-colors ${
-                          on ? "text-muted" : "text-muted/70"
+                          on ? "text-[#4b5563]" : "text-muted"
                         }`}
                       >
                         {step.blurb}
@@ -112,7 +111,9 @@ export default function ProcessJourneyClient({
           </ol>
 
           {/* ── Right: the active step, illustrated ──────────────────── */}
-          <div className="relative min-h-110 overflow-hidden rounded-xl border border-border bg-background lg:min-h-0">
+          {/* White poster card on the band — the art is white-canvas, so the
+              card and its inks are pinned light in every theme. */}
+          <div className="relative min-h-110 overflow-hidden rounded-xl border-2 border-[#03101d] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:min-h-0">
             {/* Crossfading illustration layers, clear of the label zone. Each
                 layer holds the art inside a framed WELL — bordered box with the
                 grid ground and brand wash (GrowthPillars signature), the
@@ -125,7 +126,7 @@ export default function ProcessJourneyClient({
                   i === activeArt ? "opacity-100" : "opacity-0"
                 }`}
               >
-                <div className="relative h-full w-full overflow-hidden rounded-xl border border-border bg-surface">
+                <div className="relative h-full w-full overflow-hidden rounded-xl border-2 border-[#03101d]/10 bg-[#f4f8fd]">
                   {/* Grid ground. */}
                   <div
                     aria-hidden="true"
@@ -142,11 +143,11 @@ export default function ProcessJourneyClient({
             ))}
 
             {/* The active step's label. */}
-            <div className="absolute inset-x-0 bottom-0 border-t border-border bg-surface/60 p-5 backdrop-blur-sm sm:px-8">
-              <p className="font-label text-xs font-semibold uppercase tracking-[0.2em] text-brand-text">
+            <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 border-t-2 border-[#03101d]/10 bg-white p-5 sm:px-8">
+              <span className="rounded-full bg-ghl-yellow px-3 py-1 font-heading text-xs font-bold text-[#03101d]">
                 Step {activeStep.number}
-              </p>
-              <p className="mt-1 text-lg font-bold tracking-tight text-foreground sm:text-xl">
+              </span>
+              <p className="font-heading text-lg font-bold tracking-tight text-[#03101d] sm:text-xl">
                 {activeStep.title}
               </p>
             </div>

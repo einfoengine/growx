@@ -39,14 +39,14 @@ function Card({
   priority?: boolean;
 }) {
   return (
-    <article className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-lg">
+    <article className="card-ink card-lift relative h-full w-full overflow-hidden">
       <Image
         src={image}
         alt=""
         fill
         priority={priority}
         sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
-        className="object-cover"
+        className="object-cover [filter:hue-rotate(95deg)_saturate(1.15)]"
       />
       {/* Clear at the top, deepening to black only across the bottom so the
           white copy stays legible without hiding the image. */}
@@ -55,7 +55,7 @@ function Card({
         className="absolute inset-0 bg-linear-to-t from-black from-12% via-black/55 via-35% to-transparent to-70%"
       />
       <div className="absolute inset-x-0 bottom-0 p-7">
-        <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+        <h3 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">
           {promise.title}
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-[15px]">
@@ -79,7 +79,7 @@ export default function WhiteLabelWall({ eyebrow, headline, sub, promises }: Pro
       <SectionHeader
         eyebrow={eyebrow}
         headlineText={headline}
-        headlineClassName="mt-4 text-3xl font-bold leading-[1.2] tracking-tight text-foreground sm:text-4xl"
+        headlineClassName="mt-5 font-heading text-3xl font-bold leading-[1.28] tracking-tight text-balance sm:text-4xl md:text-5xl"
         sub={sub}
         subClassName="mt-4 text-base leading-relaxed text-muted"
       />

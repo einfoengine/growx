@@ -122,7 +122,7 @@ export default function HeroAnimatedContent({
           className={
             isHome
               ? "hero-eyebrow"
-              : "font-label text-xs font-semibold uppercase tracking-[0.18em] text-background/70 sm:text-sm"
+              : "font-heading text-xs font-semibold"
           }
           variants={itemVariants}
         >
@@ -133,22 +133,29 @@ export default function HeroAnimatedContent({
             className={
               isHome
                 ? "inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                : "inline-flex items-baseline gap-1.5 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                : "inline-flex items-center gap-2 rounded-full border border-ink/15 bg-background/70 px-4 py-1.5 text-foreground transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             }
           >
-            {isHome && (
+            {isHome ? (
               <span
                 aria-hidden="true"
                 className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-brand"
               />
+            ) : (
+              <span aria-hidden="true" className="flex gap-1">
+                <span className="h-2 w-2 rounded-full bg-brand" />
+                <span className="h-2 w-2 rounded-full bg-ghl-yellow" />
+                <span className="h-2 w-2 rounded-full bg-ghl-green" />
+              </span>
             )}
-            <span className="inline-flex items-baseline gap-1.5">
-              {data.eyebrow.label}{" "}
-              <Typewriter
-                words={["vendor", "team member", "department"]}
-                className="text-brand"
-              />
-            </span>
+            {isHome ? (
+              <span className="inline-flex items-baseline gap-1.5">
+                {data.eyebrow.label}{" "}
+                <Typewriter words={["vendor", "team member", "department"]} className="text-brand" />
+              </span>
+            ) : (
+              data.eyebrow.label
+            )}
           </Link>
         </motion.p>
 
@@ -167,8 +174,8 @@ export default function HeroAnimatedContent({
               id={`${data.id}-headline`}
               parts={data.headline.parts}
               as="h1"
-              className={L.headline}
-              highlightClassName="text-gradient-brand"
+              className={`${L.headline} text-balance`}
+              highlightClassName="sticker-highlight"
               underlineHighlight={false}
             />
           </motion.div>
@@ -214,9 +221,8 @@ export default function HeroAnimatedContent({
                   label={cta.label}
                   href={cta.href}
                   variant={isPrimary ? "primary" : "secondary"}
-                  darkBg
                   icon={<ArrowRight size={isPrimary ? 16 : 14} />}
-                  className={isPrimary ? "shadow-sm hover:shadow-[0_0_28px_rgba(16,185,129,0.35)]" : ""}
+                  className={isPrimary ? "shadow-sm hover:shadow-[0_0_28px_rgba(24,139,246,0.35)]" : ""}
                 />
               </motion.div>
             );
@@ -228,7 +234,7 @@ export default function HeroAnimatedContent({
         {data.ctaNote && (
           <motion.p
             id={`${data.id}-cta-note`}
-            className="mt-3 text-xs text-white/50"
+            className="mt-3 text-xs text-muted"
             variants={statVariants}
           >
             {data.ctaNote}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /* ── Step illustrations ────────────────────────────────────────
    Same visual language as the GrowthPillars card art ("What we take off your
-   plate"): white cards with low-opacity ink lines and emerald-gradient accents
+   plate"): white cards with low-opacity ink lines and blue-gradient accents
    on a light ground. All decorative (aria-hidden). One per process step, in
    step order; viewBox matches the GrowthPillars art so proportions feel like
    one family. */
@@ -13,8 +13,8 @@ function CallArt() {
     <svg id="gw-step-art-call" viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="pj-brand-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
@@ -26,7 +26,7 @@ function CallArt() {
       <circle cx="70" cy="44" r="3" fill="rgba(10,10,10,0.14)" />
 
       {/* You — big tile. */}
-      <rect x="46" y="56" width="72" height="64" rx="10" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.28)" />
+      <rect x="46" y="56" width="72" height="64" rx="10" fill="rgba(24,139,246,0.1)" stroke="rgba(24,139,246,0.28)" />
       <circle cx="82" cy="78" r="9" fill="rgba(10,10,10,0.28)" />
       <path d="M67 104 a15 12 0 0 1 30 0z" fill="rgba(10,10,10,0.28)" />
 
@@ -61,7 +61,7 @@ function CallArt() {
       </g>
 
       {/* Sparkle. */}
-      <path className="animate-art-twinkle" d="M206 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#10b981" opacity="0.5" />
+      <path className="animate-art-twinkle" d="M206 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#188bf6" opacity="0.5" />
     </svg>
   );
 }
@@ -72,8 +72,8 @@ function OrderArt() {
     <svg id="gw-step-art-order" viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="pj-brand-b" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
@@ -87,8 +87,8 @@ function OrderArt() {
         { y: 118, w: 48, price: "$290", on: false },
       ].map((row) => (
         <g key={row.y}>
-          <rect x="50" y={row.y - 10} width="10" height="10" rx="3" fill={row.on ? "url(#pj-brand-b)" : "rgba(16,185,129,0.18)"} />
-          <rect x="68" y={row.y - 9} width={row.w} height="6" rx="3" fill={row.on ? "rgba(16,185,129,0.28)" : "rgba(10,10,10,0.1)"} />
+          <rect x="50" y={row.y - 10} width="10" height="10" rx="3" fill={row.on ? "url(#pj-brand-b)" : "rgba(24,139,246,0.18)"} />
+          <rect x="68" y={row.y - 9} width={row.w} height="6" rx="3" fill={row.on ? "rgba(24,139,246,0.28)" : "rgba(10,10,10,0.1)"} />
           <rect x="68" y={row.y + 1} width="38" height="5" rx="2.5" fill="rgba(10,10,10,0.07)" />
           {/* Fixed price chip. */}
           <rect x="142" y={row.y - 11} width="34" height="17" rx="8.5" fill={row.on ? "url(#pj-brand-b)" : "rgba(10,10,10,0.06)"} />
@@ -116,11 +116,11 @@ function OrderArt() {
       <g opacity="0.7">
         <rect x="24" y="120" width="40" height="24" rx="10" fill="rgba(10,10,10,0.06)" />
         <line x1="32" y1="132" x2="56" y2="132" stroke="rgba(10,10,10,0.3)" strokeWidth="1.6" strokeLinecap="round" />
-        <line x1="28" y1="142" x2="60" y2="122" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
+        <line x1="28" y1="142" x2="60" y2="122" stroke="#188bf6" strokeWidth="2" strokeLinecap="round" />
       </g>
 
       {/* Sparkle. */}
-      <path className="animate-art-twinkle" d="M206 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#10b981" opacity="0.5" />
+      <path className="animate-art-twinkle" d="M206 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#188bf6" opacity="0.5" />
     </svg>
   );
 }
@@ -131,8 +131,8 @@ function ProduceArt() {
     <svg id="gw-step-art-produce" viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="pj-brand-c" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
@@ -152,7 +152,7 @@ function ProduceArt() {
               <path d={`M47.5 ${row.y} l3 3 5 -6`} stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </>
           ) : (
-            <circle cx="52" cy={row.y} r="8.5" fill="none" stroke="rgba(16,185,129,0.4)" strokeWidth="2" strokeDasharray={row.p > 0.5 ? "0" : "3 3"} />
+            <circle cx="52" cy={row.y} r="8.5" fill="none" stroke="rgba(24,139,246,0.4)" strokeWidth="2" strokeDasharray={row.p > 0.5 ? "0" : "3 3"} />
           )}
           <rect x="70" y={row.y - 8} width="86" height="6" rx="3" fill="rgba(10,10,10,0.08)" />
           {/* In-flight bars fill and reset in a loop (staggered per row). */}
@@ -164,7 +164,7 @@ function ProduceArt() {
             width={86 * row.p}
             height="6"
             rx="3"
-            fill={row.done ? "rgba(16,185,129,0.28)" : "url(#pj-brand-c)"}
+            fill={row.done ? "rgba(24,139,246,0.28)" : "url(#pj-brand-c)"}
           />
           <rect x="70" y={row.y + 2} width="52" height="5" rx="2.5" fill="rgba(10,10,10,0.07)" />
         </g>
@@ -191,8 +191,8 @@ function ProduceArt() {
       </g>
 
       {/* Sparkles. */}
-      <path className="animate-art-twinkle" d="M28 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#10b981" opacity="0.55" />
-      <path className="animate-art-twinkle" d="M200 122 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#10b981" opacity="0.4" />
+      <path className="animate-art-twinkle" d="M28 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#188bf6" opacity="0.55" />
+      <path className="animate-art-twinkle" d="M200 122 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#188bf6" opacity="0.4" />
     </svg>
   );
 }
@@ -203,8 +203,8 @@ function DeliverArt() {
     <svg id="gw-step-art-deliver" viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="pj-brand-d" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
@@ -221,8 +221,8 @@ function DeliverArt() {
       <rect x="68" y="84" width="66" height="5" rx="2.5" fill="rgba(10,10,10,0.08)" />
       <rect x="68" y="96" width="74" height="5" rx="2.5" fill="rgba(10,10,10,0.08)" />
       {/* Approved stamp row. */}
-      <rect x="68" y="112" width="44" height="16" rx="8" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.35)" />
-      <path d="M76 120 l3 3 6 -7" stroke="#047857" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <rect x="68" y="112" width="44" height="16" rx="8" fill="rgba(24,139,246,0.14)" stroke="rgba(24,139,246,0.35)" />
+      <path d="M76 120 l3 3 6 -7" stroke="#155eef" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
 
       {/* Send — paper plane up-right, off the doc — floats gently. */}
       <g className="animate-art-float">
@@ -230,7 +230,7 @@ function DeliverArt() {
         <path d="M182 82 l24 -26" stroke="#ffffff" strokeWidth="1.6" opacity="0.8" />
       </g>
       {/* Motion dashes. */}
-      <path d="M150 60 h12 M144 70 h10" stroke="rgba(16,185,129,0.5)" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6" />
+      <path d="M150 60 h12 M144 70 h10" stroke="rgba(24,139,246,0.5)" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6" />
 
       {/* Client heart, bottom-right — soft pulse. */}
       <g className="animate-art-pulse">
@@ -242,7 +242,7 @@ function DeliverArt() {
       </g>
 
       {/* Sparkle. */}
-      <path className="animate-art-twinkle" d="M40 118 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#10b981" opacity="0.5" />
+      <path className="animate-art-twinkle" d="M40 118 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#188bf6" opacity="0.5" />
     </svg>
   );
 }

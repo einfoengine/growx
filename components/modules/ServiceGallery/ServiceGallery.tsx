@@ -79,9 +79,9 @@ const TONE: Record<Tone, { panel: string; sub: string; chip: string }> = {
     chip: "bg-white/12 text-white ring-1 ring-white/20",
   },
   brand: {
-    panel: "bg-gradient-brand text-black border-white/10",
-    sub: "text-black/70",
-    chip: "bg-black/12 text-black ring-1 ring-black/15",
+    panel: "bg-gradient-brand text-white border-white/10",
+    sub: "text-white/80",
+    chip: "bg-white/15 text-white ring-1 ring-white/20",
   },
   surface: {
     panel: "bg-surface text-foreground border-border",

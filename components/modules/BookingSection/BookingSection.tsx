@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 import { GHL_BOOKING_URL, GHL_EMBED_SCRIPT } from "@/lib/config/conversion";
 import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
 import ModuleTitle from "@/components/elements/ModuleTitle";
+import WaveStripes from "@/components/elements/WaveStripes";
 
 const POINTS = [
   "A 30-minute call with our founding team",
@@ -56,69 +57,69 @@ export default function BookingSection({
   return (
     <section
       id="gw-mod-book"
-      // Stays black in BOTH themes — the close matches the home CtaBanner
-      // standard (strongest contrast at the moment of action).
+      data-band="dark"
       data-nav-theme="dark"
-      className="relative isolate overflow-hidden bg-foreground text-background"
+      className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,#123fbf_0%,#06205e_45%,#03101d_100%)] text-white"
     >
-      {/* Emerald bloom + faint grid, matching the site's dark CTA treatment. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_65%_60%_at_50%_0%,#000,transparent_80%)]"
-      >
-        <div className="absolute -top-40 left-1/2 h-130 w-[760px] -translate-x-1/2 rounded-full bg-(--brand-soft) blur-[140px]" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000,transparent_85%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_70%_60%_at_50%_20%,#000,transparent_85%)]"
       />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-[10%] -z-10 h-72 w-72 rounded-full bg-ghl-yellow/30 blur-[110px]" />
+      <WaveStripes className="absolute -left-8 bottom-0 -z-10 hidden h-32 w-72 -scale-x-100 md:block" />
 
       <div className="container-1200 gw-section">
         {title}
         {moduleTitle && <ModuleTitle id="gw-booking-section-module-title">{moduleTitle}</ModuleTitle>}
-        {/* Top: the pitch, centered */}
         <ScrollFadeIn delay={0.1}>
-          <div className="mx-auto max-w-2xl text-center">
-            <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap items-start justify-center gap-x-8 gap-y-3">
-              {POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/15">
-                    <Check size={12} strokeWidth={3} className="text-brand" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm leading-relaxed text-white/80 sm:text-[15px]">
-                    {point}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-3">
+            {POINTS.map((point) => (
+              <li
+                key={point}
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 py-1.5 pr-4 pl-1.5 text-sm font-medium text-white"
+              >
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-[#03101d] bg-ghl-green">
+                  <Check size={12} strokeWidth={3.5} className="text-[#03101d]" aria-hidden="true" />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
         </ScrollFadeIn>
 
-        {/* Bottom: the live calendar, framed */}
-        <ScrollFadeIn delay={0.25}>
-          <div
-            ref={sentinelRef}
-            className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl shadow-black/40 sm:mt-14"
-          >
-            {loaded ? (
+        {/* The live calendar, in a white poster frame (no colour inversion). */}
+        <div
+          ref={sentinelRef}
+          className="relative mx-auto mt-10 max-w-4xl overflow-hidden rounded-xl border-2 border-[#03101d] bg-white shadow-[10px_10px_0_rgba(3,16,29,0.55)] sm:mt-12"
+        >
+          <div className="flex items-center gap-2 border-b-2 border-[#03101d] bg-[#f4f8fd] px-4 py-2.5">
+            <span aria-hidden="true" className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-brand" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ghl-yellow" />
+              <span className="h-2.5 w-2.5 rounded-full bg-ghl-green" />
+            </span>
+            <span className="font-heading text-xs font-semibold text-[#07223d]">growX partnership call · 30 min</span>
+          </div>
+          {/* GHL's embed script keeps the iframe hidden until the calendar is
+              ready, so the loader sits underneath and holds the frame height. */}
+          <div className="relative min-h-168 bg-white">
+            <div className="absolute inset-0 grid place-items-center">
+              <div className="flex flex-col items-center gap-3 text-sm font-medium text-[#4b5563]">
+                <span aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-[3px] border-brand/25 border-t-brand motion-reduce:animate-none" />
+                Loading the calendar…
+              </div>
+            </div>
+            {loaded && (
               <iframe
                 src={GHL_BOOKING_URL}
                 title="growX Partnership Call booking calendar"
                 id="gw-home-booking-calendar"
-                className="h-168 w-full border-0"
+                className="relative z-10 h-168 w-full border-0 bg-white"
                 scrolling="auto"
-                // Cross-origin widget can't be styled directly; invert its
-                // rendered pixels to fake a dark theme, hue-rotate to keep
-                // colors roughly true.
-                style={{ filter: "invert(1) hue-rotate(180deg)" }}
               />
-            ) : (
-              <div className="grid h-168 place-items-center text-sm text-white/50">
-                Loading the calendar…
-              </div>
             )}
           </div>
-        </ScrollFadeIn>
+        </div>
       </div>
     </section>
   );

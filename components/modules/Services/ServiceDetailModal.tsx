@@ -6,6 +6,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Play, Sparkles, X } from "lucide-react";
 import type { Service, ServiceMedia } from "./servicesData";
 
+/** The stock service photos were graded green (the old brand); shift them to
+ *  HighLevel blue. Portfolio work is shown untouched. */
+const brandTint = (src: string) =>
+  src.startsWith("/assets/services/") ? " [filter:hue-rotate(95deg)_saturate(1.15)]" : "";
+
 type ServiceDetailModalProps = {
   service: Service | null;
   /** Dismiss via close button, backdrop, or Escape. Parent restores focus. */
@@ -191,7 +196,7 @@ export default function ServiceDetailModal({
                       <img
                         src={active.src}
                         alt={active.alt ?? service.title}
-                        className="h-full w-full object-cover"
+                        className={`h-full w-full object-cover${brandTint(active.src)}`}
                       />
                     )}
                   </div>
@@ -213,7 +218,7 @@ export default function ServiceDetailModal({
                           <img
                             src={m.poster ?? m.src}
                             alt=""
-                            className="h-full w-full object-cover"
+                            className={`h-full w-full object-cover${brandTint(m.poster ?? m.src)}`}
                           />
                           {m.type === "video" && (
                             <span className="absolute inset-0 grid place-items-center bg-black/40">
@@ -271,7 +276,7 @@ export default function ServiceDetailModal({
               <a
                 href="#book"
                 onClick={handleBook}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-black transition-all hover:scale-[1.01] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.01] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 Book a meeting
                 <ArrowUpRight size={16} aria-hidden="true" />

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, PenLine } from "lucide-react";
 import Hero from "@/components/modules/Hero";
 import BookingSection from "@/components/modules/BookingSection/BookingSection";
-import Eyebrow from "@/components/elements/Eyebrow";
+import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
+import { accentTile } from "@/lib/ui/accents";
 import { getSite } from "@/lib/content";
 import type { HeroContent } from "@/lib/content";
 
@@ -24,7 +25,6 @@ const heroData: HeroContent = {
       { type: "highlight", value: "one call away." },
     ],
   },
-  tagline: "growX partnership",
   sub: "Thirty minutes with our founding team: we map what you're fulfilling today, set up your partner account, and you leave with a bench behind your brand. Free to start — no commitment, no card.",
   ctas: [
     {
@@ -50,73 +50,74 @@ const heroData: HeroContent = {
 
 export default async function BecomeAPartnerPage() {
   const site = await getSite();
+  const alternatives = [
+    {
+      id: "partner-alt-email",
+      icon: Mail,
+      kicker: "Email us",
+      title: "Not a call person?",
+      body: "Email works. A human replies within one business day.",
+      label: site.email,
+      href: `mailto:${site.email}`,
+    },
+    {
+      id: "partner-alt-form",
+      icon: PenLine,
+      kicker: "Prefer writing?",
+      title: "Send the short form.",
+      body: "Skip the call and tell us what you sell. You get a straight, human answer within one business day.",
+      label: "Send the form",
+      href: "/contact#contact-form",
+    },
+  ];
+
   return (
     <>
       <Hero data={heroData} variant="compact" />
-      <BookingSection />
+      <BookingSection
+        title={
+          <SectionTitle
+            id="gw-partner-book-title"
+            eyebrow="Pick a time"
+            headline={[
+              { type: "text", value: "Thirty minutes.\n" },
+              { type: "highlight", value: "A straight answer." },
+            ]}
+            sub="Choose a slot that suits you. We'll map your fulfillment and set up your partner account on the call."
+          />
+        }
+      />
 
-      {/* ── The no-call alternatives: email, or the short contact form.
-          Black contrast band (stays dark in both themes), two bordered
-          columns with mono corner indexes — the GHL Video pattern, in the
-          growX palette. */}
       <section
         id="gw-page-partner-alt"
         aria-label="Alternatives to booking a call"
-        data-nav-theme="dark"
-        className="relative border-t border-white/10 bg-foreground text-background"
+        className="relative bg-surface text-foreground"
       >
-        <div className="container-1200 py-0">
-          <div className="grid sm:grid-cols-2">
-            <div className="relative flex flex-col items-start gap-4 border-b border-white/10 px-2 py-12 sm:border-b-0 sm:border-r sm:py-16 sm:pr-12">
-              <Eyebrow text="Email us" />
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Not a call person?
-              </h2>
-              <p className="text-base text-white/60">
-                Email works. A human replies within one business day.
-              </p>
+        <div className="container-1200 gw-section">
+          <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
+            {alternatives.map((alt, i) => (
               <a
-                href={`mailto:${site.email}`}
-                className="group mt-2 inline-flex items-center gap-2 text-lg font-bold text-brand transition-opacity hover:opacity-80"
+                key={alt.id}
+                id={alt.id}
+                href={alt.href}
+                className="card-ink group flex flex-col items-start gap-3 p-7 transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--ink)]"
               >
-                {site.email}
-                <ArrowRight
-                  size={18}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
+                <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${accentTile(i)}`}>
+                  <alt.icon size={20} aria-hidden="true" />
+                </span>
+                <span className="font-heading text-xs font-semibold tracking-[0.16em] text-muted uppercase">
+                  {alt.kicker}
+                </span>
+                <span className="font-heading text-2xl font-bold tracking-tight">{alt.title}</span>
+                <span className="text-sm leading-relaxed text-muted">{alt.body}</span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-3 font-heading text-base font-semibold text-brand-text">
+                  {alt.label}
+                  <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-ink transition-colors group-hover:bg-ghl-yellow">
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </span>
               </a>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-4 right-4 font-mono text-xs text-brand/70"
-              >
-                [ 01 ]
-              </span>
-            </div>
-            <div className="relative flex flex-col items-start gap-4 px-2 py-12 sm:py-16 sm:pl-12">
-              <Eyebrow text="Prefer writing?" />
-              <p className="mt-6 text-base leading-relaxed text-white/60 sm:mt-10">
-                Skip the call and send the short form instead. You get a
-                straight, human answer within one business day.
-              </p>
-              <a
-                href="/contact"
-                className="group mt-2 inline-flex items-center gap-2 text-lg font-bold text-brand transition-opacity hover:opacity-80"
-              >
-                Send the form
-                <ArrowRight
-                  size={18}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </a>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-4 right-4 font-mono text-xs text-brand/70"
-              >
-                [ 02 ]
-              </span>
-            </div>
+            ))}
           </div>
         </div>
       </section>

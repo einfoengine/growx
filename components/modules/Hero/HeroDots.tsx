@@ -19,7 +19,7 @@ const DOT = 1.1; // dot radius
 const RADIUS = 135; // cursor light radius
 const BASE_ALPHA = 0.07; // resting dot brightness
 const SPARKLE_CHANCE = 0.45; // avg new sparkles spawned per frame
-const BRAND = [16, 185, 129]; // emerald, matches --brand
+const BRAND = [24, 139, 246]; // blue, matches --brand
 
 /** Interactive dot field for the hero: dots brighten (and tint green) near the
  *  cursor, and every so often a random dot flickers with a dim light. Canvas so

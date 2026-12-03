@@ -14,76 +14,74 @@
 :root {
   /* Surfaces & text */
   --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted: #6b7280;
+  --foreground: #07223d;
+  --muted: #4b5563;
   --border: #e5e7eb;
-  --surface: #f1f0ec;
-  --accent: #0a0a0a;
+  --surface: #f4f8fd;
+  --accent: #07223d;
 
   /* Brand */
-  --brand: #10b981;
-  --brand-strong: #059669;
-  /* Logo-derived gradient (the X fades top to bottom through these stops). */
-  --brand-grad-from: #10b981;
-  --brand-grad-to: #047857;
-  --brand-soft: rgba(16, 185, 129, 0.18);
-  /* Accessible brand for SMALL text on light surfaces. --brand itself is only
-     2.54:1 on --background and 2.36:1 on --surface — fine as a *background*
-     (text-black on bg-brand is 8.3:1) but it fails WCAG AA as a text colour.
-     Use text-brand-text for brand-tinted copy; keep bg-brand for fills. */
-  --brand-text: #047857;
+  /* HighLevel blue. Fills that carry white text use the gradient (#0b6bf2 ->
+     #3d4aff, both >= 4.5:1 against white); flat --brand is 3.3:1 on white, so
+     it is for icons, rings and accents, not small text. */
+  --brand: #188bf6;
+  --brand-strong: #0b6bf2;
+  --brand-grad-from: #0b6bf2;
+  --brand-grad-to: #3d4aff;
+  --brand-soft: rgba(24, 139, 246, 0.18);
+  /* Accessible brand for SMALL text on light surfaces (5.9:1 on white). */
+  --brand-text: #0b5cd5;
+  /* The other two HighLevel logo colours (blue is --brand). Fills and
+     illustration only: neither meets text contrast on white. */
+  --ghl-yellow: #ffbc00;
+  --ghl-green: #37ca37;
+  /* Illustration ink: the outline colour of the hero art, reused on cards and
+     tiles so every section speaks the same flat-poster language. */
+  --ink: #03101d;
 
   /* Footer */
-  --footer-bg: #0a0a0a;
-  --footer-fg: #f5f5f5;
-  --footer-muted: #9ca3af;
+  --footer-bg: #0a0a0f;
+  --footer-fg: #ffffff;
+  --footer-muted: #6b7280;
 
   /* Type */
-  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   /* Layout */
   --container-max: 1400px;
+
+  /* The page canvas — the ground the framed section cards float on, exposed as
+     the 5px gutters around every card and in the overscroll region. Pure black
+     in both themes (see base.css). Kept OFF --background/--foreground on
+     purpose: the dark cards are #0a0a0a, and a canvas at the same value would
+     merge with them and erase the frame entirely. */
+  --canvas: #020a14;
+  /* With a black canvas there is no longer any contrast between the ground and
+     a near-black card, so the card edge is drawn rather than implied. */
+  --frame-edge: rgba(255, 255, 255, 0.1);
 }
 
 /* ============================================================================
-   LIGHT THEME  ( <html data-theme="light"> )
+   LIGHT SITE  ( <html data-theme="light">, stamped in app/layout.tsx )
    ----------------------------------------------------------------------------
-   The site's default is the dark-canvas look (no attribute needed / data-theme
-   "dark"). The toggle (<ThemeToggle>) sets data-theme="light" on <html> for the
-   all-white variant. Two mechanisms:
-
-   1. Global surfaces — the body canvas and footer tokens flip to light here.
-
-   2. Dark bands — any element carrying `data-dark-surface` (the hero, the
-      partner marquee, inner dark cards, etc.) is repainted light by the scoped
-      block below. It remaps the handful of dark-on utilities those regions use
-      (bg-foreground, text-white/background, and the white/xx alpha borders &
-      fills) in ONE place, so individual components don't each need a `light:`
-      rewrite. Unlayered on purpose: unlayered rules win over Tailwind's layered
-      utilities, so no !important is required.
-
-   The `light:` custom variant is available for the cases the scoped remap can't
-   reach (swapping an image, hiding a dark-only glow, etc.). */
+   The site has one look: light content with navy bands (data-band="dark").
+   Legacy modules built dark carry `data-dark-surface`; the scoped block below
+   repaints them light by remapping the dark-on utilities they use. Unlayered
+   on purpose: unlayered rules beat Tailwind's layered utilities.
+   The `light:` variant stays available for one-off overrides. */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
-
-:root {
-  color-scheme: dark;
-}
 
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Footer flips from near-black to white. */
-  --footer-bg: #ffffff;
-  --footer-fg: #0a0a0a;
-  --footer-muted: #6b7280;
+  /* Soft blue-grey ground: the white cards float on it with gentle gutters
+     instead of sitting in a heavy black frame. */
+  --canvas: #e4eaf3;
+  --frame-edge: transparent;
 }
 
-/* Body canvas is INVERTED per theme (user standard): white canvas behind the
-   dark site (base.css), BLACK canvas behind the light site — the framed cards
-   always sit on a contrasting ground. */
 [data-theme="light"] body {
-  background: #0a0a0a;
+  background: var(--canvas);
   color: var(--foreground);
 }
 
@@ -97,7 +95,7 @@
   background-color: var(--background);
 }
 [data-theme="light"] [data-dark-surface] .text-background,
-[data-theme="light"] [data-dark-surface] .text-white {
+[data-theme="light"] [data-dark-surface] .text-white:not([class*="bg-gradient-brand"], [class*="bg-brand"]) {
   color: var(--foreground);
 }
 /* Any text-white/NN or text-background/NN opacity → muted; any border/bg
@@ -122,17 +120,8 @@
 [data-theme="light"] [data-dark-surface] .hero-sub {
   color: var(--muted);
 }
-[data-theme="light"] [data-dark-surface] .hero-stat {
-  border-color: var(--border);
-  color: var(--muted);
-}
-/* Dark-section button variants: on a repainted-light band, "primary on dark"
-   (white fill) must flip to the light-section primary (dark fill) and the
-   ghost outline must use the light border/text. */
-[data-theme="light"] [data-dark-surface] .btn-primary-dark {
-  background-color: var(--foreground);
-  color: var(--background);
-}
+/* Dark-section ghost button: on a repainted-light band the outline must use
+   the light border/text. (Primary is the brand gradient in every theme.) */
 [data-theme="light"] [data-dark-surface] .btn-secondary-dark {
   border-color: var(--border);
   color: var(--foreground);
@@ -140,15 +129,49 @@
   background-color: rgba(10, 10, 10, 0.04);
 }
 
-/* Footer uses the same white/xx internals. */
-[data-theme="light"] footer [class*="border-white/"] {
-  border-color: var(--border);
+
+/* ============================================================================
+   DARK THEME  ( <html data-theme="dark">, set by ThemeScript / ThemeToggle )
+   ----------------------------------------------------------------------------
+   Keeps the light theme's rhythm instead of flattening it: content sections
+   become deep navy, navy bands step UP to bright HighLevel royal so they still
+   stand out, and white bands (data-band="light") stay white. Card outlines
+   soften from ink to a cool light line. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #03101d;
+  --foreground: #eef3fa;
+  --muted: #9fb0c6;
+  --border: rgba(255, 255, 255, 0.12);
+  --surface: #061a2e;
+  --accent: #fafafa;
+  --brand-text: #5cb0ff;
+  --brand-soft: rgba(24, 139, 246, 0.22);
+  --ink: rgba(196, 214, 240, 0.42);
 }
-[data-theme="light"] footer [class*="bg-white/"] {
-  background-color: var(--surface);
-}
-[data-theme="light"] footer .hover\:text-white:hover {
+[data-theme="dark"] body {
+  background: var(--canvas);
   color: var(--foreground);
+}
+/* Legacy dark-built modules: keep their dark fill and light text. */
+[data-theme="dark"] .bg-foreground {
+  background-color: #0a2240;
+}
+[data-theme="dark"] .text-background {
+  color: #f5f7fa;
+}
+[data-theme="dark"] [class*="text-background/"] {
+  color: rgba(245, 247, 250, 0.75);
+}
+/* Navy bands become royal: the contrast step the light theme gets from
+   white-to-navy, dark gets from navy-to-royal. Inner cards sit a notch darker. */
+[data-theme="dark"] [data-band="dark"] {
+  background-image: radial-gradient(ellipse 90% 75% at 50% 0%, #2a5cf6 0%, #1440c4 45%, #0b2a86 100%);
+  --background: #08214f;
+  --surface: #0b2a66;
+  --ink: rgba(255, 255, 255, 0.28);
 }
 
 @theme inline {
@@ -161,10 +184,15 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-text: var(--brand-text);
+  --color-ghl-yellow: var(--ghl-yellow);
+  --color-ghl-green: var(--ghl-green);
+  --color-ink: var(--ink);
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-label: "Chillax", var(--font-manrope), sans-serif;
+  --font-label: var(--font-poppins), ui-sans-serif, sans-serif;
+  --font-wordmark: var(--font-space-grotesk), "Space Grotesk", sans-serif;
 }
 
 /* Hero title size — one dial for the headline scale. Fluid via clamp so it
@@ -196,54 +224,49 @@
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
-   TRUE DARK THEME
-   Flip the neutral tokens so the (designed-light) content sections render as
-   dark cards. --foreground becomes the INK (light); the black contrast bands
-   and dark inner cards keep their fill via the explicit .bg-foreground /
-   .text-background remaps below — same technique as the light-theme remap of
-   data-dark-surface sections, just pointed the other way.
+   DARK BAND  (<section data-band="dark">)
+   Re-points the neutral tokens inside one section, so a module built on
+   bg-background / text-foreground / border-border renders as a deep-navy band
+   in the light theme without touching its markup. Mirrors the true-dark
+   remaps for the explicit contrast utilities. Pair with data-nav-theme="dark"
+   so the frame drops seam diamonds against the light neighbours.
    ──────────────────────────────────────────────────────────────────────────── */
-:root[data-theme="dark"] {
-  --background: #101114;
-  --foreground: #f5f6f7;
-  --muted: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.14);
-  --surface: #1c1e23;
+[data-band="dark"] {
+  --background: #04162b;
+  --foreground: #f5f7fa;
+  --muted: #a3b1c4;
+  --border: rgba(255, 255, 255, 0.12);
+  --surface: #07223d;
   --accent: #fafafa;
-  --brand-text: #34d399;
+  --brand-text: #4fa8fa;
+  --frame-edge: rgba(255, 255, 255, 0.1);
+  --ink: rgba(255, 255, 255, 0.22);
+  --sticker: var(--ghl-green);
+  color-scheme: dark;
+  color: var(--foreground);
 }
-
-/* Bands + dark inner cards: bg-foreground stays a BLACK fill (never the
-   flipped light ink), and text-background stays light text. */
-:root[data-theme="dark"] .bg-foreground {
-  background-color: #0a0a0a;
+[data-band="dark"] .bg-foreground {
+  background-color: #011d38;
 }
-:root[data-theme="dark"] .text-background {
+[data-band="dark"] .text-background {
   color: #f5f6f7;
 }
-/* Opacity variants (text-background/70 etc.) are distinct class names the
-   exact selector above can't match — cover them by attribute. Every current
-   usage is a light-text-on-dark-surface intent (featured pricing card rows,
-   the inner-hero kicker), so a single readable light value is correct. */
-:root[data-theme="dark"] [class*="text-background/"] {
+[data-band="dark"] [class*="text-background/"] {
   color: rgba(245, 246, 247, 0.75);
 }
 
-/* Hero component classes bake their colors in via @apply, so the class
-   remaps above can't reach them — pin the designed dark-hero palette. */
-:root[data-theme="dark"] .hero-headline,
-:root[data-theme="dark"] .hero-tagline {
-  color: #fafafa;
-}
-:root[data-theme="dark"] .hero-eyebrow,
-:root[data-theme="dark"] .hero-sub,
-:root[data-theme="dark"] .hero-stat {
-  color: rgba(250, 250, 250, 0.75);
-}
-
-/* Dark-band buttons: "primary on a black band" must stay the light-filled
-   button (bg-background would now resolve to a dark fill). */
-:root[data-theme="dark"] .btn-primary-dark {
-  background-color: #f5f6f7;
-  color: #0a0a0a;
+/* LIGHT BAND  (<section data-band="light">) — the mirror of the dark band: a
+   section that stays white/whitish in the dark theme too. */
+[data-band="light"] {
+  --background: #ffffff;
+  --foreground: #07223d;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --surface: #f4f8fd;
+  --accent: #07223d;
+  --brand-text: #0b5cd5;
+  --ink: #03101d;
+  --frame-edge: transparent;
+  color-scheme: light;
+  color: var(--foreground);
 }

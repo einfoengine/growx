@@ -1,56 +1,17 @@
-"use client";
-
-import { useEffect, useState, useRef } from "react";
-import { useInView } from "framer-motion";
-
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
+/** Section label in the hero's style: a pill carrying the three HighLevel
+ *  logo colours as dots. */
 export default function Eyebrow({ text, className = "", id }: { text: string; className?: string; id?: string }) {
-  const [displayText, setDisplayText] = useState(text.toUpperCase());
-  const ref = useRef<HTMLParagraphElement>(null);
-  const isInView = useInView(ref, { amount: "some", margin: "-50px" });
-  
-  useEffect(() => {
-    if (!isInView) {
-      setDisplayText(text.toUpperCase()); 
-      return;
-    }
-    
-    let iteration = 0;
-    const upperText = text.toUpperCase();
-    
-    // First frame immediately to prevent flash of unscrambled text when re-entering
-    setDisplayText(
-      upperText.split("").map((l) => l === " " ? " " : LETTERS[Math.floor(Math.random() * LETTERS.length)]).join("")
-    );
-
-    const interval = setInterval(() => {
-      setDisplayText(
-        upperText
-          .split("")
-          .map((letter, index) => {
-            if (index < iteration) {
-              return upperText[index];
-            }
-            if (letter === " ") return " ";
-            return LETTERS[Math.floor(Math.random() * LETTERS.length)];
-          })
-          .join("")
-      );
-
-      if (iteration >= upperText.length) {
-        clearInterval(interval);
-      }
-
-      iteration += 1 / 2; // Controls speed of unscramble
-    }, 30);
-
-    return () => clearInterval(interval);
-  }, [text, isInView]);
-
   return (
-    <p ref={ref} id={id} className={`font-label text-xs font-semibold uppercase tracking-[0.18em] text-brand ${className}`}>
-      [ {displayText} ]
+    <p
+      id={id}
+      className={`inline-flex items-center gap-2 rounded-full border border-ink/15 bg-background/70 px-4 py-1.5 font-heading text-xs font-semibold tracking-wide text-foreground backdrop-blur-sm ${className}`}
+    >
+      <span aria-hidden="true" className="flex gap-1">
+        <span className="h-2 w-2 rounded-full bg-brand" />
+        <span className="h-2 w-2 rounded-full bg-ghl-yellow" />
+        <span className="h-2 w-2 rounded-full bg-ghl-green" />
+      </span>
+      {text}
     </p>
   );
 }

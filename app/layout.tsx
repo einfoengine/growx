@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Geist_Mono } from "next/font/google";
+import { Inter, Poppins, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { getSite } from "@/lib/content";
 import MotionProvider from "@/components/elements/MotionProvider";
 import Analytics from "@/components/elements/Analytics";
@@ -7,11 +7,25 @@ import ChatWidget from "@/components/elements/ChatWidget";
 import ThemeScript from "@/components/elements/ThemeScript";
 import "./globals.css";
 
-// Manrope - primary typeface for headings and body (brand guideline).
-const manrope = Manrope({
-  variable: "--font-manrope",
+// HighLevel-family type: Poppins for headings and labels, Inter for body.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Footer reveal wordmark only (dot-matrix canvas reads the computed family).
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -43,15 +57,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      // Light by default; ThemeScript swaps in the saved or system choice
+      // before paint.
+      data-theme="light"
+      className={`${poppins.variable} ${inter.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
         className="min-h-full flex flex-col"
         suppressHydrationWarning
       >
-        {/* Sets <html data-theme> before paint — must be the first thing in the
-            body so there's no flash of the wrong theme. */}
         <ThemeScript />
         {/* Skip link — must stay the first focusable thing in the body so the
             first Tab on any page offers a jump past the logo + nav + dropdowns
@@ -64,12 +79,6 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {/* Chillax - secondary typeface for labels and accents (hoisted to <head> by React) */}
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap"
-          precedence="default"
-        />
         <MotionProvider>{children}</MotionProvider>
         {/* Consent-gated GA4 + Meta pixel; inert until env IDs are set. */}
         <Analytics />

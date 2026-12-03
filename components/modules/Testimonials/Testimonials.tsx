@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
 import TestimonialsSlider from "./TestimonialsSlider";
+import TeamCelebration from "./TeamCelebration";
 import { getTestimonials } from "@/lib/content";
+import { accentTile } from "@/lib/ui/accents";
 
 /** Social proof between the pain (FulfillmentReasons) and the mechanics
  *  (HowItWorks): an auto-advancing slider of partner voices, one at a time,
@@ -15,8 +17,8 @@ import { getTestimonials } from "@/lib/content";
 // Verifiable company facts (not testimonials): claims a skeptic can check,
 // real today, anchoring the quotes above them.
 const FACTS = [
-  { value: "2019", label: "In-house team since" },
-  { value: "100%", label: "White-label delivery" },
+  { value: "2019", label: "Fulfilling agency work since" },
+  { value: "100%", label: "White-label, every deliverable" },
   { value: "4", label: "Markets: US, CA, UK, AU" },
 ];
 
@@ -29,10 +31,9 @@ export default async function Testimonials({
   return (
     <section
       id={`gw-${data.id}`}
-      // White, so it alternates against ProcessJourney's surface above and
-      // TrustedBy's surface below.
-      className="relative overflow-hidden border-b border-border bg-background text-foreground"
+      className="relative isolate overflow-hidden border-b border-border bg-background text-foreground"
     >
+      <TeamCelebration />
       <div className="container-1200 gw-section">
         {title}
         {moduleTitle && (
@@ -46,15 +47,15 @@ export default async function Testimonials({
 
         {/* Fact band under the slider: opinions above, checkable facts below. */}
         <ScrollFadeIn delay={0.3}>
-          <ul className="mx-auto mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {FACTS.map((f) => (
-              <li key={f.label} className="flex items-baseline gap-3">
-                <span className="text-gradient-brand text-3xl font-extrabold leading-none tracking-tight sm:text-4xl">
+          <ul className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
+            {FACTS.map((f, i) => (
+              <li key={f.label} className="card-ink flex items-center gap-4 p-4">
+                <span
+                  className={`inline-flex h-14 min-w-16 shrink-0 items-center justify-center rounded-xl px-3 font-heading text-2xl font-extrabold tracking-tight ${accentTile(i)}`}
+                >
                   {f.value}
                 </span>
-                <span className="max-w-32 text-sm font-medium text-foreground/70">
-                  {f.label}
-                </span>
+                <span className="font-heading text-sm leading-snug font-semibold text-foreground">{f.label}</span>
               </li>
             ))}
           </ul>

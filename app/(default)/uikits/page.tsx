@@ -51,9 +51,9 @@ export const metadata: Metadata = {
    documented LIGHT-side default; the swatch itself renders the live var so it
    is truthful in whichever theme you are viewing. ───────────────────────── */
 const COLOR_TOKENS: { name: string; value: string; note?: string }[] = [
-  { name: "--brand", value: "#10b981", note: "fills" },
-  { name: "--brand-strong", value: "#059669" },
-  { name: "--brand-text", value: "#047857", note: "AA text on light" },
+  { name: "--brand", value: "#188bf6", note: "fills" },
+  { name: "--brand-strong", value: "#0b6bf2" },
+  { name: "--brand-text", value: "#155eef", note: "AA text on light" },
   { name: "--foreground", value: "#0a0a0a", note: "text / dark bg" },
   { name: "--background", value: "#ffffff" },
   { name: "--surface", value: "#f7f7f5" },
@@ -191,11 +191,11 @@ export default function UiKitsPage() {
       </Kit>
 
       {/* ── FOUNDATIONS: Typography ────────────────────────────────── */}
-      <Kit id="type" tag="Foundations" name="Typography" note="Manrope · Chillax (labels) · Geist Mono">
+      <Kit id="type" tag="Foundations" name="Typography" note="Poppins · Inter · Geist Mono">
         <div className="space-y-6">
           <div>
             <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-white/40">
-              text-hero · Manrope
+              text-hero · Poppins
             </p>
             <p className="text-hero font-bold tracking-tight">Delivered under your brand.</p>
           </div>
@@ -212,7 +212,7 @@ export default function UiKitsPage() {
                 Body — Productized, white-label fulfillment for agencies.
               </p>
               <p className="mt-2 font-label text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-                Chillax label
+                Poppins label
               </p>
               <p className="mt-2 font-mono text-sm text-white/70">font-mono · SLA 48h</p>
             </div>

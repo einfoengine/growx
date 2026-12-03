@@ -15,7 +15,7 @@ export default async function PricingPlans({
   title,
 }: {
   noPaddingBottom?: boolean;
-  /** Suppress the "Popular" tag but keep the featured card's emerald lift.
+  /** Suppress the "Popular" tag but keep the featured card's blue lift.
    *  Used on /pricing, where the savings calculator recommends a tier so the
    *  page never has to stamp a manufactured badge on a new program. */
   hidePopularBadge?: boolean;
@@ -40,6 +40,10 @@ export default async function PricingPlans({
         aria-hidden="true"
         className="pointer-events-none absolute -z-10 left-1/2 -top-20 h-72 w-300 max-w-none -translate-x-1/2 bg-brand/8 blur-[130px]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-ghl-yellow/25 blur-[120px]"
+      />
 
       <div className={`container-1200 gw-section${noPaddingBottom ? " pb-0" : ""}`}>
         {title}
@@ -53,30 +57,23 @@ export default async function PricingPlans({
             return (
               <div
                 key={tier.id}
-                className={`relative isolate flex h-full flex-col overflow-hidden rounded-2xl border p-7 ${
+                className={`relative isolate flex h-full flex-col p-7 ${
                   featured
-                    ? "border-brand bg-foreground text-background shadow-[0_20px_60px_rgba(10,10,10,0.25)]"
-                    : "border-border bg-background shadow-sm"
+                    ? "rounded-xl border-2 border-[#03101d] bg-[radial-gradient(120%_90%_at_50%_0%,#1f56d6_0%,#0b2a7a_55%,#06205e_100%)] text-white shadow-[0_24px_60px_rgba(18,63,191,0.35)] lg:-translate-y-3"
+                    : "card-ink"
                 }`}
               >
-                {/* Brand aurora behind the featured header. */}
-                {featured && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-[radial-gradient(120%_90%_at_50%_-10%,rgba(16,185,129,0.45),transparent_62%)]"
-                  />
-                )}
 
                 {/* Persona + tier pill, with a Popular tag on the featured plan. */}
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <h3 className="text-xl font-bold tracking-tight">
+                    <h3 className="font-heading text-xl font-bold tracking-tight">
                       {tier.persona ?? tier.name}
                     </h3>
-                    <span className="badge-brand">{tier.name}</span>
+                    <span className={featured ? "rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white" : "badge-brand"}>{tier.name}</span>
                   </div>
                   {featured && !hidePopularBadge && (
-                    <span className="shrink-0 rounded-full bg-gradient-brand px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-black">
+                    <span className="shrink-0 rotate-3 rounded-full border-2 border-[#03101d] bg-ghl-yellow px-3 py-1 font-heading text-[11px] font-bold uppercase tracking-wide text-[#03101d]">
                       Popular
                     </span>
                   )}
@@ -87,7 +84,7 @@ export default async function PricingPlans({
                 </p>
 
                 <div className="mt-6 flex items-end gap-3">
-                  <span className="text-5xl font-bold leading-none tracking-tight">
+                  <span className="font-heading text-5xl font-bold leading-none tracking-tight">
                     {tier.price}
                   </span>
                   <div className="pb-1 text-sm leading-snug">
@@ -114,11 +111,9 @@ export default async function PricingPlans({
                       : "text-foreground/80";
                     return (
                       <li key={i} className="flex items-start gap-3">
-                        <Check
-                          size={18}
-                          strokeWidth={3}
-                          className="mt-0.5 shrink-0 text-brand"
-                        />
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#03101d] bg-ghl-green">
+                          <Check size={11} strokeWidth={3.5} className="text-[#03101d]" aria-hidden="true" />
+                        </span>
                         <span
                           className={`text-sm ${
                             isLead ? `font-semibold ${leadColor}` : bodyColor
@@ -146,7 +141,11 @@ export default async function PricingPlans({
                         ? undefined
                         : tier.cta.href
                     }
-                    className={`btn w-full ${featured ? "btn-brand" : "btn-secondary"}`}
+                    className={`btn w-full ${
+                      featured
+                        ? "cta-attention border-2 border-[#03101d] bg-white px-8 py-4 text-base text-[#03101d] hover:bg-ghl-yellow"
+                        : "btn-secondary"
+                    }`}
                   />
                   <a
                     href="#book"

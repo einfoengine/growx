@@ -26,6 +26,14 @@ function getServerSnapshot(): "ssr" {
   return "ssr";
 }
 
+export const HAS_TRACKING = Boolean(GA_ID || PIXEL_ID);
+
+/** Clears the stored choice so the consent banner shows again. */
+export function reopenCookieConsent() {
+  localStorage.removeItem(CONSENT_KEY);
+  window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
 /** Analytics loader + cookie consent. UK/EU traffic makes consent mandatory
  *  (Meta pixel = marketing cookies), so the trackers only load after an
  *  explicit accept, and the choice persists. Renders nothing when no IDs are
@@ -90,7 +98,7 @@ export default function Analytics() {
             <button
               type="button"
               onClick={() => choose("granted")}
-              className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-black transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+              className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
             >
               Accept
             </button>

@@ -1,27 +1,27 @@
 {
   "id": "mod-hero",
   "eyebrow": {
-    "label": "We are your",
+    "label": "The team behind your team",
     "href": "#gw-mod-pricing"
   },
   "headline": {
     "parts": [
       {
         "type": "text",
-        "value": "The team\n"
+        "value": "Too much\n"
       },
       {
         "type": "highlight",
-        "value": "behind your team"
+        "value": "client work"
       },
       {
         "type": "text",
-        "value": "."
+        "value": "?"
       }
     ]
   },
   "tagline": "We make sure you fulfill your promise to your clients.",
-  "sub": "Agencies now sell without limits. We have your back. Scale fast, close more deals, and leave the fulfillment chaos to us (your 100% white-label partner).",
+  "sub": "growX is the 100% white-label fulfillment partner for HighLevel agencies. You close the deal. We build, run and ship the work under your brand.",
   "ctas": [
     {
       "id": "mod-hero-cta-primary",
@@ -54,5 +54,5 @@
       "label": "US, CA, UK, AU"
     }
   ],
-  "ctaNote": "30 minutes with our founding team. No pitch deck, no pressure."
+  "ctaNote": "Hand off your next client project today"
 }

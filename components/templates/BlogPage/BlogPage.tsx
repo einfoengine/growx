@@ -14,7 +14,7 @@ export default function BlogPage({ content }: { content: BlogContent }) {
 
   return (
     <>
-      {/* ── Hero (dark, emerald-lit — same family as the home hero) ────── */}
+      {/* ── Hero (dark, blue-lit — same family as the home hero) ────── */}
       <section
         id="gw-blog-hero"
         data-nav-theme="dark" data-dark-surface

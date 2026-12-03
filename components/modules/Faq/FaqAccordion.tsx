@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowDown } from "lucide-react";
+import { accentTile } from "@/lib/ui/accents";
 import { motion, AnimatePresence } from "framer-motion";
 
 type FaqItem = {
@@ -26,8 +27,8 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         return (
           <div
             key={item.id}
-            className={`group overflow-hidden rounded-2xl border bg-background transition-colors ${
-              isOpen ? "border-brand/50" : "border-border hover:border-foreground/25"
+            className={`card-ink group overflow-hidden transition-shadow ${
+              isOpen ? "shadow-[0_18px_40px_rgba(3,16,29,0.14)]" : ""
             }`}
           >
             <button
@@ -41,20 +42,20 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
               {/* Number, in its own bordered box, inline with the title. */}
               <span
                 aria-hidden="true"
-                className="shrink-0 rounded-lg border border-border px-2.5 py-1.5 font-mono text-xs font-semibold text-muted"
+                className={`shrink-0 rounded-lg px-2.5 py-1.5 font-heading text-xs font-bold ${accentTile(i)}`}
               >
                 {num}
               </span>
-              <span className="flex-1 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              <span className="flex-1 font-heading text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 {item.question}
               </span>
               {/* Arrow, in its own bordered box. */}
               <span
                 aria-hidden="true"
-                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink transition-all duration-300 ${
                   isOpen
-                    ? "rotate-180 border-brand text-brand"
-                    : "border-border text-foreground/70 group-hover:border-foreground/30"
+                    ? "rotate-180 bg-ghl-yellow text-[#03101d]"
+                    : "text-foreground group-hover:bg-surface"
                 }`}
               >
                 <ArrowDown size={18} />
@@ -74,7 +75,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                   className="overflow-hidden"
                 >
                   <div className="px-5 pb-6 sm:px-6 sm:pb-7">
-                    <p className="max-w-3xl border-t border-border pt-5 text-sm leading-relaxed text-muted sm:text-base">
+                    <p className="max-w-3xl border-t-2 border-ink/10 pt-5 text-sm leading-relaxed text-muted sm:text-base">
                       {item.answer}
                     </p>
                   </div>

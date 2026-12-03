@@ -86,7 +86,7 @@
   /* Proof chip under the hero CTA. Flat hairline treatment: the border alone
      defines the chip, no fill or blur — surfaces stay flat and editorial. */
   .hero-stat {
-    @apply inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/12 px-3 py-2.5 text-center text-xs font-medium text-background/85 sm:text-sm;
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-background px-3 py-2 text-center font-heading text-xs font-semibold text-foreground;
   }
   /* Same chip on a light hero (inner variant). */
   .hero-stat-light {
@@ -110,9 +110,9 @@
     }
   }
   /* Light theme: the whitish stroke disappears against the white hero, so the
-     frame flips to a soft emerald band that reads on a light background. */
+     frame flips to a soft blue band that reads on a light background. */
   [data-theme="light"] .hero-video {
-    border-color: rgba(16, 185, 129, 0.22);
+    border-color: rgba(24, 139, 246, 0.22);
   }
 
   /* ---- Buttons ----------------------------------------------------------- */
@@ -121,20 +121,20 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition;
   }
   .btn-primary {
-    @apply bg-foreground px-8 py-4 text-base text-background hover:opacity-90;
+    @apply bg-gradient-brand px-8 py-4 text-base text-white shadow-[0_12px_28px_rgba(61,74,255,0.35)] hover:brightness-110;
   }
   .btn-secondary {
-    @apply border border-border px-7 py-4 text-base text-foreground/80 hover:border-foreground/30 hover:text-foreground;
+    @apply border-2 border-ink bg-background px-7 py-4 text-base text-foreground hover:bg-surface;
   }
   .btn-brand {
-    @apply bg-gradient-brand px-8 py-4 text-base text-black hover:brightness-110;
+    @apply bg-gradient-brand px-8 py-4 text-base text-white hover:brightness-110;
   }
   .btn-ghost {
     @apply text-base text-brand hover:text-brand/80;
   }
   /* Dark-section variants (used via <Button darkBg>). */
   .btn-primary-dark {
-    @apply bg-background px-8 py-4 text-base text-foreground hover:opacity-90;
+    @apply bg-gradient-brand px-8 py-4 text-base text-white shadow-[0_12px_28px_rgba(61,74,255,0.35)] hover:brightness-110;
   }
   .btn-secondary-dark {
     /* Glass, not fully transparent: a faint white fill + blur so the button
@@ -233,16 +233,19 @@
    card: no seam radius, no seam diamonds).
    ──────────────────────────────────────────────────────────────────────────── */
 main section[id^="gw-"]:not(:where(section, footer) *),
-main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *),
-footer.gw-frame {
+main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *) {
   position: relative;
   margin-inline: 5px;
   border-radius: 10px;
   overflow: clip;
-}
-
-footer.gw-frame {
-  margin-bottom: 5px;
+  /* The canvas is black now, and a #0a0a0a card on #000 is a 1.06:1 edge — the
+     gutters would read as nothing. So the edge is drawn. `outline` with a
+     negative offset rather than `border`: it follows the border-radius, costs
+     no layout, and paints above the full-bleed decor layers inside sections
+     like the hero. Transparent in the light theme, where white cards separate
+     from the black canvas on their own. */
+  outline: 1px solid var(--frame-edge);
+  outline-offset: -1px;
 }
 
 /* Diamond joints straddling every seam. overflow:clip means no element can
@@ -255,9 +258,7 @@ footer.gw-frame {
 main section[id^="gw-"]:not(:where(section, footer) *)::before,
 main section[id^="gw-"]:not(:where(section, footer) *)::after,
 main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::before,
-main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after,
-footer.gw-frame::before,
-footer.gw-frame::after {
+main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -271,19 +272,17 @@ footer.gw-frame::after {
 }
 /* Top edge: lower halves (widest at the seam, apex pointing down). */
 main section[id^="gw-"]:not(:where(section, footer) *)::before,
-main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::before,
-footer.gw-frame::before {
+main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::before {
   top: 0;
-  background-image: conic-gradient(from 315deg at 50% 100%, rgba(10, 10, 10, 0.35) 0 90deg, transparent 0),
-    conic-gradient(from 315deg at 50% 100%, rgba(10, 10, 10, 0.35) 0 90deg, transparent 0);
+  background-image: conic-gradient(from 315deg at 50% 100%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0),
+    conic-gradient(from 315deg at 50% 100%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0);
 }
 /* Bottom edge: upper halves (apex pointing up, widest at the seam). */
 main section[id^="gw-"]:not(:where(section, footer) *)::after,
-main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after,
-footer.gw-frame::after {
+main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after {
   bottom: 0;
-  background-image: conic-gradient(from 135deg at 50% 0%, rgba(10, 10, 10, 0.35) 0 90deg, transparent 0),
-    conic-gradient(from 135deg at 50% 0%, rgba(10, 10, 10, 0.35) 0 90deg, transparent 0);
+  background-image: conic-gradient(from 135deg at 50% 0%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0),
+    conic-gradient(from 135deg at 50% 0%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0);
 }
 
 /* Title block + following section = ONE card: square off the shared seam and
@@ -305,14 +304,11 @@ main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *) + section[id^="
 
 /* The first card (every page's hero) opens the frame: a clear 5px gap from
    the viewport top and no diamond halves on its top edge — diamonds only
-   appear where two cards actually join. The footer mirrors it at the bottom. */
+   appear where two cards actually join. */
 main section[id^="gw-"][id$="-hero"] {
   margin-top: 5px;
 }
 main section[id^="gw-"][id$="-hero"]::before {
-  display: none;
-}
-footer.gw-frame::after {
   display: none;
 }
 
@@ -332,17 +328,19 @@ main :is(section, div)[id^="gw-"]:has(+ section[data-nav-theme="dark"]:not([data
   display: none;
 }
 
-/* Dark theme: sections are dark cards, so the seam diamonds flip to light ink. */
-:root[data-theme="dark"] main section[id^="gw-"]:not(:where(section, footer) *)::before,
-:root[data-theme="dark"] main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::before,
-:root[data-theme="dark"] footer.gw-frame::before {
-  background-image: conic-gradient(from 315deg at 50% 100%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0),
-    conic-gradient(from 315deg at 50% 100%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0);
+/* Light theme: white cards, so the seam diamonds flip to dark ink. (Dark is
+   the site's default and renders with no data-theme attribute on first paint,
+   so the DEFAULT above has to be the dark-site treatment — scoping it to
+   [data-theme="dark"] left the diamonds dark-on-dark until hydration.) */
+:root[data-theme="light"] main section[id^="gw-"]:not(:where(section, footer) *)::before,
+:root[data-theme="light"] main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::before {
+  background-image: conic-gradient(from 315deg at 50% 100%, var(--canvas) 0 90deg, transparent 0),
+    conic-gradient(from 315deg at 50% 100%, var(--canvas) 0 90deg, transparent 0);
 }
-:root[data-theme="dark"] main section[id^="gw-"]:not(:where(section, footer) *)::after,
-:root[data-theme="dark"] main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after {
-  background-image: conic-gradient(from 135deg at 50% 0%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0),
-    conic-gradient(from 135deg at 50% 0%, rgba(255, 255, 255, 0.35) 0 90deg, transparent 0);
+:root[data-theme="light"] main section[id^="gw-"]:not(:where(section, footer) *)::after,
+:root[data-theme="light"] main div[id^="gw-"][id$="-title"]:not(:where(section, footer) *)::after {
+  background-image: conic-gradient(from 135deg at 50% 0%, var(--canvas) 0 90deg, transparent 0),
+    conic-gradient(from 135deg at 50% 0%, var(--canvas) 0 90deg, transparent 0);
 }
 
 /* No diamonds anywhere on the hero: its bottom-edge halves are hidden and so

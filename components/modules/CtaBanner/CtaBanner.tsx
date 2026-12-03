@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Button from "@/components/elements/Button";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
+import WaveStripes from "@/components/elements/WaveStripes";
 import { getCtaBanner } from "@/lib/content";
 import type { CtaBannerContent } from "@/lib/content";
 
@@ -15,17 +16,16 @@ export default async function CtaBanner({ data, title, moduleTitle }: { data?: C
   return (
     <section
       id={`gw-${banner.id}`}
-      // Stays black in BOTH themes: the final close should be the strongest
-      // contrast band on the page (and it separates the tail from the light
-      // footer in light mode).
-      className="relative isolate overflow-hidden bg-foreground text-background"
+      // The hero's dark twin in every theme: royal-blue poster ground, yellow
+      // sun, striped hills — the page closes the way it opened.
+      data-band="dark"
+      data-nav-theme="dark"
+      className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_80%_at_50%_0%,#123fbf_0%,#06205e_50%,#03101d_100%)] text-foreground"
     >
-      <div
-        id={`${banner.id}-bg-glow`}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000,transparent_75%)]"
-      >
-        <div className="absolute -top-40 left-1/2 h-130 w-[760px] -translate-x-1/2 rounded-full bg-(--brand-soft) blur-[140px]" />
+      <div id={`${banner.id}-bg-glow`} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-24 -right-10 h-80 w-80 rounded-full bg-ghl-yellow/45 blur-[110px]" />
+        <WaveStripes className="absolute bottom-0 -left-10 h-32 w-72 -scale-x-100 sm:h-44 sm:w-96" />
+        <WaveStripes className="absolute -right-10 bottom-0 h-24 w-56 sm:h-36 sm:w-80" />
       </div>
       <div
         id={`${banner.id}-bg-grid`}
@@ -52,6 +52,7 @@ export default async function CtaBanner({ data, title, moduleTitle }: { data?: C
                     variant={isPrimary ? "primary" : "secondary"}
                     icon={<ArrowRight size={isPrimary ? 16 : 14} />}
                     darkBg
+                    className={isPrimary ? "cta-attention" : undefined}
                   />
                 );
               })}

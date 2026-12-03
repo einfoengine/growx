@@ -22,6 +22,8 @@ import {
 import ScrollFadeIn from "@/components/elements/ScrollFadeIn";
 import Button from "@/components/elements/Button";
 import ModuleTitle from "@/components/elements/ModuleTitle";
+import WaveStripes from "@/components/elements/WaveStripes";
+import { accentTile } from "@/lib/ui/accents";
 import type { HeadlinePart } from "@/lib/content";
 
 /* ── Data mode ─────────────────────────────────────────────────
@@ -77,9 +79,6 @@ export type GrowthPillarsData = {
   tone?: "surface" | "background";
 };
 
-/** Full-bleed background image for the problem section. */
-const PROBLEM_BG = "/problem-bg-1.png";
-
 /** The three problems growX removes for a growing agency, framed as the areas
  *  we take over: fulfillment (delivery capacity), client management (the
  *  white-label account layer), and the growth partnership that scales with them.
@@ -97,8 +96,8 @@ type Pillar = {
 };
 
 /* ── Illustrations ─────────────────────────────────────────────
-   Decorative, so each is aria-hidden. Emerald accents come from the brand
-   token (#10b981 → #047857); neutral lines are low-opacity ink so they sit
+   Decorative, so each is aria-hidden. Blue accents come from the brand
+   token (#188bf6 → #155eef); neutral lines are low-opacity ink so they sit
    quietly on the light card. Sized to fill the card's lower zone. */
 
 function FulfillmentArt() {
@@ -106,13 +105,13 @@ function FulfillmentArt() {
     <svg viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="gp-brand-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
       {/* Delivery panel: the agency's asks, checked off under your brand. */}
-      <rect x="30" y="30" width="150" height="112" rx="16" fill="#ffffff" stroke="rgba(10,10,10,0.09)" />
+      <rect x="30" y="30" width="150" height="112" rx="16" fill="#ffffff" stroke="#03101d" strokeWidth="2" />
 
       {/* Two shipped rows, one in flight. */}
       {[
@@ -133,7 +132,7 @@ function FulfillmentArt() {
               />
             </>
           ) : (
-            <circle cx="52" cy={row.y} r="8.5" fill="none" stroke="rgba(10,10,10,0.22)" strokeWidth="2" />
+            <circle cx="52" cy={row.y} r="8.5" fill="none" stroke="#03101d" strokeWidth="2" />
           )}
           <rect
             x="70"
@@ -141,9 +140,9 @@ function FulfillmentArt() {
             width={row.done ? 86 : 60}
             height="6"
             rx="3"
-            fill={row.done ? "rgba(16,185,129,0.28)" : "rgba(10,10,10,0.1)"}
+            fill={row.done ? "#ffbc00" : "rgba(3,16,29,0.22)"}
           />
-          <rect x="70" y={row.y + 2} width="52" height="5" rx="2.5" fill="rgba(10,10,10,0.07)" />
+          <rect x="70" y={row.y + 2} width="52" height="5" rx="2.5" fill="rgba(3,16,29,0.14)" />
         </g>
       ))}
 
@@ -166,8 +165,8 @@ function FulfillmentArt() {
       </g>
 
       {/* Sparkles. */}
-      <path d="M28 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#10b981" opacity="0.55" />
-      <path d="M196 118 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#10b981" opacity="0.4" />
+      <path d="M28 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#188bf6" opacity="0.55" />
+      <path d="M196 118 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#188bf6" opacity="0.4" />
     </svg>
   );
 }
@@ -177,21 +176,21 @@ function ClientArt() {
     <svg viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="gp-brand-b" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#10b981" />
-          <stop offset="1" stopColor="#047857" />
+          <stop offset="0" stopColor="#188bf6" />
+          <stop offset="1" stopColor="#155eef" />
         </linearGradient>
       </defs>
 
       {/* Client message, top-right, with their avatar. */}
       <g>
-        <rect x="70" y="26" width="128" height="34" rx="14" fill="#ffffff" stroke="rgba(10,10,10,0.09)" />
-        <path d="M196 52 l10 6 -10 4z" fill="#ffffff" stroke="rgba(10,10,10,0.09)" />
-        <text x="84" y="47" fill="rgba(10,10,10,0.62)" fontSize="10.5" fontFamily="sans-serif">
+        <rect x="70" y="26" width="128" height="34" rx="14" fill="#ffffff" stroke="#03101d" strokeWidth="2" />
+        <path d="M196 52 l10 6 -10 4z" fill="#ffffff" stroke="#03101d" strokeWidth="2" />
+        <text x="84" y="47" fill="#03101d" fontWeight="600" fontSize="10.5" fontFamily="sans-serif">
           How is my campaign doing?
         </text>
-        <circle cx="222" cy="43" r="12" fill="rgba(10,10,10,0.08)" />
-        <circle cx="222" cy="39" r="4.2" fill="rgba(10,10,10,0.32)" />
-        <path d="M215 50 a7 6 0 0 1 14 0z" fill="rgba(10,10,10,0.32)" />
+        <circle cx="222" cy="43" r="12" fill="#ffbc00" stroke="#03101d" strokeWidth="2" />
+        <circle cx="222" cy="39" r="4.2" fill="#03101d" />
+        <path d="M215 50 a7 6 0 0 1 14 0z" fill="#03101d" />
       </g>
 
       {/* Your-brand reply, handled by growX under the wall. */}
@@ -199,7 +198,7 @@ function ClientArt() {
         <circle cx="30" cy="94" r="13" fill="url(#gp-brand-b)" />
         <path d="M30 86 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#ffffff" />
         <rect x="50" y="78" width="150" height="34" rx="14" fill="url(#gp-brand-b)" />
-        <path d="M52 104 l-10 6 10 4z" fill="#10b981" />
+        <path d="M52 104 l-10 6 10 4z" fill="#188bf6" />
         <text x="64" y="99" fill="#ffffff" fontSize="10.5" fontFamily="sans-serif">
           Your report is on the way.
         </text>
@@ -207,10 +206,10 @@ function ClientArt() {
 
       {/* Typing: the conversation keeps going, under your name. */}
       <g>
-        <rect x="50" y="122" width="52" height="26" rx="13" fill="#ffffff" stroke="rgba(10,10,10,0.09)" />
-        <circle cx="66" cy="135" r="3" fill="#10b981" opacity="0.5" />
-        <circle cx="76" cy="135" r="3" fill="#10b981" opacity="0.75" />
-        <circle cx="86" cy="135" r="3" fill="#10b981" />
+        <rect x="50" y="122" width="52" height="26" rx="13" fill="#ffffff" stroke="#03101d" strokeWidth="2" />
+        <circle cx="66" cy="135" r="3" fill="#188bf6" opacity="0.5" />
+        <circle cx="76" cy="135" r="3" fill="#188bf6" opacity="0.75" />
+        <circle cx="86" cy="135" r="3" fill="#188bf6" />
       </g>
     </svg>
   );
@@ -221,19 +220,19 @@ function GrowthArt() {
     <svg viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
       <defs>
         <linearGradient id="gp-brand-c" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#047857" />
-          <stop offset="1" stopColor="#10b981" />
+          <stop offset="0" stopColor="#155eef" />
+          <stop offset="1" stopColor="#188bf6" />
         </linearGradient>
       </defs>
 
       {/* Baseline. */}
-      <line x1="30" y1="140" x2="210" y2="140" stroke="rgba(10,10,10,0.12)" strokeWidth="1.5" />
+      <line x1="30" y1="140" x2="210" y2="140" stroke="#03101d" strokeWidth="2" />
 
       {/* Three ascending tiers: Vendor, Team member, Department. */}
       {[
-        { x: 46, h: 40, brand: false, label: "Vendor" },
-        { x: 108, h: 68, brand: false, label: "Team" },
-        { x: 170, h: 100, brand: true, label: "Dept" },
+        { x: 46, h: 40, fill: "#ffbc00", label: "Vendor" },
+        { x: 108, h: 68, fill: "#37ca37", label: "Team" },
+        { x: 170, h: 100, fill: "url(#gp-brand-c)", label: "Dept" },
       ].map((bar) => (
         <g key={bar.x}>
           <rect
@@ -242,14 +241,16 @@ function GrowthArt() {
             width="40"
             height={bar.h}
             rx="9"
-            fill={bar.brand ? "url(#gp-brand-c)" : "rgba(16,185,129,0.16)"}
-            stroke={bar.brand ? "none" : "rgba(16,185,129,0.3)"}
+            fill={bar.fill}
+            stroke="#03101d"
+            strokeWidth="2"
           />
           <text
             x={bar.x + 20}
             y="154"
             textAnchor="middle"
-            fill="rgba(10,10,10,0.4)"
+            fill="#03101d"
+            fontWeight="600"
             fontSize="9"
             fontFamily="sans-serif"
           >
@@ -267,14 +268,14 @@ function GrowthArt() {
         strokeLinejoin="round"
         fill="none"
       />
-      <path d="M190 34 l-11 1 M190 34 l1 11" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M190 34 l-11 1 M190 34 l1 11" stroke="#188bf6" strokeWidth="2.5" strokeLinecap="round" />
       {[
         { x: 66, y: 96 },
         { x: 128, y: 68 },
       ].map((node) => (
-        <circle key={node.x} cx={node.x} cy={node.y} r="4" fill="#ffffff" stroke="#10b981" strokeWidth="2.5" />
+        <circle key={node.x} cx={node.x} cy={node.y} r="4" fill="#ffffff" stroke="#03101d" strokeWidth="2" />
       ))}
-      <circle cx="190" cy="34" r="5" fill="#10b981" />
+      <circle cx="190" cy="34" r="5" fill="#188bf6" />
     </svg>
   );
 }
@@ -286,25 +287,9 @@ function GrowthArt() {
 export function ProblemBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {/* Theme-paired parallax image: a REAL dark asset for the dark site (a
-          generated near-black emerald launch scene, no overlay tricks needed)
-          and the original light scene for the light site. */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed light:hidden"
-        style={{ backgroundImage: "url('/problem-bg-dark.png')" }}
-      />
-      <div
-        className="hidden light:block absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed"
-        style={{ backgroundImage: `url('${PROBLEM_BG}')` }}
-      />
-
-      {/* Light side keeps its designed white wash; the dark asset is already
-          text-safe and ships bare. */}
-      <div className="hidden light:block absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.7),rgba(255,255,255,0.86))]" />
-
-      {/* Signature grid texture, softly masked so it has no hard edges. */}
-      <div className="absolute inset-0 light:hidden bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-size-[48px_48px] mask-[radial-gradient(ellipse_80%_75%_at_50%_40%,#000,transparent_88%)]" />
-      <div className="hidden light:block absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,10,0.05)_1px,transparent_1px)] bg-size-[48px_48px] mask-[radial-gradient(ellipse_80%_75%_at_50%_40%,#000,transparent_88%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(3,16,29,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(3,16,29,0.05)_1px,transparent_1px)] bg-size-[48px_48px] mask-[radial-gradient(ellipse_80%_75%_at_50%_40%,#000,transparent_88%)]" />
+      <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-ghl-yellow/25 blur-[120px]" />
+      <div className="absolute -right-20 bottom-10 h-96 w-96 rounded-full bg-brand/15 blur-[130px]" />
     </div>
   );
 }
@@ -345,12 +330,7 @@ export default function GrowthPillars({
   return (
     <section
       id="gw-mod-growth-pillars"
-      // Theme-aware dark section: near-black with the generated dark scene on
-      // the dark site; flips to the original light look (light scene + white
-      // wash) on the light site via data-dark-surface.
-      data-nav-theme="dark"
-      data-dark-surface
-      className="relative isolate border-b border-white/10 bg-foreground text-background"
+      className="relative isolate overflow-hidden border-b border-border bg-background text-foreground"
     >
       {/* Theme-paired background scene. */}
       <ProblemBackground />
@@ -362,19 +342,20 @@ export default function GrowthPillars({
         <div className={`grid gap-5 md:grid-cols-3 ${title || moduleTitle ? "mt-0" : "mt-14"}`}>
           {PILLARS.map((pillar, i) => (
             <ScrollFadeIn key={pillar.n} delay={0.15 + i * 0.1} className="h-full">
-              <article id={`gw-pillar-${pillar.n}`} className="group flex h-full flex-col rounded-3xl border border-black/8 bg-white p-7 transition-colors hover:border-brand/40">
-                {/* Pinned-light card on the dark band (the illustrations are
-                    white-canvas art) — literal inks so it holds in both themes. */}
-                <p className="font-label text-xs font-semibold uppercase tracking-[0.18em] text-[#047857]">
-                  Problem {pillar.n}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-[#0a0a0a]">
+              <article id={`gw-pillar-${pillar.n}`} className="card-ink card-lift group flex h-full flex-col p-7">
+                <div className="flex items-center gap-3">
+                  <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl font-heading text-sm font-bold ${accentTile(i)}`}>
+                    {pillar.n}
+                  </span>
+                  <p className="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-muted">Problem</p>
+                </div>
+                <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-foreground">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#6b7280]">{pillar.blurb}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{pillar.blurb}</p>
 
-                {/* Illustration well: faint grid, subtle brand wash, art on top. */}
-                <div className="relative mt-6 h-44 overflow-hidden rounded-2xl border border-black/8 bg-[#f7f7f5]">
+                {/* Illustration well: white-canvas art, so the well stays light in both themes. */}
+                <div className="relative mt-6 h-44 overflow-hidden rounded-xl border-2 border-ink bg-[#f4f8fd]">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,10,0.04)_1px,transparent_1px)] bg-size-[22px_22px]"
@@ -395,14 +376,13 @@ export default function GrowthPillars({
             CtaBanner (bg-foreground + brand glow + faint grid), but a
             self-contained rounded box inside this light section. */}
         <ScrollFadeIn delay={0.2}>
-          {/* Stays black in both themes (deliberate contrast card) — literal
-              colors so the light-theme data-dark-surface remaps can't flip it. */}
-          <div className="relative isolate mt-8 overflow-hidden rounded-xl border border-[#ffffff1a] bg-[#0a0a0a] px-6 py-10 text-[#fafafa] sm:mt-10 sm:px-12 sm:py-12">
-            {/* Brand glow, top-center. */}
+          {/* HighLevel-blue poster card — the hero's CTA colour, ink outline. */}
+          <div className="relative isolate mt-8 overflow-hidden rounded-xl border-2 border-[#03101d] bg-gradient-brand px-6 py-10 text-white shadow-[0_18px_44px_rgba(61,74,255,0.3)] sm:mt-10 sm:px-12 sm:py-12">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-28 left-1/2 -z-10 h-72 w-170 max-w-none -translate-x-1/2 rounded-full bg-(--brand-soft) blur-[130px]"
+              className="pointer-events-none absolute -top-20 -right-16 -z-10 h-64 w-64 rounded-full bg-ghl-yellow/50 blur-[90px]"
             />
+            <WaveStripes className="absolute -right-4 -bottom-2 -z-10 h-20 w-44 opacity-70 sm:h-24 sm:w-56" />
             {/* Faint grid, masked to fade out toward the edges. */}
             <div
               aria-hidden="true"
@@ -411,11 +391,11 @@ export default function GrowthPillars({
 
             <div className="relative z-10 flex flex-col items-center gap-7 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:text-left">
               <div className="max-w-2xl">
-                <h3 className="text-2xl font-bold leading-[1.15] tracking-tight sm:text-3xl md:text-4xl">
+                <h3 className="font-heading text-2xl font-bold leading-[1.3] tracking-tight text-balance sm:text-3xl md:text-4xl">
                   Let&apos;s talk about how much more you could{" "}
-                  <span className="text-gradient-brand">grow and close</span>.
+                  <span className="sticker-highlight">grow and close</span>.
                 </h3>
-                <p className="mt-3 text-base text-[#ffffffb3] sm:text-lg">
+                <p className="mt-3 text-base text-white/85 sm:text-lg">
                   Book a partner call and we&apos;ll map how growX takes
                   fulfillment, client management, and scale off your plate — so
                   you take on more work and close bigger deals.
@@ -427,11 +407,8 @@ export default function GrowthPillars({
                   label="Book a partner call"
                   href="#book"
                   icon={<ArrowRight size={16} />}
-                  darkBg
-                  // Pinned light-on-black: the card stays black in both themes,
-                  // so the button must too — !important beats the light-theme
-                  // data-dark-surface remap that would flip it dark.
-                  className="bg-[#f5f6f7]! text-[#0a0a0a]!"
+                  // White pill with ink text on the blue card, in both themes.
+                  className="cta-attention border-2 border-[#03101d] bg-white! bg-none! text-[#03101d]! shadow-none"
                 />
               </div>
             </div>
@@ -484,11 +461,11 @@ function GrowthPillarsWithData({
             const Glyph = card.icon ? GLYPHS[card.icon] : null;
             return (
               <ScrollFadeIn key={card.id} delay={0.15 + (i % 3) * 0.1} className="h-full">
-                <article id={`gw-pillar-${card.id}`} className="group flex h-full flex-col rounded-3xl border border-border bg-background p-7 transition-colors hover:border-brand/40">
+                <article id={`gw-pillar-${card.id}`} className="card-ink card-lift group flex h-full flex-col p-7">
                   {(Glyph || card.label) && (
                     <div className="flex items-center justify-between">
                       {Glyph && (
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-foreground text-white">
+                        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${accentTile(i)}`}>
                           <Glyph size={17} aria-hidden="true" />
                         </span>
                       )}
@@ -499,7 +476,7 @@ function GrowthPillarsWithData({
                       )}
                     </div>
                   )}
-                  <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-4 font-heading text-xl font-bold tracking-tight text-foreground">
                     {card.title}
                   </h3>
                   {card.blurb && (

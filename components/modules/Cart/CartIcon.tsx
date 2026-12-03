@@ -20,7 +20,7 @@ export default function CartIcon({ className, id = "gw-cart-icon" }: { className
     >
       <ShoppingCart size={19} aria-hidden="true" />
       {count > 0 && (
-        <span className="absolute right-0.5 top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gradient-brand px-1 text-[10px] font-bold leading-none text-black">
+        <span className="absolute right-0.5 top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gradient-brand px-1 text-[10px] font-bold leading-none text-white">
           {count}
         </span>
       )}

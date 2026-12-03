@@ -1,14 +1,18 @@
 import Header from "@/components/modules/Header";
 import Footer from "@/components/modules/Footer";
+import CtaBanner from "@/components/modules/CtaBanner";
+import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
+import { getCtaBanner } from "@/lib/content";
 import BookingModal from "@/components/modules/BookingModal/BookingModal";
 import OnboardingModal from "@/components/modules/OnboardingModal/OnboardingModal";
 import HowItWorksModal from "@/components/modules/HowItWorksModal/HowItWorksModal";
 
-export default function DefaultLayout({
+export default async function DefaultLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const ctaBanner = await getCtaBanner();
   return (
     <>
       <Header />
@@ -16,6 +20,17 @@ export default function DefaultLayout({
           here, not just the viewport — without it the next Tab returns to the nav. */}
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
+        <CtaBanner
+          data={ctaBanner}
+          title={
+            <SectionTitle
+              id="gw-cta-banner-title"
+              eyebrow={ctaBanner.eyebrow}
+              headline={ctaBanner.headline.parts}
+              sub={ctaBanner.sub}
+            />
+          }
+        />
       </main>
       <Footer />
       <BookingModal />
