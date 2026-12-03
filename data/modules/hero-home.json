@@ -8,15 +8,11 @@
     "parts": [
       {
         "type": "text",
-        "value": "Too much\n"
+        "value": "You close it.\n"
       },
       {
         "type": "highlight",
-        "value": "client work"
-      },
-      {
-        "type": "text",
-        "value": "?"
+        "value": "We ship it."
       }
     ]
   },
@@ -25,34 +21,34 @@
   "ctas": [
     {
       "id": "mod-hero-cta-primary",
-      "label": "Become a partner",
-      "href": "/become-a-partner",
+      "label": "Join free",
+      "href": "#onboard-free",
       "variant": "primary"
     },
     {
       "id": "mod-hero-cta-secondary",
-      "label": "How it works",
-      "href": "#how-it-works",
+      "label": "Book a 30-min call",
+      "href": "#book",
       "variant": "ghost"
     }
   ],
   "stats": [
     {
-      "id": "mod-hero-stat-services",
-      "label": "Every service, one team"
+      "id": "mod-hero-stat-since",
+      "label": "In-house team since 2019"
     },
     {
       "id": "mod-hero-stat-whitelabel",
       "label": "100% white-label"
     },
     {
-      "id": "mod-hero-stat-since",
-      "label": "In-house team since 2019"
+      "id": "mod-hero-stat-fixed",
+      "label": "Fixed prices per order"
     },
     {
-      "id": "mod-hero-stat-reach",
-      "label": "US, CA, UK, AU"
+      "id": "mod-hero-stat-response",
+      "label": "First reply in 4 business hours"
     }
   ],
-  "ctaNote": "Hand off your next client project today"
+  "ctaNote": "Free to join. You only pay when you order."
 }

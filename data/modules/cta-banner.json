@@ -3,23 +3,32 @@
   "eyebrow": "Ready when you are",
   "headline": {
     "parts": [
-      { "type": "text", "value": "Sell more. Hire " },
-      { "type": "highlight", "value": "less" },
-      { "type": "text", "value": "." }
+      {
+        "type": "text",
+        "value": "Sell more. Hire "
+      },
+      {
+        "type": "highlight",
+        "value": "less"
+      },
+      {
+        "type": "text",
+        "value": "."
+      }
     ]
   },
-  "sub": "Book a 30-minute partner call, then order what you already sell at fixed prices, delivered under your brand. No hiring, no vendors, no chaos.",
+  "sub": "Join free, order what you already sell at fixed prices, and we deliver it under your brand. Prefer to talk first? Book a 30-minute partner call.",
   "ctas": [
     {
       "id": "cta-banner-primary",
-      "label": "Book a partner call",
-      "href": "#book",
+      "label": "Join free",
+      "href": "#onboard-free",
       "variant": "primary"
     },
     {
       "id": "cta-banner-secondary",
-      "label": "See pricing",
-      "href": "/pricing",
+      "label": "Book a partner call",
+      "href": "#book",
       "variant": "ghost"
     }
   ]

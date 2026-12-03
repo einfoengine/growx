@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { track } from "@/lib/analytics";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { submitContact, type ContactState } from "./actions";
 
@@ -30,7 +31,14 @@ function FieldError({ id, text }: { id: string; text?: string }) {
 }
 
 export default function ContactForm() {
-  const [state, action, pending] = useActionState(submitContact, INITIAL);
+  const [state, action, pending] = useActionState(
+    async (prev: Awaited<ReturnType<typeof submitContact>>, fd: FormData) => {
+      const res = await submitContact(prev, fd);
+      if (res.status === "success") track("generate_lead", { form: "contact" });
+      return res;
+    },
+    INITIAL,
+  );
   const err = state.fieldErrors ?? {};
 
   if (state.status === "success") {

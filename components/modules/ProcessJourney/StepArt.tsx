@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { getService } from "@/lib/config/pricing";
 
 /* ── Step illustrations ────────────────────────────────────────
    Same visual language as the GrowthPillars card art ("What we take off your
@@ -67,6 +68,12 @@ function CallArt() {
 }
 
 /** 02 — Order at fixed prices: the service menu, fixed price chips, one added. */
+/** Price chips read the live catalog, so the art never quotes a stale price. */
+function priceOf(slug: string) {
+  const p = getService(slug)?.price;
+  return p ? `$${p.toLocaleString("en-US")}` : "";
+}
+
 function OrderArt() {
   return (
     <svg id="gw-step-art-order" viewBox="0 0 240 168" fill="none" aria-hidden="true" className="h-full w-full">
@@ -82,16 +89,16 @@ function OrderArt() {
 
       {/* Three service rows with fixed-price chips; middle row selected. */}
       {[
-        { y: 50, w: 56, price: "$490", on: false },
-        { y: 84, w: 70, price: "$990", on: true },
-        { y: 118, w: 48, price: "$290", on: false },
+        { y: 50, w: 56, price: priceOf("seo-aeo"), on: false },
+        { y: 84, w: 70, price: priceOf("websites-funnels"), on: true },
+        { y: 118, w: 48, price: priceOf("content"), on: false },
       ].map((row) => (
         <g key={row.y}>
           <rect x="50" y={row.y - 10} width="10" height="10" rx="3" fill={row.on ? "url(#pj-brand-b)" : "rgba(24,139,246,0.18)"} />
           <rect x="68" y={row.y - 9} width={row.w} height="6" rx="3" fill={row.on ? "rgba(24,139,246,0.28)" : "rgba(10,10,10,0.1)"} />
           <rect x="68" y={row.y + 1} width="38" height="5" rx="2.5" fill="rgba(10,10,10,0.07)" />
           {/* Fixed price chip. */}
-          <rect x="142" y={row.y - 11} width="34" height="17" rx="8.5" fill={row.on ? "url(#pj-brand-b)" : "rgba(10,10,10,0.06)"} />
+          <rect x="138" y={row.y - 11} width="42" height="17" rx="8.5" fill={row.on ? "url(#pj-brand-b)" : "rgba(10,10,10,0.06)"} />
           <text
             x="159"
             y={row.y + 1}

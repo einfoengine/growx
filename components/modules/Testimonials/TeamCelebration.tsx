@@ -122,7 +122,7 @@ function HighFiveGroup({ className }: { className: string }) {
       <g transform="translate(40 18)">
         <path d="M22 0 H200 a22 22 0 0 1 0 44 H120 L104 66 L92 44 H22 a22 22 0 0 1 0 -44Z" fill="#fff" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
         <text x="111" y="28" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK}>
-          Client loved it!
+          Shipped it!
         </text>
       </g>
       <g stroke={YELLOW} strokeWidth="4" strokeLinecap="round">

@@ -2,14 +2,13 @@ import Hero from "@/components/modules/Hero";
 import PartnerMarquee from "@/components/modules/PartnerMarquee/PartnerMarquee";
 import ProfitMath from "@/components/modules/ProfitMath/ProfitMath";
 import ServicesCatalog from "@/components/modules/Services/ServicesCatalog";
-import GrowthPillars from "@/components/modules/GrowthPillars/GrowthPillars";
 import ProcessJourney from "@/components/modules/ProcessJourney/ProcessJourney";
 import Testimonials from "@/components/modules/Testimonials/Testimonials";
 import Portfolio from "@/components/modules/Portfolio/Portfolio";
 import PricingPlans from "@/components/modules/Pricing/PricingPlans";
 import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
-import SisterBrands from "@/components/modules/SisterBrands/SisterBrands";
+import PlaybookBand from "@/components/modules/Newsletter/PlaybookBand";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import {
   getComparison,
@@ -19,15 +18,13 @@ import {
   getTestimonials,
 } from "@/lib/content";
 
-/** Home — hero, then the body (#gw-home-body): benefits marquee, the 12-service
- *  catalog, the problem/pillars section, how-it-works, partner testimonials,
- *  then the offer + trust run: partnership
- *  tiers → why-us comparison → FAQ. The footer's
- *  global CtaBanner ("Ready when you are") closes the page.
+/** Home — the conversion path: hero (Join free / book a call) → benefits
+ *  marquee → profit and time maths → service catalog with prices → recent
+ *  work → playbooks (soft conversion) → proof → process → partnership tiers →
+ *  comparison → FAQ. The footer's global CtaBanner closes the page.
  *
  *  Section headings render inside the module they introduce, passed via each
- *  module's `title` prop as a background-less SectionTitle, so the heading
- *  inherits the module's own surface and padding. */
+ *  module's `title` prop as a background-less SectionTitle. */
 export default async function HomePage() {
   const [testimonials, tiers, comparison, faq, portfolio] = await Promise.all([
     getTestimonials(),
@@ -44,25 +41,9 @@ export default async function HomePage() {
         <PartnerMarquee />
         <ProfitMath />
         <ServicesCatalog />
-        {/* [ WHAT WE TAKE OFF YOUR PLATE ] — the problem/pillars section. */}
-        <GrowthPillars
-          title={
-            <SectionTitle
-              id="gw-mod-growth-pillars-title"
-              eyebrow="What we take off your plate"
-              headline={[
-                { type: "text", value: "Three problems that cap growth, " },
-                { type: "highlight", value: "handled for you." },
-              ]}
-              sub="You sell and scale. We handle fulfillment, your client relationships, and a partnership that expands as fast as you do."
-            />
-          }
-        />
-        <ProcessJourney />
-        {/* [ OUR WORK ] — proof first, then the people who received it. */}
+        {/* [ RECENT WORK ] — proof right after the catalog. */}
         <Portfolio
           id="work"
-          tone="surface"
           title={
             <SectionTitle
               id="gw-mod-portfolio-title"
@@ -72,9 +53,9 @@ export default async function HomePage() {
             />
           }
         />
-        {/* Trust cluster: quotes → lineage, so the offer below lands on
-            maximum credibility. (Logo wall returns once real partner logos
-            are cleared for use.) */}
+        {/* Soft conversion where interest peaks, for visitors not ready to join. */}
+        <PlaybookBand />
+        {/* Proof: verified partner quotes, or checkable facts until they exist. */}
         <Testimonials
           title={
             <SectionTitle
@@ -84,9 +65,19 @@ export default async function HomePage() {
               sub={testimonials.sub}
             />
           }
+          fallbackTitle={
+            <SectionTitle
+              id="gw-mod-testimonials-title"
+              eyebrow="Why agencies trust us"
+              headline={[
+                { type: "text", value: "A new name.\n" },
+                { type: "highlight", value: "The same team since 2019." },
+              ]}
+              sub="growX brings together the in-house team that has delivered white-label work for agencies across four markets. Your clients only ever see your brand."
+            />
+          }
         />
-        {/* [ THREE BRANDS. ONE MISSION. ] */}
-        <SisterBrands />
+        <ProcessJourney />
         {/* [ PARTNERSHIP TIERS ] — the offer, on the trust just built. */}
         <PricingPlans
           title={

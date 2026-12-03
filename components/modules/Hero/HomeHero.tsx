@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, Calendar, Check } from "lucide-react";
 import HeroIllustration from "@/components/modules/Hero/HeroIllustration";
 import type { HeroContent, HeadlinePart } from "@/lib/content";
 
@@ -81,11 +81,27 @@ export default function HomeHero({ data }: { data: HeroContent }) {
               href={secondary.href}
               className="group inline-flex items-center gap-2 font-heading text-sm font-semibold text-white/85 transition-colors hover:text-white light:text-[#344054] light:hover:text-[#101828]"
             >
-              <PlayCircle size={20} aria-hidden="true" className="text-brand transition-transform group-hover:scale-110" />
+              <Calendar size={18} aria-hidden="true" className="text-brand transition-transform group-hover:scale-110" />
               {secondary.label}
             </Link>
           )}
         </div>
+
+        {/* Proof right under the ask: the last thing read before acting. */}
+        {data.stats.length > 0 && (
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {data.stats.map((stat) => (
+              <li
+                key={stat.id}
+                id={stat.id}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/75 sm:text-sm light:text-[#344054]"
+              >
+                <Check size={14} strokeWidth={3} aria-hidden="true" className="shrink-0 text-ghl-green" />
+                {stat.label}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="relative mx-auto mt-6 w-full max-w-6xl px-2 sm:mt-2">

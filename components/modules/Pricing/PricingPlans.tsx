@@ -10,7 +10,8 @@ import PlanButton from "./PlanButton";
  *  names and prices cannot drift apart across the funnel. */
 export default async function PricingPlans({
   noPaddingBottom,
-  hidePopularBadge,
+  // On by default: a new program has no "popular" tier to point at yet.
+  hidePopularBadge = true,
   moduleTitle,
   title,
 }: {

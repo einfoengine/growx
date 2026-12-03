@@ -1,9 +1,11 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Clock, PiggyBank, TrendingUp, UserX } from "lucide-react";
+import { ArrowRight, BadgeCheck, Calendar, CheckCircle2, Clock, Mail, PiggyBank, TrendingUp, UserX } from "lucide-react";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
+import { track } from "@/lib/analytics";
+import { requestEstimate, type EstimateState } from "./actions";
 import {
   PRICING_SERVICES,
   TIERS,
@@ -45,6 +47,65 @@ function Bar({ label, value, max, className }: { label: string; value: number; m
         <div className={`h-full rounded-full transition-[width] duration-500 ${className}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
+  );
+}
+
+const ESTIMATE_IDLE: EstimateState = { status: "idle", message: "" };
+
+/** Soft conversion for visitors not ready to join: email the breakdown. */
+function EstimateForm({ summary }: { summary: string }) {
+  const uid = useId();
+  const [state, action, pending] = useActionState(async (prev: EstimateState, fd: FormData) => {
+    const res = await requestEstimate(prev, fd);
+    if (res.status === "success") track("generate_lead", { form: "profit_estimate" });
+    return res;
+  }, ESTIMATE_IDLE);
+
+  if (state.status === "success") {
+    return (
+      <p role="status" className="mt-5 flex items-center gap-2 text-sm font-medium text-[#03101d]">
+        <CheckCircle2 size={16} aria-hidden="true" className="shrink-0 text-ghl-green" />
+        {state.message}
+      </p>
+    );
+  }
+
+  return (
+    <form action={action} className="mt-5 border-t-2 border-dashed border-[#03101d]/15 pt-5">
+      <label htmlFor={`${uid}-email`} className="flex items-center gap-1.5 text-xs font-semibold text-[#03101d]/70">
+        <Mail size={13} aria-hidden="true" />
+        Not ready yet? Email me this estimate.
+      </label>
+      <div className="mt-2 flex gap-2">
+        <input type="hidden" name="summary" value={summary} />
+        <div className="sr-only" aria-hidden="true">
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+        <input
+          id={`${uid}-email`}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@youragency.com"
+          aria-invalid={state.status === "error" || undefined}
+          aria-describedby={state.status === "error" ? `${uid}-err` : undefined}
+          className="min-w-0 flex-1 rounded-full border-2 border-[#03101d]/15 bg-white px-4 py-2 text-sm text-[#03101d] placeholder:text-[#03101d]/40 focus:border-[#155eef] focus:outline-none"
+        />
+        <button
+          type="submit"
+          disabled={pending}
+          className="shrink-0 rounded-full border-2 border-[#03101d] px-4 py-2 font-heading text-sm font-semibold text-[#03101d] transition-colors hover:bg-ghl-yellow disabled:opacity-60"
+        >
+          {pending ? "Sending…" : "Send"}
+        </button>
+      </div>
+      {state.status === "error" && (
+        <p id={`${uid}-err`} role="alert" className="mt-2 text-xs font-medium text-red-600">
+          {state.message}
+        </p>
+      )}
+    </form>
   );
 }
 
@@ -229,16 +290,21 @@ export default function ProfitMath() {
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
-                href="/become-a-partner"
+                href="#onboard-free"
                 className="cta-attention group inline-flex items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110"
               >
-                Start keeping the margin
+                Join free
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="/pricing" className="font-heading text-sm font-semibold text-[#03101d]/75 underline-offset-4 hover:text-[#03101d] hover:underline">
-                See all prices
+              <Link href="#book" className="inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-[#03101d]/75 underline-offset-4 hover:text-[#03101d] hover:underline">
+                <Calendar size={15} aria-hidden="true" />
+                Book a 30-min call
               </Link>
             </div>
+
+            <EstimateForm
+              summary={`${service.title}: ${count} x ${usd(retail)} billed = ${usd(revenue)}. growX cost ${usd(cost)} on the ${TIERS[tier].name} tier. Profit ${usd(profit)}/mo (${margin}% margin), ~${hours} hrs of delivery a month.`}
+            />
           </div>
         </div>
 

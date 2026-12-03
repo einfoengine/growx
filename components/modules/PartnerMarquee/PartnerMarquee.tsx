@@ -1,14 +1,4 @@
-import {
-  Clock,
-  Headset,
-  MousePointerClick,
-  ShieldCheck,
-  Tag,
-  TrendingUp,
-  Users,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
+import { Clock, Headset, MousePointerClick, ShieldCheck, Tag, TrendingUp, Users, Wallet, type LucideIcon, Timer, RefreshCw } from "lucide-react";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 
 /** What an agency owner actually gets by partnering with growX — the
@@ -18,7 +8,9 @@ const BENEFITS: { label: string; Icon: LucideIcon }[] = [
   { label: "Scale Without Hiring", Icon: TrendingUp },
   { label: "In-House Team", Icon: Users },
   { label: "Fixed Pricing", Icon: Wallet },
-  { label: "Clear SLAs", Icon: Clock },
+  { label: "First Reply in 4 Business Hours", Icon: Clock },
+  { label: "Websites in 2 to 4 Weeks", Icon: Timer },
+  { label: "Revisions Until It's Right", Icon: RefreshCw },
   { label: "One-Click Ordering", Icon: MousePointerClick },
   { label: "Full Commercial Rights", Icon: ShieldCheck },
   // "Dedicated Account Manager" was here, but it only exists from the $295

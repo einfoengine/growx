@@ -292,12 +292,12 @@ export default function FooterReveal({ id, tagline }: { id: string; tagline: str
       ref={sectionRef}
       id={id}
       aria-hidden="true"
-      className="pointer-events-none fixed right-0 bottom-0 left-0 -z-50 flex h-70 flex-col items-center justify-center overflow-hidden border-t border-white/5 bg-[#050508] pt-25 md:h-95 md:pt-30"
+      className="pointer-events-none fixed right-0 bottom-0 left-0 -z-50 flex h-70 flex-col items-center justify-center overflow-hidden border-t border-white/5 bg-[#03101d] pt-25 md:h-95 md:pt-30"
     >
       <div className="absolute inset-0 opacity-20" style={GRID_BG} />
       <div
-        className="absolute h-75 w-150 rounded-full opacity-[0.08] blur-[100px]"
-        style={{ background: "radial-gradient(circle, #3d4aff 0%, transparent 70%)" }}
+        className="absolute h-75 w-150 rounded-full opacity-[0.22] blur-[100px]"
+        style={{ background: "radial-gradient(circle, #155eef 0%, transparent 70%)" }}
       />
       <DotWordmark />
       <div className="relative z-10 mt-4 font-heading text-[10px] font-bold tracking-[3px] text-white/20 uppercase md:text-xs">

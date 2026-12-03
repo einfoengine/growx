@@ -25,9 +25,9 @@
       "answer": "Your reputation rides on the work, so we protect it. Every deliverable ships 100% white-label with full commercial rights. We stay completely invisible by default, and on the VIP tier we speak to your clients under your brand, as your team, never as growX."
     },
     {
-      "id": "faq-difference",
-      "question": "How is this different from freelancers or a vendor?",
-      "answer": "Freelancers ghost and vendors take one-off orders. growX is a partnership: one accountable in-house team that knows your business, with fixed pricing, clear SLAs, and a named account manager from the Standard tier up. You are not managing contractors anymore."
+      "id": "faq-speed",
+      "question": "How fast do you deliver?",
+      "answer": "Every service has a fixed scope and a clear SLA you see before you order. Website builds typically take 2 to 4 weeks. Your first response comes within 4 business hours on Free, 2 hours on Standard and 1 hour on VIP, and VIP orders go to the front of the queue for 20 to 30% faster delivery."
     },
     {
       "id": "faq-quality",
@@ -35,19 +35,29 @@
       "answer": "Every project ships through internal QA before it reaches your client, produced by a team that has run fulfillment since 2019. You get status in the portal, revisions until it is right, and unlimited revision rounds on VIP. If something is off, we fix it."
     },
     {
-      "id": "faq-who",
-      "question": "Which agencies do you work with?",
-      "answer": "Agency owners and solopreneurs across the US, Canada, UK, and Australia, from your first client to a full roster. Whatever you sell, from websites and funnels to SEO, content, social, video, and HighLevel services, we likely fulfill it."
+      "id": "faq-payment",
+      "question": "How do payment and contracts work?",
+      "answer": "Free costs $0 forever. Standard and VIP memberships are billed monthly. Services are ordered and paid per project at the fixed price shown in the portal, so there is no retainer to negotiate. The details are in our Terms of Service."
     },
     {
-      "id": "faq-highlevel",
-      "question": "Are you affiliated with HighLevel?",
-      "answer": "No. growX is HighLevel-fluent by expertise, not affiliated with or endorsed by HighLevel. We onboard, administer, and build inside the platform every day, so your HighLevel work is in experienced hands."
+      "id": "faq-ownership",
+      "question": "Who owns the work?",
+      "answer": "You do. Once an order is paid, the commercial rights to every deliverable transfer to you, so you can present and resell it as your own. Nothing carries a growX mark."
+    },
+    {
+      "id": "faq-difference",
+      "question": "How is this different from freelancers or a vendor?",
+      "answer": "Freelancers ghost and vendors take one-off orders. growX is a partnership: one accountable in-house team that knows your business, with fixed pricing, clear SLAs, and a named account manager from the Standard tier up. You are not managing contractors anymore."
     },
     {
       "id": "faq-size",
       "question": "Am I too small to work with you?",
       "answer": "If you have one client, you are the right size. The model works whether you are at $0 or $100k per month, and the Free tier means you can start today at no cost."
+    },
+    {
+      "id": "faq-highlevel",
+      "question": "Are you affiliated with HighLevel?",
+      "answer": "No. growX is HighLevel-fluent by expertise, not affiliated with or endorsed by HighLevel. We onboard, administer, and build inside the platform every day, so your HighLevel work is in experienced hands."
     }
   ]
 }

@@ -14,7 +14,14 @@ const LINK_CLASS =
   "inline-block text-xs text-gray-500 transition-all duration-300 hover:pl-1 hover:text-white";
 
 const HEADING_CLASS =
-  "mb-5 font-heading text-[12px] font-bold uppercase tracking-[1.5px] text-white";
+  "mb-5 flex items-center gap-2 font-heading text-[12px] font-bold uppercase tracking-[1.5px] text-white";
+
+/** HighLevel's three brand colours, one per column heading, as on the hero. */
+const HEADING_DOTS = ["bg-brand", "bg-ghl-yellow", "bg-ghl-green"];
+
+function HeadingDot({ i }: { i: number }) {
+  return <span aria-hidden="true" className={`h-2 w-2 rounded-full ${HEADING_DOTS[i % HEADING_DOTS.length]}`} />;
+}
 
 export default async function Footer() {
   const [data, site] = await Promise.all([getFooter(), getSite()]);
@@ -28,11 +35,19 @@ export default async function Footer() {
         id={data.id}
         className="relative z-10 mt-auto mb-(--footer-reveal-h,180px) overflow-hidden border-t border-white/5 bg-(--footer-bg) pt-20 pb-12 text-(--footer-fg) shadow-[0_20px_50px_rgba(0,0,0,0.9)] md:mb-(--footer-reveal-h,260px)"
       >
+        {/* HighLevel tricolour edge: blue, yellow, green. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 z-10 h-1.5 bg-[linear-gradient(90deg,#188bf6_0_33.33%,#ffbc00_33.33%_66.66%,#37ca37_66.66%_100%)]"
+        />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={GRID_BG} />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 z-0 h-125 w-125 rounded-full opacity-[0.06] blur-[150px]"
-          style={{ background: "radial-gradient(circle, #3d4aff 0%, transparent 70%)" }}
+          className="pointer-events-none absolute -top-40 -left-24 z-0 h-125 w-125 rounded-full bg-[#155eef] opacity-25 blur-[150px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-0 z-0 h-100 w-100 rounded-full bg-ghl-yellow opacity-[0.07] blur-[140px]"
         />
         <div
           aria-hidden="true"
@@ -65,9 +80,12 @@ export default async function Footer() {
               </p>
             </div>
 
-            {data.columns.map((col) => (
+            {data.columns.map((col, i) => (
               <nav key={col.id} id={col.id} aria-label={col.title}>
-                <h2 className={HEADING_CLASS}>{col.title}</h2>
+                <h2 className={HEADING_CLASS}>
+                  <HeadingDot i={i} />
+                  {col.title}
+                </h2>
                 <ul className="space-y-3 font-sans">
                   {col.links.map((link) => (
                     <li key={link.id}>
@@ -81,7 +99,10 @@ export default async function Footer() {
             ))}
 
             <nav id={`${data.id}-legal`} aria-label="Legal">
-              <h2 className={HEADING_CLASS}>Legal</h2>
+              <h2 className={HEADING_CLASS}>
+                <HeadingDot i={data.columns.length} />
+                Legal
+              </h2>
               <ul className="space-y-3 font-sans">
                 {data.legal.map((link) => (
                   <li key={link.id}>
@@ -95,7 +116,7 @@ export default async function Footer() {
             </nav>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-8 border-t border-white/5 pt-12 lg:flex-row">
+          <div className="flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-12 lg:flex-row">
             <FooterNewsletter copy={data.newsletter} />
             <div className="shrink-0 text-center font-heading text-xs leading-relaxed text-gray-600 lg:text-right">
               <div className="text-sm font-semibold text-white">{data.parentCompany}</div>

@@ -112,12 +112,20 @@ export default async function Comparison({ moduleTitle, title }: { moduleTitle?:
               growX is the production department behind your agency, without the payroll, the vendors, or the overhead.
             </p>
             {/* Peak persuasion should end in an action, not a dead stop. */}
-            <a
-              href="#book"
-              className="cta-attention mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
-            >
-              Book a partnership call
-            </a>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+              <a
+                href="#onboard-free"
+                className="cta-attention inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+              >
+                Join free
+              </a>
+              <a
+                href="#book"
+                className="font-heading text-sm font-semibold text-[#03101d]/75 underline-offset-4 hover:text-[#03101d] hover:underline"
+              >
+                Book a 30-min call
+              </a>
+            </div>
           </div>
         </ScrollFadeIn>
       </div>

@@ -66,7 +66,15 @@ function WorkTile({
           <h3 className="truncate font-heading text-lg font-bold tracking-tight text-foreground">
             {item.title}
           </h3>
-          <p className="truncate text-sm text-muted">{item.client}</p>
+          <p className="flex min-w-0 items-center gap-2 text-sm text-muted">
+            <span className="truncate">{item.client}</span>
+            {item.duration && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ink/20 px-2 py-0.5 text-[11px] font-semibold text-foreground/80">
+                <Clock size={11} aria-hidden="true" />
+                {item.duration}
+              </span>
+            )}
+          </p>
         </div>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-ink text-foreground transition-colors group-hover:bg-ghl-yellow group-hover:text-[#03101d]">
           <ArrowUpRight size={16} aria-hidden="true" />
@@ -98,15 +106,15 @@ function NextProjectTile({ steps, clone }: { steps: string[]; clone: boolean }) 
       )}
       <div className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
         <Link
-          href="/become-a-partner"
+          href="#onboard-free"
           tabIndex={clone ? -1 : undefined}
           className="group inline-flex items-center gap-2 rounded-full border-2 border-[#03101d] bg-ghl-yellow px-5 py-2.5 font-heading text-sm font-semibold text-[#03101d] transition-[filter] hover:brightness-105"
         >
-          Become a partner
+          Join free
           <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
         </Link>
-        <Link href="/process" tabIndex={clone ? -1 : undefined} draggable={false} className="font-heading text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline">
-          See the process
+        <Link href="#book" tabIndex={clone ? -1 : undefined} draggable={false} className="font-heading text-sm font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline">
+          Book a call
         </Link>
       </div>
     </div>

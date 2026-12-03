@@ -1,19 +1,19 @@
 {
   "id": "mod-portfolio",
-  "eyebrow": "Our Work",
+  "eyebrow": "Recent work",
   "headline": {
     "parts": [
       {
         "type": "text",
-        "value": "Results you can "
+        "value": "Shipped under "
       },
       {
         "type": "highlight",
-        "value": "see"
+        "value": "partner brands"
       }
     ]
   },
-  "sub": "A curated look at the websites, campaigns, and creative content we've delivered for our agency partners.",
+  "sub": "Websites, campaigns and video we delivered white-label. Partners presented every piece as their own, so client names stay private.",
   "categories": [
     {
       "key": "web",

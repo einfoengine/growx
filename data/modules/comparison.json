@@ -3,9 +3,18 @@
   "eyebrow": "Why agencies choose us",
   "headline": {
     "parts": [
-      { "type": "text", "value": "growX vs. " },
-      { "type": "highlight", "value": "the alternatives" },
-      { "type": "text", "value": "." }
+      {
+        "type": "text",
+        "value": "growX vs. "
+      },
+      {
+        "type": "highlight",
+        "value": "the alternatives"
+      },
+      {
+        "type": "text",
+        "value": "."
+      }
     ]
   },
   "sub": "Freelancers, in-house hires, and typical vendors each solve one piece. growX replaces the whole fulfillment function, as a partner.",
@@ -61,7 +70,7 @@
     },
     {
       "feature": "Capacity risk",
-      "scalify": "None",
+      "scalify": "Absorbed by our in-house team",
       "inHouse": "High (turnover, leave)",
       "traditional": "Medium",
       "marketplace": "High (availability)"

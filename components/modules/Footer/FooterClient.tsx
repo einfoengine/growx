@@ -1,11 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { track } from "@/lib/analytics";
 import { HAS_TRACKING, reopenCookieConsent } from "@/components/elements/Analytics";
-import {
-  INITIAL_NEWSLETTER_STATE,
-  subscribeToNewsletter,
-} from "@/components/modules/Newsletter/actions";
+import { subscribeToNewsletter } from "@/components/modules/Newsletter/actions";
+import { INITIAL_NEWSLETTER_STATE } from "@/components/modules/Newsletter/state";
 
 const LINK_CLASS =
   "inline-block text-xs text-gray-500 transition-all duration-300 hover:pl-1 hover:text-white";
@@ -24,7 +23,14 @@ export function CookieSettingsButton() {
 type NewsletterCopy = { heading: string; body: string; placeholder: string; cta: string };
 
 export function FooterNewsletter({ copy }: { copy: NewsletterCopy }) {
-  const [state, formAction, pending] = useActionState(subscribeToNewsletter, INITIAL_NEWSLETTER_STATE);
+  const [state, formAction, pending] = useActionState(
+    async (prev: Awaited<ReturnType<typeof subscribeToNewsletter>>, fd: FormData) => {
+      const res = await subscribeToNewsletter(prev, fd);
+      if (res.status === "success") track("generate_lead", { form: "newsletter_footer" });
+      return res;
+    },
+    INITIAL_NEWSLETTER_STATE,
+  );
 
   return (
     <div className="w-full lg:max-w-md">
@@ -48,12 +54,12 @@ export function FooterNewsletter({ copy }: { copy: NewsletterCopy }) {
             placeholder={copy.placeholder}
             aria-invalid={state.status === "error"}
             aria-describedby={state.status === "error" ? "footer-newsletter-error" : undefined}
-            className="min-w-0 flex-1 border border-white/10 bg-white/2 px-4 py-2 text-xs text-white transition-colors placeholder:text-gray-600 hover:border-white/20 focus:border-brand/50 focus:outline-hidden"
+            className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-xs text-white transition-colors placeholder:text-gray-500 hover:border-white/25 focus:border-brand focus:outline-hidden"
           />
           <button
             type="submit"
             disabled={pending}
-            className="shrink-0 bg-[#3d4aff] px-5 py-2 font-heading text-xs font-semibold uppercase tracking-wider text-white shadow-[0_12px_28px_rgba(61,74,255,0.42)] transition-[filter] hover:brightness-110 disabled:opacity-60"
+            className="shrink-0 rounded-full border-2 border-[#03101d] bg-ghl-yellow px-5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-[#03101d] shadow-[0_12px_28px_rgba(255,188,0,0.25)] transition-[filter] hover:brightness-105 disabled:opacity-60"
           >
             {copy.cta}
           </button>

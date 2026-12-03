@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Check, X } from "lucide-react";
 import { useModalA11y } from "@/lib/hooks/useModalA11y";
 import pricingData from "@/data/modules/pricing.json";
+import { track } from "@/lib/analytics";
+import { submitOnboarding } from "./actions";
 
 type PlanShape = {
   name: string;
@@ -54,7 +56,6 @@ const PLANS: Record<string, PlanShape> = Object.fromEntries(
         price: `${tier.price} / mo`,
         description: tier.description,
         features: PLAN_HIGHLIGHTS[key] ?? tier.features,
-        badge: "highlighted" in tier && tier.highlighted ? "Most Popular" : undefined,
       },
     ];
   }),
@@ -92,6 +93,7 @@ export default function OnboardingModal() {
   // What the visitor typed (plus any order context from checkout), preserved
   // so the email fallback carries it — never make them retype their answers.
   const [intake, setIntake] = useState<Record<string, string>>({});
+  const [pending, startTransition] = useTransition();
 
   // Escape, Tab trap, focus move/restore and the body scroll lock all live here.
   const panelRef = useModalA11y<HTMLDivElement>({
@@ -110,8 +112,25 @@ export default function OnboardingModal() {
         setIntake(detail?.context ? { context: detail.context } : {});
       }
     };
+    // Any "#onboard-<plan>" link on the site (header, hero, banners) opens
+    // the modal for that plan instead of jumping to a missing anchor.
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // Match the resolved hash: Next renders "#onboard-free" as
+      // "/about#onboard-free" on inner pages.
+      const link = (e.target as Element | null)?.closest?.("a");
+      if (!link || link.origin !== window.location.origin || !link.hash.startsWith("#onboard-")) return;
+      const key = link.hash.slice("#onboard-".length);
+      if (!PLANS[key]) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent("open-onboarding", { detail: { plan: key } }));
+    };
     window.addEventListener("open-onboarding", handler);
-    return () => window.removeEventListener("open-onboarding", handler);
+    document.addEventListener("click", onClick, { capture: true });
+    return () => {
+      window.removeEventListener("open-onboarding", handler);
+      document.removeEventListener("click", onClick, { capture: true });
+    };
   }, []);
 
   function close() {
@@ -120,17 +139,23 @@ export default function OnboardingModal() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: POST the intake form to a real endpoint here, then surface a genuine
-    // confirmation. Until one exists there is nothing to submit to, so point the
-    // user at an inbox a human actually reads instead of faking a receipt.
-    // The typed answers are captured so the email fallback carries them.
+    // Save the intake as a HighLevel lead, then move to scheduling either way:
+    // a capture failure must never block the visitor, and the typed answers
+    // stay in state so the email fallback carries them.
     const fd = new FormData(e.currentTarget);
     const typed: Record<string, string> = {};
     fd.forEach((v, k) => {
       if (typeof v === "string" && v.trim()) typed[k] = v.trim();
     });
+    const planName = plan?.name ?? "Free";
+    fd.set("plan", planName);
+    if (intake.context) fd.set("context", intake.context);
     setIntake((prev) => ({ ...prev, ...typed }));
-    setFormState("unavailable");
+    startTransition(async () => {
+      const res = await submitOnboarding(fd).catch(() => ({ ok: false }));
+      if (res.ok) track("sign_up", { plan: planName.toLowerCase() });
+      setFormState("unavailable");
+    });
   };
 
   return (
@@ -206,6 +231,10 @@ export default function OnboardingModal() {
 
                 {/* Intake form */}
                 <form onSubmit={handleSubmit} className="space-y-5 px-8 py-7">
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="onboarding-website">Website</label>
+                    <input id="onboarding-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div>
                     <h2
                       id="onboarding-modal-title"
@@ -268,9 +297,10 @@ export default function OnboardingModal() {
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+                    disabled={pending}
+                    className="w-full disabled:opacity-60 rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
                   >
-                    Continue to scheduling
+                    {pending ? "Saving…" : "Continue to scheduling"}
                   </button>
 
                   <p className="text-center text-xs text-muted">

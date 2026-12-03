@@ -9,6 +9,7 @@ import Button from "@/components/elements/Button";
 import ModuleTitle from "@/components/elements/ModuleTitle";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import { accentTile } from "@/lib/ui/accents";
+import { getService } from "@/lib/config/pricing";
 import type { HeadlinePart, ServiceIcon } from "@/lib/content/types";
 
 /** Serializable catalog override (this is a client component, so callers pass
@@ -26,6 +27,28 @@ export type ServicesCatalogData = {
 
 // Flatten the groups into one ordered list (S01…S12), keeping each service's
 // group so the card can carry its label and the group's colour.
+/** Catalog card number → pricing slug, for the "from" price on each card. */
+const PRICE_SLUG: Record<string, string> = {
+  S01: "websites-funnels",
+  S02: "websites-funnels",
+  S03: "seo-aeo",
+  S04: "meta-ppc",
+  S05: "content",
+  S06: "social",
+  S07: "video-production",
+  S08: "video-editing",
+  S09: "highlevel",
+  S10: "highlevel",
+  S11: "highlevel",
+};
+
+function fromPrice(n: string): string | null {
+  const svc = getService(PRICE_SLUG[n] ?? "");
+  if (!svc) return null;
+  const suffix = svc.unit ? ` ${svc.unit}` : svc.billing === "monthly" ? "/mo" : "";
+  return `From $${svc.price.toLocaleString("en-US")}${suffix}`;
+}
+
 const SERVICES = GROUPS.flatMap((g, gi) =>
   g.services.map((service) => ({ service, group: g.label, gi })),
 );
@@ -130,7 +153,7 @@ export default function ServicesCatalog({
                         {service.desc}
                       </p>
                       <span className="mt-auto flex items-center justify-between border-t-2 border-ink/10 pt-4 font-heading text-sm font-semibold text-foreground">
-                        <span>View details</span>
+                        <span>{fromPrice(service.n) ?? "Quoted on request"}</span>
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-ghl-yellow group-hover:text-[#03101d]">
                           <ArrowRight size={14} aria-hidden="true" />
                         </span>

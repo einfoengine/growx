@@ -32,6 +32,8 @@ export type HeaderContent = {
   id: string;
   nav: Link[];
   cta: CTA;
+  /** Lower-commitment action shown as a text link beside the CTA. */
+  secondaryCta?: { id: string; label: string; href: string };
 };
 
 export type FooterColumn = {
@@ -89,6 +91,8 @@ export type Testimonial = {
   metric: string;
   metricLabel: string;
   quote: string;
+  /** Only quotes marked verified (a real, consenting partner) are shown. */
+  verified?: boolean;
 };
 
 export type TestimonialsContent = {

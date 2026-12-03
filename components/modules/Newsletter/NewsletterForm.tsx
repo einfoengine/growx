@@ -1,11 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { track } from "@/lib/analytics";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import {
-  INITIAL_NEWSLETTER_STATE,
-  subscribeToNewsletter,
-} from "./actions";
+import { subscribeToNewsletter } from "./actions";
+import { INITIAL_NEWSLETTER_STATE } from "./state";
 
 type NewsletterFormProps = {
   placeholder: string;
@@ -19,7 +18,11 @@ export default function NewsletterForm({
   disclaimer,
 }: NewsletterFormProps) {
   const [state, formAction, pending] = useActionState(
-    subscribeToNewsletter,
+    async (prev: Awaited<ReturnType<typeof subscribeToNewsletter>>, fd: FormData) => {
+      const res = await subscribeToNewsletter(prev, fd);
+      if (res.status === "success") track("generate_lead", { form: "newsletter" });
+      return res;
+    },
     INITIAL_NEWSLETTER_STATE,
   );
 

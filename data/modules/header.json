@@ -86,8 +86,13 @@
   ],
   "cta": {
     "id": "mod-header-cta",
-    "label": "Become a partner",
-    "href": "/become-a-partner",
+    "label": "Join free",
+    "href": "#onboard-free",
     "variant": "primary"
+  },
+  "secondaryCta": {
+    "id": "mod-header-cta-call",
+    "label": "Book a call",
+    "href": "#book"
   }
 }

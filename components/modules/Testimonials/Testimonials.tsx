@@ -10,9 +10,9 @@ import { accentTile } from "@/lib/ui/accents";
  *  (HowItWorks): an auto-advancing slider of partner voices, one at a time,
  *  over a band of verifiable company facts that anchor the quotes.
  *
- *  TODO(content): the entries in data/modules/testimonials.json are DEMO
- *  placeholders (names, companies, metrics). Replace with real partner
- *  quotes before launch — nothing else needs changing. */
+ *  Only entries with `verified: true` in data/modules/testimonials.json are
+ *  shown. Until a real partner quote is verified, the section swaps to
+ *  `fallbackTitle` and leads with checkable facts instead of invented voices. */
 
 // Verifiable company facts (not testimonials): claims a skeptic can check,
 // real today, anchoring the quotes above them.
@@ -25,8 +25,12 @@ const FACTS = [
 export default async function Testimonials({
   moduleTitle,
   title,
-}: { moduleTitle?: string; title?: ReactNode } = {}) {
+  fallbackTitle,
+}: { moduleTitle?: string; title?: ReactNode; fallbackTitle?: ReactNode } = {}) {
   const data = await getTestimonials();
+  const quotes = data.testimonials.filter((t) => t.verified);
+  const hasQuotes = quotes.length > 0;
+  const heading = hasQuotes ? title : (fallbackTitle ?? title);
 
   return (
     <section
@@ -35,19 +39,21 @@ export default async function Testimonials({
     >
       <TeamCelebration />
       <div className="container-1200 gw-section">
-        {title}
+        {heading}
         {moduleTitle && (
           <ModuleTitle id="gw-testimonials-module-title">{moduleTitle}</ModuleTitle>
         )}
-        <ScrollFadeIn delay={0.2}>
-          <div className={title || moduleTitle ? "mt-0" : "mt-14"}>
-            <TestimonialsSlider testimonials={data.testimonials} />
-          </div>
-        </ScrollFadeIn>
+        {hasQuotes && (
+          <ScrollFadeIn delay={0.2}>
+            <div className={heading || moduleTitle ? "mt-0" : "mt-14"}>
+              <TestimonialsSlider testimonials={quotes} />
+            </div>
+          </ScrollFadeIn>
+        )}
 
         {/* Fact band under the slider: opinions above, checkable facts below. */}
         <ScrollFadeIn delay={0.3}>
-          <ul className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
+          <ul className={`mx-auto grid max-w-4xl gap-4 sm:grid-cols-3 ${hasQuotes ? "mt-14" : "mt-0"}`}>
             {FACTS.map((f, i) => (
               <li key={f.label} className="card-ink flex items-center gap-4 p-4">
                 <span
@@ -59,6 +65,11 @@ export default async function Testimonials({
               </li>
             ))}
           </ul>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted">
+            The same in-house team behind{" "}
+            <span className="font-semibold text-foreground">GHL Video</span> and{" "}
+            <span className="font-semibold text-foreground">socialX</span>, now under one roof.
+          </p>
         </ScrollFadeIn>
       </div>
     </section>

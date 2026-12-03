@@ -57,11 +57,20 @@ export default async function Header() {
           {/* Portal + partner CTA from lg up (below lg they live in the drawer). */}
           <div className="hidden lg:flex items-center gap-2">
             <PortalLoginLink iconOnly />
+            {data.secondaryCta && (
+              <Link
+                id={data.secondaryCta.id}
+                href={data.secondaryCta.href}
+                className="hidden px-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-foreground xl:inline"
+              >
+                {data.secondaryCta.label}
+              </Link>
+            )}
             <Link
               id={data.cta.id}
               href={data.cta.href}
-              // "Become a partner": the one brand-colored control at the top
-              // right — solid logo-gradient fill, handshake glyph + label.
+              // The site's one main action ("Join free"): the only brand-filled
+              // control in the bar.
               className="group inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-gradient-brand px-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-[filter] hover:brightness-110"
             >
               <Handshake

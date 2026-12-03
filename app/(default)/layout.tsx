@@ -6,6 +6,8 @@ import { getCtaBanner } from "@/lib/content";
 import BookingModal from "@/components/modules/BookingModal/BookingModal";
 import OnboardingModal from "@/components/modules/OnboardingModal/OnboardingModal";
 import HowItWorksModal from "@/components/modules/HowItWorksModal/HowItWorksModal";
+import MobileStickyCta from "@/components/elements/MobileStickyCta";
+import CtaTracker from "@/components/elements/CtaTracker";
 
 export default async function DefaultLayout({
   children,
@@ -36,6 +38,8 @@ export default async function DefaultLayout({
       <BookingModal />
       <OnboardingModal />
       <HowItWorksModal />
+      <MobileStickyCta />
+      <CtaTracker />
     </>
   );
 }
