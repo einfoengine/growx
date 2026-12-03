@@ -8,6 +8,7 @@ import Portfolio from "@/components/modules/Portfolio/Portfolio";
 import PricingPlans from "@/components/modules/Pricing/PricingPlans";
 import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
+import AiEra from "@/components/modules/AiEra/AiEra";
 import PlaybookBand from "@/components/modules/Newsletter/PlaybookBand";
 import SisterBrands from "@/components/modules/SisterBrands/SisterBrands";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
@@ -54,6 +55,8 @@ export default async function HomePage() {
             />
           }
         />
+        {/* The AI-era argument, right after the work that proves it. */}
+        <AiEra />
         {/* Soft conversion where interest peaks, for visitors not ready to join. */}
         <PlaybookBand />
         {/* Proof: verified partner quotes, or checkable facts until they exist. */}

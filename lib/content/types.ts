@@ -253,6 +253,8 @@ export type ComparisonRow = {
   inHouse: boolean | string;
   traditional: boolean | string;
   marketplace: boolean | string;
+  /** Doing it yourself with AI tools. */
+  diyAi: boolean | string;
 };
 
 export type ComparisonContent = {

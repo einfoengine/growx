@@ -54,25 +54,28 @@ export default async function Comparison({ moduleTitle, title }: { moduleTitle?:
           {/* Dark table */}
           <div className={`${title || moduleTitle ? "mt-0" : "mt-16"} overflow-hidden rounded-xl border-2 border-white/20 bg-[#04162b] shadow-[0_24px_60px_rgba(0,0,0,0.35)]`}>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-sm">
+              <table className="w-full min-w-[760px] text-sm">
                 <thead>
                   <tr className="border-b border-white/10">
-                    <th className="w-[28%] px-6 py-5 text-left font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <th className="w-[24%] px-5 py-5 text-left font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
                       Feature
                     </th>
-                    <th className="w-[18%] border-x border-brand/25 bg-brand/10 px-6 py-5 text-center">
+                    <th className="w-[16%] border-x border-brand/25 bg-brand/10 px-5 py-5 text-center">
                       <span className="inline-flex -rotate-2 items-center rounded-full border-2 border-[#03101d] bg-ghl-yellow px-3 py-1 font-heading text-xs font-bold text-[#03101d]">
                         growX
                       </span>
                     </th>
-                    <th className="w-[18%] px-6 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <th className="w-[15%] px-5 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
                       In-House Hire
                     </th>
-                    <th className="w-[18%] px-6 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <th className="w-[15%] px-5 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
                       Traditional Agency
                     </th>
-                    <th className="w-[18%] px-6 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <th className="w-[15%] px-5 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
                       Upwork / Fiverr
+                    </th>
+                    <th className="w-[15%] px-5 py-5 text-center font-heading text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+                      DIY with AI tools
                     </th>
                   </tr>
                 </thead>
@@ -82,20 +85,23 @@ export default async function Comparison({ moduleTitle, title }: { moduleTitle?:
                       key={idx}
                       className="border-b border-white/[0.06] last:border-0 transition-colors hover:bg-white/[0.03]"
                     >
-                      <td className="px-6 py-4 font-medium text-white/85">
+                      <td className="px-5 py-4 font-medium text-white/85">
                         {row.feature}
                       </td>
-                      <td className="border-x border-brand/15 bg-brand/[0.06] px-6 py-4 text-center">
+                      <td className="border-x border-brand/15 bg-brand/[0.06] px-5 py-4 text-center">
                         <Cell value={row.scalify} accent />
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-5 py-4 text-center">
                         <Cell value={row.inHouse} />
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-5 py-4 text-center">
                         <Cell value={row.traditional} />
                       </td>
-                      <td className="px-6 py-4 text-center">
+                      <td className="px-5 py-4 text-center">
                         <Cell value={row.marketplace} />
+                      </td>
+                      <td className="px-5 py-4 text-center">
+                        <Cell value={row.diyAi} />
                       </td>
                     </tr>
                   ))}

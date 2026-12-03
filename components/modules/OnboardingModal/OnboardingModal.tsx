@@ -6,6 +6,14 @@ import { Calendar, Check, X } from "lucide-react";
 import { useModalA11y } from "@/lib/hooks/useModalA11y";
 import pricingData from "@/data/modules/pricing.json";
 import { track } from "@/lib/analytics";
+import {
+  BILLING,
+  NEW_YEAR_OFFER,
+  membershipPrice,
+  type BillingPeriod,
+  type TierKey,
+} from "@/lib/config/pricing";
+import { useNewYearOffer } from "@/lib/hooks/useNewYearOffer";
 import { submitOnboarding } from "./actions";
 
 type PlanShape = {
@@ -82,7 +90,23 @@ type OnboardingEventDetail = {
   /** Optional order context (e.g. the checkout cart summary) carried into the
    *  email fallback so nothing the visitor assembled is lost. */
   context?: string;
+  /** Billing period picked on the pricing cards (paid tiers). */
+  billing?: string;
 };
+
+const isBilling = (v: unknown): v is BillingPeriod => typeof v === "string" && v in BILLING;
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/** The price line for the chosen plan and billing period, offer included. */
+function priceLine(tierKey: string, billing: BillingPeriod, offer: boolean): string {
+  if (tierKey !== "standard" && tierKey !== "vip") return "$0 / mo, free forever";
+  const b = BILLING[billing];
+  const p = membershipPrice(tierKey as TierKey, billing);
+  const billed = b.months === 1 ? "billed monthly" : `billed ${b.label.toLowerCase()}`;
+  return offer
+    ? `${usd(p.offerPerMonth)} / mo for your first ${b.term}, then ${usd(p.perMonth)} / mo (${billed})`
+    : `${usd(p.perMonth)} / mo, ${billed}`;
+}
 
 /** "unavailable" is the honest end state: there's no intake backend to submit to. */
 type FormState = "idle" | "unavailable";
@@ -94,6 +118,8 @@ export default function OnboardingModal() {
   // so the email fallback carries it — never make them retype their answers.
   const [intake, setIntake] = useState<Record<string, string>>({});
   const [pending, startTransition] = useTransition();
+  const [billing, setBilling] = useState<BillingPeriod>("monthly");
+  const { active: offer } = useNewYearOffer(false);
 
   // Escape, Tab trap, focus move/restore and the body scroll lock all live here.
   const panelRef = useModalA11y<HTMLDivElement>({
@@ -110,6 +136,7 @@ export default function OnboardingModal() {
         setPlan(resolved);
         setFormState("idle");
         setIntake(detail?.context ? { context: detail.context } : {});
+        setBilling(isBilling(detail?.billing) ? detail.billing : "monthly");
       }
     };
     // Any "#onboard-<plan>" link on the site (header, hero, banners) opens
@@ -149,6 +176,12 @@ export default function OnboardingModal() {
     });
     const planName = plan?.name ?? "Free";
     fd.set("plan", planName);
+    const paid = planName.toLowerCase() !== "free";
+    if (paid) {
+      fd.set("billing", billing);
+      if (offer) fd.set("offer", NEW_YEAR_OFFER.tag);
+      typed.billing = `${BILLING[billing].label}${offer ? `, ${NEW_YEAR_OFFER.name}` : ""}`;
+    }
     if (intake.context) fd.set("context", intake.context);
     setIntake((prev) => ({ ...prev, ...typed }));
     startTransition(async () => {
@@ -213,8 +246,8 @@ export default function OnboardingModal() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-                        {plan.price}
+                      <p className="mt-1 font-heading text-lg font-bold tracking-tight text-foreground">
+                        {priceLine(plan.name.toLowerCase(), billing, offer)}
                       </p>
                       <p className="mt-0.5 text-sm text-muted">{plan.description}</p>
                     </div>
@@ -343,6 +376,7 @@ function UnavailableState({
     phone: "Phone",
     handoff: "What they want to hand off",
     context: "Order draft",
+    billing: "Billing",
   };
   const bodyLines = [
     `Plan: ${plan.name}`,

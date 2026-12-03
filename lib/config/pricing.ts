@@ -1,7 +1,9 @@
 /** Single source of truth for the pricing page's math.
  *
- *  The three membership tiers and their fees are the LOCKED launch model
- *  (Free / Standard / VIP at $0 / $295 / $495). Per-service base prices are
+ *  The three membership tiers and their monthly fees are the LOCKED launch
+ *  model (Free / Standard / VIP at $0 / $497 / $997, the price points
+ *  HighLevel agencies already know). Quarterly and yearly
+ *  billing and the New Year offer are derived from them below. Per-service base prices are
  *  NOT locked yet, so nothing here invents one; the calculator and matrix work
  *  purely off the published membership fees and standing discounts.
  *
@@ -24,11 +26,79 @@ export type TierConfig = {
 
 export const TIERS: Record<TierKey, TierConfig> = {
   free: { key: "free", name: "Free", persona: "The Vendor", fee: 0, discount: 0 },
-  standard: { key: "standard", name: "Standard", persona: "The Team Member", fee: 295, discount: 0.1 },
-  vip: { key: "vip", name: "VIP", persona: "The Department", fee: 495, discount: 0.15 },
+  standard: { key: "standard", name: "Standard", persona: "The Team Member", fee: 497, discount: 0.1 },
+  vip: { key: "vip", name: "VIP", persona: "The Department", fee: 997, discount: 0.15 },
 };
 
 export const TIER_ORDER: TierKey[] = ["free", "standard", "vip"];
+
+// ── Billing periods and the launch offer ─────────────────────────────────────
+
+export type BillingPeriod = "monthly" | "quarterly" | "yearly";
+
+export const BILLING: Record<
+  BillingPeriod,
+  { key: BillingPeriod; label: string; months: number; saving: number; term: string }
+> = {
+  monthly: { key: "monthly", label: "Monthly", months: 1, saving: 0, term: "month" },
+  quarterly: { key: "quarterly", label: "Quarterly", months: 3, saving: 0.1, term: "quarter" },
+  yearly: { key: "yearly", label: "Yearly", months: 12, saving: 0.2, term: "year" },
+};
+
+export const BILLING_ORDER: BillingPeriod[] = ["monthly", "quarterly", "yearly"];
+
+/** New Year offer: 25% off the first payment of a paid membership, on any
+ *  billing period. Ends 23:59 Pacific on Jan 31, 2027; after that the cards
+ *  show regular prices on their own. */
+export const NEW_YEAR_OFFER = {
+  name: "New Year offer",
+  discount: 0.25,
+  endsAt: Date.parse("2027-02-01T07:59:59Z"),
+  endsLabel: "Jan 31, 2027",
+  tag: "offer:new-year-2027",
+} as const;
+
+export function offerActive(now: number = Date.now()): boolean {
+  return now < NEW_YEAR_OFFER.endsAt;
+}
+
+export type MembershipPrice = {
+  /** Regular per-month price on this billing period. */
+  perMonth: number;
+  /** Regular amount charged each term. */
+  perTerm: number;
+  /** First-term per-month price with the offer applied. */
+  offerPerMonth: number;
+  /** First-term charge with the offer applied. */
+  offerPerTerm: number;
+  /** What the same term costs at the monthly rate. */
+  monthlyRateTerm: number;
+  /** Saved each term by this billing period versus paying monthly. */
+  periodSaving: number;
+  /** Extra saved on the first term by the New Year offer. */
+  offerSaving: number;
+};
+
+/** Membership price for a tier on a billing period. Per-month figures round
+ *  to whole dollars and the term total is built from them, so the two always
+ *  agree on screen. */
+export function membershipPrice(tier: TierKey, period: BillingPeriod): MembershipPrice {
+  const { months, saving } = BILLING[period];
+  const perMonth = Math.round(TIERS[tier].fee * (1 - saving));
+  const offerPerMonth = Math.round(perMonth * (1 - NEW_YEAR_OFFER.discount));
+  const perTerm = perMonth * months;
+  const offerPerTerm = offerPerMonth * months;
+  const monthlyRateTerm = TIERS[tier].fee * months;
+  return {
+    perMonth,
+    perTerm,
+    offerPerMonth,
+    offerPerTerm,
+    monthlyRateTerm,
+    periodSaving: monthlyRateTerm - perTerm,
+    offerSaving: perTerm - offerPerTerm,
+  };
+}
 
 /** What a service costs on a given tier once its standing discount applies. */
 export function priceForTier(basePrice: number, tier: TierKey): number {

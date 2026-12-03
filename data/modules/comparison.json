@@ -17,70 +17,87 @@
       }
     ]
   },
-  "sub": "Freelancers, in-house hires, and typical vendors each solve one piece. growX replaces the whole fulfillment function, as a partner.",
+  "sub": "Freelancers, in-house hires, vendors and AI tools each solve one piece. growX replaces the whole fulfillment function, as a partner.",
   "rows": [
     {
       "feature": "Relationship",
       "scalify": "Long-term partnership",
       "inHouse": "Employees",
       "traditional": "One-off orders",
-      "marketplace": "One-off gigs"
+      "marketplace": "One-off gigs",
+      "diyAi": "A software subscription"
     },
     {
       "feature": "Monthly cost",
       "scalify": "From $0, fixed per service",
       "inHouse": "$8,000+ in salary",
       "traditional": "Custom retainers",
-      "marketplace": "Unpredictable"
+      "marketplace": "Unpredictable",
+      "diyAi": "Cheap tools, plus your hours"
     },
     {
       "feature": "Service range",
       "scalify": "Full-stack, one team",
       "inHouse": "Only who you hire",
       "traditional": "Usually one specialty",
-      "marketplace": "One skill each"
+      "marketplace": "One skill each",
+      "diyAi": "Generic output, any skill"
+    },
+    {
+      "feature": "Quality control",
+      "scalify": "Specialist QA, revisions until right",
+      "inHouse": "If you staff it",
+      "traditional": "Varies",
+      "marketplace": "Varies",
+      "diyAi": "None, you are the QA"
     },
     {
       "feature": "White-label delivery",
       "scalify": true,
       "inHouse": true,
       "traditional": false,
-      "marketplace": "Case by case"
+      "marketplace": "Case by case",
+      "diyAi": true
     },
     {
       "feature": "White-label client PM",
       "scalify": true,
       "inHouse": "If you staff it",
       "traditional": false,
-      "marketplace": false
+      "marketplace": false,
+      "diyAi": false
     },
     {
       "feature": "Scale up or down",
       "scalify": "Instantly, per order",
       "inHouse": "Slow and costly",
       "traditional": "Renegotiate scope",
-      "marketplace": "Rehire each time"
+      "marketplace": "Rehire each time",
+      "diyAi": "Capped by your hours"
     },
     {
       "feature": "One accountable team",
       "scalify": true,
       "inHouse": true,
       "traditional": "Variable",
-      "marketplace": false
+      "marketplace": false,
+      "diyAi": "Just you"
     },
     {
       "feature": "Capacity risk",
       "scalify": "Absorbed by our in-house team",
       "inHouse": "High (turnover, leave)",
       "traditional": "Medium",
-      "marketplace": "High (availability)"
+      "marketplace": "High (availability)",
+      "diyAi": "High (your time)"
     },
     {
       "feature": "Dedicated account manager",
       "scalify": "From Standard tier",
       "inHouse": true,
       "traditional": "PM only",
-      "marketplace": false
+      "marketplace": false,
+      "diyAi": false
     }
   ]
 }

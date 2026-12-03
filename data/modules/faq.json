@@ -25,6 +25,11 @@
       "answer": "Your reputation rides on the work, so we protect it. Every deliverable ships 100% white-label with full commercial rights. We stay completely invisible by default, and on the VIP tier we speak to your clients under your brand, as your team, never as growX."
     },
     {
+      "id": "faq-ai",
+      "question": "Can't my clients just do this with AI?",
+      "answer": "They can generate a first draft. What they can't generate is the judgment: what converts in their market, what stays on brand across every channel, and who is accountable when something underperforms. That is what your agency sells, and what we deliver under your name, with specialists who have done this work since 2019 and QA plus revisions on every order."
+    },
+    {
       "id": "faq-speed",
       "question": "How fast do you deliver?",
       "answer": "Every service has a fixed scope and a clear SLA you see before you order. Website builds typically take 2 to 4 weeks. Your first response comes within 4 business hours on Free, 2 hours on Standard and 1 hour on VIP, and VIP orders go to the front of the queue for 20 to 30% faster delivery."
@@ -37,7 +42,7 @@
     {
       "id": "faq-payment",
       "question": "How do payment and contracts work?",
-      "answer": "Free costs $0 forever. Standard and VIP memberships are billed monthly. Services are ordered and paid per project at the fixed price shown in the portal, so there is no retainer to negotiate. The details are in our Terms of Service."
+      "answer": "Free costs $0 forever. Standard and VIP memberships are billed monthly, quarterly (save 10%) or yearly (save 20%). Services are ordered and paid per project at the fixed price shown in the portal, so there is no retainer to negotiate. The details are in our Terms of Service."
     },
     {
       "id": "faq-ownership",

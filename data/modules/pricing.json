@@ -45,7 +45,7 @@
       "id": "pricing-tier-standard",
       "name": "Standard",
       "persona": "The Team Member",
-      "price": "$295",
+      "price": "$497",
       "description": "A dedicated manager who knows your business.",
       "features": [
         "Everything in Free, plus:",
@@ -68,7 +68,7 @@
       "id": "pricing-tier-vip",
       "name": "VIP",
       "persona": "The Department",
-      "price": "$495",
+      "price": "$997",
       "description": "We handle fulfillment and your client comms.",
       "features": [
         "Everything in Standard, plus:",

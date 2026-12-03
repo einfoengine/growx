@@ -7,6 +7,8 @@ type Props = {
   className: string;
   /** Opens the onboarding modal for this plan key (free | standard | vip). */
   planKey?: string;
+  /** Billing period chosen on the cards, carried into the modal. */
+  billing?: string;
   /** Renders a link instead (e.g. "#book" to open the booking modal). */
   href?: string;
   /** Explicit DOM id. Falls back to one derived from planKey/href/label —
@@ -16,7 +18,7 @@ type Props = {
 
 /** Pricing CTA. Fires the shared `open-onboarding` event for plan sign-ups, or
  *  renders a link (used for the VIP "book a call" flow via #book). */
-export default function PlanButton({ label, className, planKey, href, id }: Props) {
+export default function PlanButton({ label, className, planKey, billing, href, id }: Props) {
   const rootId =
     id ??
     `gw-plan-button-${(planKey ?? href ?? label)
@@ -38,7 +40,7 @@ export default function PlanButton({ label, className, planKey, href, id }: Prop
       id={rootId}
       onClick={() =>
         window.dispatchEvent(
-          new CustomEvent("open-onboarding", { detail: { plan: planKey } }),
+          new CustomEvent("open-onboarding", { detail: { plan: planKey, billing } }),
         )
       }
       className={className}

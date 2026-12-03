@@ -18,6 +18,8 @@ export async function submitOnboarding(fd: FormData): Promise<OnboardingResult> 
   const handoff = field(fd, "handoff", 2000);
   const plan = field(fd, "plan", 40).toLowerCase() || "free";
   const context = field(fd, "context", 4000);
+  const billing = field(fd, "billing", 20);
+  const offer = field(fd, "offer", 40);
 
   if (!name || !EMAIL_RE.test(email) || !company) {
     return { ok: false, error: "Add your name, a valid work email and your agency name." };
@@ -30,8 +32,13 @@ export async function submitOnboarding(fd: FormData): Promise<OnboardingResult> 
       companyName: company,
       phone: phone || undefined,
       source: "growx.studio join form",
-      tags: ["website-signup", `plan:${plan}`],
-      note: [`Plan: ${plan}`, handoff && `Wants to hand off: ${handoff}`, context && `Order draft: ${context}`]
+      tags: ["website-signup", `plan:${plan}`, ...(billing ? [`billing:${billing}`] : []), ...(offer ? [offer] : [])],
+      note: [
+        `Plan: ${plan}${billing ? ` (${billing})` : ""}`,
+        offer && `Offer: ${offer}`,
+        handoff && `Wants to hand off: ${handoff}`,
+        context && `Order draft: ${context}`,
+      ]
         .filter(Boolean)
         .join("\n"),
     });

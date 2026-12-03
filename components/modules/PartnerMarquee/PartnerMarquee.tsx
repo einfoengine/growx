@@ -13,7 +13,7 @@ const BENEFITS: { label: string; Icon: LucideIcon }[] = [
   { label: "Revisions Until It's Right", Icon: RefreshCw },
   { label: "One-Click Ordering", Icon: MousePointerClick },
   { label: "Full Commercial Rights", Icon: ShieldCheck },
-  // "Dedicated Account Manager" was here, but it only exists from the $295
+  // "Dedicated Account Manager" was here, but it only exists from the Standard
   // tier — an unqualified claim the pricing table contradicts. This one is
   // true at every tier.
   { label: "One Accountable Team", Icon: Headset },
