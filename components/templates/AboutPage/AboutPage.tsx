@@ -4,7 +4,6 @@ import SectionHeader from "@/components/elements/SectionHeader";
 import Button from "@/components/elements/Button";
 import { accentTile } from "@/lib/ui/accents";
 import InnerHeroBackdrop from "@/components/modules/Hero/InnerHeroBackdrop";
-import SisterBrands from "@/components/modules/SisterBrands/SisterBrands";
 
 type Props = { data: AboutContent };
 
@@ -141,9 +140,6 @@ export default function AboutPage({ data }: Props) {
           </div>
         </div>
       </section>
-
-      {/* ── Lineage: the sister brands behind the same team ── */}
-      <SisterBrands />
 
       {/* ── CTA ──────────────────────────────────────────────── */}
       <section id="gw-about-cta" className="relative overflow-hidden bg-background">

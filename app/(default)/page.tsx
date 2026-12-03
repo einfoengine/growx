@@ -9,6 +9,7 @@ import PricingPlans from "@/components/modules/Pricing/PricingPlans";
 import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
 import PlaybookBand from "@/components/modules/Newsletter/PlaybookBand";
+import SisterBrands from "@/components/modules/SisterBrands/SisterBrands";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import {
   getComparison,
@@ -70,13 +71,15 @@ export default async function HomePage() {
               id="gw-mod-testimonials-title"
               eyebrow="Why agencies trust us"
               headline={[
-                { type: "text", value: "A new name.\n" },
-                { type: "highlight", value: "The same team since 2019." },
+                { type: "text", value: "Facts you can " },
+                { type: "highlight", value: "check." },
               ]}
-              sub="growX brings together the in-house team that has delivered white-label work for agencies across four markets. Your clients only ever see your brand."
+              sub="No stock quotes. Just the record behind the team that delivers your work, across four markets, with your clients only ever seeing your brand."
             />
           }
         />
+        {/* [ THREE BRANDS. ONE MISSION. ] — the lineage behind the facts. */}
+        <SisterBrands />
         <ProcessJourney />
         {/* [ PARTNERSHIP TIERS ] — the offer, on the trust just built. */}
         <PricingPlans

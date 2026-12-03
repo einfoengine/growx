@@ -11,10 +11,11 @@ function HeadlinePiece({ part }: { part: HeadlinePart }) {
       </span>
     );
   }
-  if (part.value.trim() === "?") {
+  const mark = part.value.trim();
+  if (mark === "?" || mark === "!") {
     return (
       <span className="inline-block translate-y-[-0.12em] rotate-12 text-ghl-yellow [-webkit-text-stroke:5px_#fff] [paint-order:stroke_fill]">
-        ?
+        {mark}
       </span>
     );
   }

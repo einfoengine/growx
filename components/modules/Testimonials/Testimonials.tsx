@@ -65,11 +65,6 @@ export default async function Testimonials({
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted">
-            The same in-house team behind{" "}
-            <span className="font-semibold text-foreground">GHL Video</span> and{" "}
-            <span className="font-semibold text-foreground">socialX</span>, now under one roof.
-          </p>
         </ScrollFadeIn>
       </div>
     </section>

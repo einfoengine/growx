@@ -12,7 +12,11 @@
       },
       {
         "type": "highlight",
-        "value": "We ship it."
+        "value": "We ship it"
+      },
+      {
+        "type": "text",
+        "value": "!"
       }
     ]
   },
