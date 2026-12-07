@@ -63,7 +63,7 @@
     {
       "id": "faq-content-2",
       "question": "Do you include revisions?",
-      "answer": "Yes, two rounds of revisions are included on every piece. Additional rounds are available if needed. In practice, most clients pass on round two."
+      "answer": "Yes, two rounds of revisions are included on every piece, and unlimited rounds on VIP. Additional rounds are available if needed. In practice, most clients pass on round two."
     },
     {
       "id": "faq-content-3",
@@ -79,7 +79,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-content-1", "label": "$250 per piece, flat" },
+        { "id": "st-content-1", "label": "$100 per piece, flat" },
         { "id": "st-content-2", "label": "One-off batches or monthly" },
         { "id": "st-content-3", "label": "Human-written, editor-checked" },
         { "id": "st-content-4", "label": "Voice-matched to your client" }
@@ -242,12 +242,10 @@
       "headline": {
         "parts": [
           { "type": "text", "value": "Our rate is your cost. " },
-          { "type": "highlight", "value": "The markup is yours." }
+          { "type": "highlight", "value": "The price is yours." }
         ]
       },
       "sub": "One flat rate per piece — order a one-off batch or run a monthly content retainer. You set your client's price; the margin is yours.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-content-1",
@@ -270,14 +268,14 @@
           "description": "Nothing reaches your client before you've signed off. You present the work as yours, because it is."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",
       "headline": {
         "parts": [
           { "type": "text", "value": "Written by humans. " },
-          { "type": "highlight", "value": "Priced for resellers." }
+          { "type": "highlight", "value": "Priced for agencies." }
         ]
       },
       "sub": "SEO-informed, voice-matched, and consistent at volume — content your client renews for."

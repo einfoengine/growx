@@ -38,9 +38,9 @@ export default function NotFound() {
             </Link>
             <Link
               href="#book"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition hover:opacity-90"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-cta px-6 py-3 text-sm font-semibold text-cta-fg transition hover:brightness-110"
             >
-              Book a discovery call
+              Book a partner call
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

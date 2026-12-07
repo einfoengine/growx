@@ -1,11 +1,10 @@
 /** Single source of truth for the pricing page's math.
  *
- *  The three membership tiers and their monthly fees are the LOCKED launch
- *  model (Free / Standard / VIP at $0 / $497 / $997, the price points
- *  HighLevel agencies already know). Quarterly and yearly
- *  billing and the New Year offer are derived from them below. Per-service base prices are
- *  NOT locked yet, so nothing here invents one; the calculator and matrix work
- *  purely off the published membership fees and standing discounts.
+ *  Membership tiers (Free / Standard / VIP at $0 / $197 / $497) and every
+ *  per-unit service price live here. Quarterly and yearly billing and the New
+ *  Year offer are derived from them below. The service calculators read
+ *  UNIT_PRICES through the content loader, so data/pages/pricing.json never
+ *  carries a price of its own.
  *
  *  Every pricing component (SavingsCalculator, TierMatrix, ServicePreview)
  *  reads from here, so the day a number changes it changes in exactly one
@@ -26,8 +25,8 @@ export type TierConfig = {
 
 export const TIERS: Record<TierKey, TierConfig> = {
   free: { key: "free", name: "Free", persona: "The Vendor", fee: 0, discount: 0 },
-  standard: { key: "standard", name: "Standard", persona: "The Team Member", fee: 497, discount: 0.1 },
-  vip: { key: "vip", name: "VIP", persona: "The Department", fee: 997, discount: 0.15 },
+  standard: { key: "standard", name: "Standard", persona: "The Team Member", fee: 197, discount: 0.1 },
+  vip: { key: "vip", name: "VIP", persona: "The Department", fee: 497, discount: 0.15 },
 };
 
 export const TIER_ORDER: TierKey[] = ["free", "standard", "vip"];
@@ -129,10 +128,21 @@ export function recommendedTier(spend: number): TierKey {
 
 // ── Service catalog (drives the cards, calculator, cart and checkout) ────────
 //
-// PLACEHOLDER PRICING. Both `price` (our fixed price) and `marketPrice` (the
-// typical cost of buying this elsewhere, used for the "if it was not us"
-// comparison) are unconfirmed launch placeholders. They must be replaced with
-// real numbers before publish. Titles use the locked service list.
+// Prices are fixed, per unit, before any tier discount. Keys match the
+// service slugs in data/pages/pricing.json.
+export const UNIT_PRICES: Record<string, number> = {
+  website: 110,
+  funnels: 450,
+  "seo-aeo": 300,
+  social: 200,
+  content: 100,
+  ppc: 350,
+  "video-production": 800,
+  "video-editing": 60,
+  highlevel: 250,
+};
+
+export const WEBSITE_MIN_PAGES = 5;
 
 export type ServiceBilling = "one-off" | "monthly";
 
@@ -140,76 +150,83 @@ export type PricingService = {
   slug: string;
   title: string;
   intro: string;
-  /** Our fixed price, before any tier discount. Placeholder. */
+  /** Our fixed price per order, before any tier discount. */
   price: number;
-  /** Typical cost of the same work elsewhere. Placeholder. */
-  marketPrice: number;
   /** Typical in-house hours one order takes (per project, month or video).
-   *  Drives the "time back" maths on the home page. Placeholder. */
+   *  Drives the "time back" maths on the home page. */
   hours: number;
   billing: ServiceBilling;
-  /** Optional unit qualifier, e.g. "per video". */
+  /** Unit qualifier, e.g. "per video". */
   unit?: string;
   benefits: string[];
 };
 
 export const PRICING_SERVICES: PricingService[] = [
   {
-    slug: "websites-funnels",
-    title: "Websites & Funnels",
-    intro: "Conversion-ready sites and funnels built to spec and shipped under your brand.",
-    price: 1500,
-    marketPrice: 2800,
-    hours: 40,
+    slug: "website",
+    title: "Websites",
+    intro: "Conversion-ready websites built to spec and shipped under your brand.",
+    price: UNIT_PRICES.website * WEBSITE_MIN_PAGES,
+    hours: 30,
     billing: "one-off",
-    benefits: ["Fixed scope and price", "2 to 4 week build", "Handed over white-label"],
+    unit: `per ${WEBSITE_MIN_PAGES}-page site`,
+    benefits: [`Extra pages $${UNIT_PRICES.website} each`, "2 to 4 week build", "Handed over white-label"],
+  },
+  {
+    slug: "funnels",
+    title: "Funnels",
+    intro: "HighLevel funnels with copy, forms and automations, ready to take leads.",
+    price: UNIT_PRICES.funnels,
+    hours: 20,
+    billing: "one-off",
+    unit: "per funnel",
+    benefits: ["Copy and automations included", "3 to 5 week build", "Built in your HighLevel"],
   },
   {
     slug: "seo-aeo",
     title: "SEO & AEO",
     intro: "Search and answer-engine optimisation that compounds month over month.",
-    price: 400,
-    marketPrice: 750,
+    price: UNIT_PRICES["seo-aeo"],
     hours: 15,
     billing: "monthly",
+    unit: "per keyword cluster",
     benefits: ["Traditional and AI search", "White-label reporting", "Compounding retainer"],
   },
   {
     slug: "meta-ppc",
     title: "Meta Ads & PPC",
     intro: "Paid media managed for revenue, never vanity metrics, on any platform.",
-    price: 800,
-    marketPrice: 1500,
+    price: UNIT_PRICES.ppc,
     hours: 12,
     billing: "monthly",
+    unit: "per channel",
     benefits: ["No markup on ad spend", "Platform-flexible", "Reported on conversions"],
   },
   {
     slug: "content",
     title: "Content & Copywriting",
     intro: "SEO-aware content and copy written in your client's voice, on a fixed cadence.",
-    price: 250,
-    marketPrice: 500,
-    hours: 10,
+    price: UNIT_PRICES.content,
+    hours: 6,
     billing: "monthly",
+    unit: "per piece",
     benefits: ["SEO built in", "Voice matched", "Predictable delivery"],
   },
   {
     slug: "social",
     title: "Social Media Management",
     intro: "Platform-native social handled end to end so your bandwidth stays free.",
-    price: 350,
-    marketPrice: 700,
-    hours: 16,
+    price: UNIT_PRICES.social,
+    hours: 12,
     billing: "monthly",
+    unit: "per platform",
     benefits: ["Hands-off for you", "Built per platform", "Recurring revenue"],
   },
   {
     slug: "video-production",
     title: "Video Production",
     intro: "Animated video produced in-house, styled to your client's brand.",
-    price: 1200,
-    marketPrice: 2200,
+    price: UNIT_PRICES["video-production"],
     hours: 30,
     billing: "one-off",
     unit: "per video",
@@ -219,8 +236,7 @@ export const PRICING_SERVICES: PricingService[] = [
     slug: "video-editing",
     title: "Video Editing",
     intro: "Short and long-form editing built to hold attention and drive action.",
-    price: 150,
-    marketPrice: 300,
+    price: UNIT_PRICES["video-editing"],
     hours: 4,
     billing: "monthly",
     unit: "per video",
@@ -230,10 +246,10 @@ export const PRICING_SERVICES: PricingService[] = [
     slug: "highlevel",
     title: "HighLevel Services",
     intro: "Onboarding, admin, and custom builds across your HighLevel accounts.",
-    price: 500,
-    marketPrice: 1000,
+    price: UNIT_PRICES.highlevel,
     hours: 12,
     billing: "monthly",
+    unit: "per account",
     benefits: ["Onboarding and admin", "Automations and builds", "Runs under your brand"],
   },
 ];
@@ -248,54 +264,35 @@ export type Estimate = {
   planFee: number;
   discount: number;
   monthlyWithUs: number;
-  monthlyElsewhere: number;
   oneOffWithUs: number;
-  oneOffElsewhere: number;
   yearOneWithUs: number;
-  yearOneElsewhere: number;
-  yearOneSavings: number;
   lines: EstimateLine[];
 };
 
 /** Full estimate for a chosen plan and set of service slugs. Monthly figures
- *  include the plan fee; the "elsewhere" figures use market price with no
- *  discount. Year-one rolls monthly x 12 plus one-off. */
+ *  include the plan fee. Year-one rolls monthly x 12 plus one-off. */
 export function buildEstimate(plan: TierKey, slugs: string[]): Estimate {
   const discount = TIERS[plan].discount;
   const planFee = TIERS[plan].fee;
   const lines: EstimateLine[] = [];
   let monthlyWithUs = planFee;
-  let monthlyElsewhere = 0;
   let oneOffWithUs = 0;
-  let oneOffElsewhere = 0;
 
   for (const slug of slugs) {
     const service = getService(slug);
     if (!service) continue;
     const ourPrice = Math.round(service.price * (1 - discount));
     lines.push({ service, ourPrice });
-    if (service.billing === "monthly") {
-      monthlyWithUs += ourPrice;
-      monthlyElsewhere += service.marketPrice;
-    } else {
-      oneOffWithUs += ourPrice;
-      oneOffElsewhere += service.marketPrice;
-    }
+    if (service.billing === "monthly") monthlyWithUs += ourPrice;
+    else oneOffWithUs += ourPrice;
   }
-
-  const yearOneWithUs = monthlyWithUs * 12 + oneOffWithUs;
-  const yearOneElsewhere = monthlyElsewhere * 12 + oneOffElsewhere;
 
   return {
     planFee,
     discount,
     monthlyWithUs,
-    monthlyElsewhere,
     oneOffWithUs,
-    oneOffElsewhere,
-    yearOneWithUs,
-    yearOneElsewhere,
-    yearOneSavings: Math.max(0, yearOneElsewhere - yearOneWithUs),
+    yearOneWithUs: monthlyWithUs * 12 + oneOffWithUs,
     lines,
   };
 }

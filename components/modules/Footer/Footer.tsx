@@ -11,7 +11,7 @@ const GRID_BG = {
 };
 
 const LINK_CLASS =
-  "inline-block text-xs text-gray-500 transition-all duration-300 hover:pl-1 hover:text-white";
+  "inline-block text-xs text-gray-400 transition-all duration-300 hover:pl-1 hover:text-white";
 
 const HEADING_CLASS =
   "mb-5 flex items-center gap-2 font-heading text-[12px] font-bold uppercase tracking-[1.5px] text-white";
@@ -60,18 +60,18 @@ export default async function Footer() {
           <div className="relative mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
               <FooterLogo id="el-logo-footer" />
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-500">{data.brandBlurb}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-heading text-xs text-gray-500">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">{data.brandBlurb}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-heading text-xs text-gray-400">
                 <span>{domain}</span>
                 <a href={`mailto:${site.email}`} className="text-brand transition-colors hover:text-white">
                   {site.email}
                 </a>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-gray-600">
+              <p className="mt-4 text-xs leading-relaxed text-gray-400">
                 {disclaimerHead}
                 {disclaimerTail !== undefined && (
                   <>
-                    <a href={`mailto:${site.email}`} className="text-gray-500 underline underline-offset-2 hover:text-white">
+                    <a href={`mailto:${site.email}`} className="text-gray-400 underline underline-offset-2 hover:text-white">
                       {site.email}
                     </a>
                     {disclaimerTail}
@@ -118,7 +118,7 @@ export default async function Footer() {
 
           <div className="flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-12 lg:flex-row">
             <FooterNewsletter copy={data.newsletter} />
-            <div className="shrink-0 text-center font-heading text-xs leading-relaxed text-gray-600 lg:text-right">
+            <div className="shrink-0 text-center font-heading text-xs leading-relaxed text-gray-400 lg:text-right">
               <div className="text-sm font-semibold text-white">{data.parentCompany}</div>
               <div className="mt-1">
                 © {year} {site.legalName}. All rights reserved.

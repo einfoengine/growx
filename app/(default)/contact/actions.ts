@@ -9,11 +9,11 @@ export type ContactState = {
   fieldErrors?: Partial<Record<"name" | "email" | "message", string>>;
 };
 
-const FALLBACK = "Email hi@growx.studio and a human will reply within one business day.";
+const FALLBACK = "Email hi@growx.studio and a human will reply within 4 business hours.";
 
 export async function submitContact(_prev: ContactState, fd: FormData): Promise<ContactState> {
   // Bots get a quiet success so they learn nothing.
-  if (isBot(fd)) return { status: "success", message: "Thanks. We'll be in touch within one business day." };
+  if (isBot(fd)) return { status: "success", message: "Thanks. We'll be in touch within 4 business hours." };
 
   const name = field(fd, "name", 120);
   const email = field(fd, "email", 200);
@@ -48,5 +48,5 @@ export async function submitContact(_prev: ContactState, fd: FormData): Promise<
     return { status: "error", message: `Something went wrong sending that. ${FALLBACK}` };
   }
 
-  return { status: "success", message: "Got it. A human from the growX team will reply within one business day." };
+  return { status: "success", message: "Got it. A human from the growX team will reply within 4 business hours." };
 }

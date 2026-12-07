@@ -44,7 +44,7 @@ const SECTIONS: LegalSection[] = [
     heading: "Cookies and tracking",
     body: [
       "The site uses essential cookies that keep it working, and, only after you accept them, analytics and marketing cookies (such as Google Analytics and the Meta pixel) that help us understand what works and reach you with relevant content.",
-      "No analytics or marketing tracking runs until you accept it in our cookie banner. You can change your choice at any time by clearing the site's stored preference in your browser.",
+      "No analytics or marketing tracking runs until you accept it in our cookie banner. You can change your choice at any time with the Cookie settings link in the site footer.",
     ],
   },
   {
@@ -52,8 +52,8 @@ const SECTIONS: LegalSection[] = [
     heading: "How we share information",
     body: [
       "We do not sell your personal information. We share it only with the service providers that help us run the business, under agreements that limit their use of it, including:",
-      "- Our CRM and communications platform, which stores your contact details and our correspondence.",
-      "- Analytics and advertising providers, where you have accepted the relevant cookies.",
+      "- HighLevel (LeadConnector), our CRM and communications platform, which runs our contact form, booking calendar and chat widget and stores your contact details and our correspondence.",
+      "- Google Analytics and the Meta pixel, only where you have accepted the relevant cookies.",
       "We may also disclose information where required by law.",
     ],
   },
@@ -100,7 +100,7 @@ export default function PrivacyRoute() {
     <LegalPage
       eyebrow="Privacy"
       title="Privacy Policy"
-      updated="Last updated July 2026"
+      updated="Last updated December 2026"
       intro="Your trust is the product. This policy is a plain-English account of what we collect, why, and the control you keep over it."
       sections={SECTIONS}
     />

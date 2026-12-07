@@ -94,7 +94,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-ve-1", "label": "$150 per video, monthly" },
+        { "id": "st-ve-1", "label": "$60 per video, monthly" },
         { "id": "st-ve-2", "label": "Any footage: shoots, podcasts, webinars" },
         { "id": "st-ve-3", "label": "Every aspect ratio included" },
         { "id": "st-ve-4", "label": "Month-to-month available" }
@@ -261,8 +261,6 @@
         ]
       },
       "sub": "One flat rate per edited video, billed monthly. You set your client's editing retainer — the margin renews with every publishing month.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-ve-1",
@@ -285,7 +283,7 @@
           "description": "Month-to-month is a real option, not a teaser. Commitment discounts are there when you want them."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

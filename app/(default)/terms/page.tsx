@@ -55,7 +55,7 @@ const SECTIONS: LegalSection[] = [
     id: "white-label",
     heading: "White-label delivery and intellectual property",
     body: [
-      "Deliverables are produced under your brand. On full payment, the commercial rights to a deliverable transfer to you as set out in your partnership agreement, so you can present and resell the work as your own.",
+      "Deliverables are produced under your brand. On full payment, the commercial rights to a deliverable transfer to you as set out in your partnership agreement, so you can deliver and present the work to your clients as your own.",
       "The growX name, brand, site, and portal, and their underlying content and software, remain our property. Nothing here grants you rights to them beyond using the service as intended.",
     ],
   },

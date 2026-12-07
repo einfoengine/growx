@@ -38,13 +38,13 @@ export default function MobileStickyCta() {
       data-cta-zone="mobile-sticky-bar"
       aria-hidden={!shown}
       inert={!shown}
-      className={`fixed bottom-3 left-3 right-22 z-40 flex items-center gap-2 rounded-full border-2 border-[#03101d] bg-white p-1.5 shadow-[0_14px_34px_rgba(3,16,29,0.28)] transition-[transform,opacity] duration-300 lg:hidden ${
+      className={`fixed bottom-3 left-3 right-24 z-40 flex items-center gap-2 rounded-full border-2 border-[#03101d] bg-white p-1.5 shadow-[0_14px_34px_rgba(3,16,29,0.28)] transition-[transform,opacity] duration-300 lg:hidden ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[150%] opacity-0"
       }`}
     >
       <a
         href="#onboard-free"
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-brand px-4 py-2.5 font-heading text-sm font-semibold text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-cta px-4 py-2.5 font-heading text-sm font-semibold text-cta-fg"
       >
         Join free
         <ArrowRight size={15} aria-hidden="true" />

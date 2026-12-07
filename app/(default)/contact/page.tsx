@@ -10,7 +10,7 @@ import ContactForm from "./ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to the growX team about white-label fulfillment for your agency. Send the form or email us and a human replies within one business day.",
+    "Talk to the growX team about white-label fulfillment for your agency. Send the form or email us and a human replies within 4 business hours.",
 };
 
 export default async function ContactRoute() {
@@ -49,7 +49,7 @@ export default async function ContactRoute() {
             </h1>
             <p className="mt-6 text-base text-muted sm:text-lg">
               Tell us what you sell and where delivery is hurting. We&apos;ll come
-              back to you within one business day with a straight answer on
+              back to you within 4 business hours with a straight answer on
               whether we&apos;re a fit.
             </p>
           </div>

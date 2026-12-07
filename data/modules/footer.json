@@ -1,36 +1,122 @@
 {
   "id": "mod-footer",
   "brandBlurb": "The white-label fulfillment team behind HighLevel agencies. Websites, funnels, SEO, ads, content, social and video, delivered under your brand.",
-  "disclaimer": "growX is a white-label fulfillment studio. Registered entity details are available on request at hi@growx.studio.",
+  "disclaimer": "growX is a white-label fulfillment partner. Registered entity details are available on request at hi@growx.studio.",
   "columns": [
     {
       "id": "mod-footer-col-services",
       "title": "Services",
       "links": [
-        { "id": "footer-services-website", "label": "Websites & Funnels", "href": "/services/website" },
-        { "id": "footer-services-seo-aeo", "label": "SEO & AEO", "href": "/services/seo-aeo" },
-        { "id": "footer-services-ppc", "label": "Meta Ads & PPC", "href": "/services/ppc" },
-        { "id": "footer-svc-highlevel", "label": "HighLevel Services", "href": "/services/highlevel" },
-        { "id": "footer-services-all", "label": "All Services", "href": "/services" }
+        {
+          "id": "footer-services-website",
+          "label": "Websites",
+          "href": "/services/website"
+        },
+        {
+          "id": "footer-services-funnels",
+          "label": "Funnels",
+          "href": "/services/funnels"
+        },
+        {
+          "id": "footer-services-seo-aeo",
+          "label": "SEO & AEO",
+          "href": "/services/seo-aeo"
+        },
+        {
+          "id": "footer-services-ppc",
+          "label": "Meta Ads & PPC",
+          "href": "/services/ppc"
+        },
+        {
+          "id": "footer-services-content",
+          "label": "Content & Copywriting",
+          "href": "/services/content"
+        },
+        {
+          "id": "footer-services-social",
+          "label": "Social Media",
+          "href": "/services/social"
+        },
+        {
+          "id": "footer-services-video-production",
+          "label": "Video Production",
+          "href": "/services/video-production"
+        },
+        {
+          "id": "footer-services-video-editing",
+          "label": "Video Editing",
+          "href": "/services/video-editing"
+        },
+        {
+          "id": "footer-services-highlevel",
+          "label": "HighLevel Services",
+          "href": "/services/highlevel"
+        },
+        {
+          "id": "footer-services-founder-presence",
+          "label": "Founder Presence",
+          "href": "/founder-presence"
+        },
+        {
+          "id": "footer-services-all",
+          "label": "All Services",
+          "href": "/services"
+        }
       ]
     },
     {
       "id": "mod-footer-col-company",
       "title": "Company",
       "links": [
-        { "id": "footer-company-about", "label": "About", "href": "/about" },
-        { "id": "footer-company-process", "label": "Process", "href": "/process" },
-        { "id": "footer-resources-pricing", "label": "Pricing", "href": "/pricing" },
-        { "id": "footer-resources-blog", "label": "Blog", "href": "/blog" },
-        { "id": "footer-company-socialx", "label": "socialX", "href": "https://socialx.studio" },
-        { "id": "footer-company-ghlvideo", "label": "GHL Video", "href": "https://ghlvideo.com" },
-        { "id": "footer-contact-contact", "label": "Contact Us", "href": "/contact" }
+        {
+          "id": "footer-company-about",
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "id": "footer-company-process",
+          "label": "Process",
+          "href": "/process"
+        },
+        {
+          "id": "footer-resources-pricing",
+          "label": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "id": "footer-resources-blog",
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "id": "footer-company-socialx",
+          "label": "socialX",
+          "href": "https://socialx.studio"
+        },
+        {
+          "id": "footer-company-ghlvideo",
+          "label": "GHL Video",
+          "href": "https://ghlvideo.com"
+        },
+        {
+          "id": "footer-contact-contact",
+          "label": "Contact Us",
+          "href": "/contact"
+        }
       ]
     }
   ],
   "legal": [
-    { "id": "footer-legal-terms", "label": "Terms of Service", "href": "/terms" },
-    { "id": "footer-legal-privacy", "label": "Privacy Policy", "href": "/privacy" }
+    {
+      "id": "footer-legal-terms",
+      "label": "Terms of Use",
+      "href": "/terms"
+    },
+    {
+      "id": "footer-legal-privacy",
+      "label": "Privacy Policy",
+      "href": "/privacy"
+    }
   ],
   "newsletter": {
     "heading": "Get Free Agency Fulfillment Playbooks",

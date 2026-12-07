@@ -10,6 +10,7 @@ import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
 import AiEra from "@/components/modules/AiEra/AiEra";
 import PlaybookBand from "@/components/modules/Newsletter/PlaybookBand";
+import FounderPresenceBand from "@/components/modules/FounderPresenceBand/FounderPresenceBand";
 import SisterBrands from "@/components/modules/SisterBrands/SisterBrands";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import {
@@ -84,6 +85,8 @@ export default async function HomePage() {
         {/* [ THREE BRANDS. ONE MISSION. ] — the lineage behind the facts. */}
         <SisterBrands />
         <ProcessJourney />
+        {/* Second door: the founder's own presence, after the fulfillment story. */}
+        <FounderPresenceBand />
         {/* [ PARTNERSHIP TIERS ] — the offer, on the trust just built. */}
         <PricingPlans
           title={

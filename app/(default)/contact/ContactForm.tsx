@@ -123,11 +123,11 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">We reply within one business day. No spam, no list.</p>
+        <p className="text-xs text-muted">We reply within 4 business hours. No spam, no list.</p>
         <button
           type="submit"
           disabled={pending}
-          className="cta-attention inline-flex items-center justify-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
+          className="cta-attention inline-flex items-center justify-center gap-2 rounded-full bg-gradient-cta px-7 py-3 font-heading text-sm font-semibold text-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send message"}
           <ArrowRight size={16} aria-hidden="true" />

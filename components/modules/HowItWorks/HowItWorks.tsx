@@ -7,10 +7,10 @@ import ModuleTitle from "@/components/elements/ModuleTitle";
 import { useMediaQuery } from "@/lib/hooks/useActiveWhenVisible";
 import { HOW_IT_WORKS_STEPS as STEPS } from "./steps";
 
-// Badge centres as % of the connector line (which spans badge-0 to badge-3).
-const POS = ["0%", "33.333%", "66.667%", "100%"];
-// Bounce path: 0→1→2→3→2→1→(loop back to 0). Returns to the start seamlessly.
-const PATH = [0, 1, 2, 3, 2, 1];
+// Badge centres as % of the connector line (which spans badge-0 to badge-4).
+const POS = ["0%", "25%", "50%", "75%", "100%"];
+// Bounce path: 0→1→2→3→4→3→2→1→(loop back to 0). Returns to the start seamlessly.
+const PATH = [0, 1, 2, 3, 4, 3, 2, 1];
 const TRAVEL_S = 0.8; // light glide time between badges
 const DWELL_MS = 1600; // time the light rests on a badge (kindled)
 
@@ -65,12 +65,12 @@ export default function HowItWorks({
         )}
         {/* Steps */}
         <ScrollFadeIn delay={0.2}>
-          <ol className="relative mt-16 grid gap-y-12 lg:mt-20 lg:grid-cols-4 lg:gap-x-8">
+          <ol className="relative mt-16 grid gap-y-12 lg:mt-20 lg:grid-cols-5 lg:gap-x-6">
             {/* Connector line (desktop). A single light rests on each badge in
                 turn — see the state machine above. */}
             <div
               aria-hidden="true"
-              className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-white/15 lg:block"
+              className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-white/15 lg:block"
             >
               {active && (
                 <motion.span

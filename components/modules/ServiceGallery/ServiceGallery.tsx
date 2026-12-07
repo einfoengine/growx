@@ -36,9 +36,9 @@ const TILES: TileConfig[] = [
     group: 0, // Web & Funnels
     desc: "Conversion-built sites, funnels, and landing pages.",
     images: [
-      "/assets/portfolio/web-1.png",
-      "/assets/portfolio/web-2.png",
-      "/assets/portfolio/web-3.png",
+      "/assets/portfolio/web-1.webp",
+      "/assets/portfolio/web-2.webp",
+      "/assets/portfolio/web-3.webp",
     ],
     interval: 3800,
     span: "sm:col-span-2 lg:col-span-2 lg:row-span-2",
@@ -51,7 +51,7 @@ const TILES: TileConfig[] = [
   {
     group: 2, // Content & Social
     desc: "Copy, content, and social that build presence.",
-    images: ["/assets/portfolio/social-1.png", "/assets/portfolio/social-2.png"],
+    images: ["/assets/portfolio/social-1.webp", "/assets/portfolio/social-2.webp"],
     interval: 4600,
   },
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { PricingServiceConfig } from "@/lib/content";
 
@@ -18,15 +18,13 @@ function multiplierLabel(m: number): string {
 
 type Props = {
   config: PricingServiceConfig;
-  markupOptions: number[];
-  defaultMarkup: number;
 };
 
-/** The reseller's margin, made concrete: pick a project size, a timeline, and
- *  the markup you'd charge — see your cost, your invoice, and what you keep.
+/** The agency's margin, made concrete: pick a project size and a timeline to
+ *  see your cost, then enter your own price to see what you keep.
  *  All math runs client-side from the shared pricing config (the same entry
  *  the pricing page and checkout use), so the numbers can never drift. */
-export default function MarginCalculator({ config, markupOptions, defaultMarkup }: Props) {
+export default function MarginCalculator({ config }: Props) {
   // Retainer services ($/unit per month) speak in MRR; one-off in project totals.
   const monthly = config.billing === "monthly";
   const per = monthly ? "/mo" : "";
@@ -48,17 +46,15 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
     )
   );
   const [durationId, setDurationId] = useState(defaultDuration.id);
-  const [markup, setMarkup] = useState(defaultMarkup);
+  const [priceText, setPriceText] = useState("");
+  const charge = priceText === "" ? null : Number(priceText);
 
   const duration =
     config.durations.find((d) => d.id === durationId) ?? defaultDuration;
 
-  const { cost, charge, profit, marginPct } = useMemo(() => {
-    const cost = qty * config.unitPrice * duration.multiplier;
-    const charge = cost * markup;
-    const profit = charge - cost;
-    return { cost, charge, profit, marginPct: Math.round((profit / charge) * 100) };
-  }, [qty, config.unitPrice, duration.multiplier, markup]);
+  const cost = qty * config.unitPrice * duration.multiplier;
+  const profit = charge === null ? 0 : charge - cost;
+  const marginPct = charge ? Math.round((profit / charge) * 100) : 0;
 
   return (
     <div id="gw-margin-calculator" className="rounded-xl border border-border bg-surface p-6 sm:p-8">
@@ -124,31 +120,27 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
         </div>
       </div>
 
-      {/* 3 — your markup */}
+      {/* 3 — your price */}
       <div className="mt-6">
         <p className="font-label text-xs font-semibold uppercase tracking-widest text-muted">
-          3. Your markup
+          3. Your price to the client
         </p>
-        <div className="mt-3 flex gap-2">
-          {markupOptions.map((m) => {
-            const on = m === markup;
-            return (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setMarkup(m)}
-                className={`flex-1 rounded-lg border px-3 py-2.5 font-mono text-sm font-bold transition-colors ${
-                  on
-                    ? "border-transparent bg-gradient-brand text-white"
-                    : "border-border text-foreground/80 hover:border-foreground/20"
-                }`}
-              >
-                {m}×
-              </button>
-            );
-          })}
+        <div className="mt-3 flex items-center rounded-lg border border-border bg-background px-3 focus-within:border-brand">
+          <span aria-hidden="true" className="font-mono text-sm font-bold text-muted">$</span>
+          <input
+            id="margin-calc-price"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            aria-label={monthly ? "Your monthly price to the client" : "Your project price to the client"}
+            placeholder={monthly ? "Enter your monthly price" : "Enter your project price"}
+            value={priceText}
+            onChange={(e) => setPriceText(e.target.value.replace(/\D/g, "").slice(0, 7))}
+            className="w-full min-w-0 bg-transparent px-2 py-2.5 font-mono text-sm font-bold text-foreground placeholder:font-sans placeholder:font-normal placeholder:text-muted focus:outline-none"
+          />
+          {per && <span className="font-mono text-xs text-muted">{per}</span>}
         </div>
+        <p className="mt-2 text-xs text-muted">Your price is your call. We never set it, and your client never sees ours.</p>
       </div>
 
       {/* Verdict — dark card, deliberately the loudest thing in the section. */}
@@ -161,9 +153,11 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
               {per}
             </dd>
           </div>
+          {charge !== null && (
+          <>
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-sm text-white/60">
-              You invoice your client ({markup}×)
+              You invoice your client
             </dt>
             <dd className="font-mono text-base font-bold">
               {usd(charge)}
@@ -184,13 +178,18 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
               </span>
             </dd>
           </div>
+          </>
+          )}
         </dl>
+        {charge === null && (
+          <p className="mt-3 text-sm text-white/60">Enter your own price above to see what you keep.</p>
+        )}
 
         <a
           href="#book"
-          className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-semibold text-white transition-[filter] hover:brightness-110"
+          className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-cta px-6 py-3.5 text-sm font-semibold text-cta-fg transition-[filter] hover:brightness-110"
         >
-          Lock this margin — book the call
+          Book a partner call
           <ArrowRight
             size={15}
             aria-hidden="true"
@@ -198,8 +197,8 @@ export default function MarginCalculator({ config, markupOptions, defaultMarkup 
           />
         </a>
         <p className="mt-3 text-center text-[11px] leading-relaxed text-white/45">
-          Illustration at your chosen markup — what you charge is entirely your
-          call. Figures confirmed in the portal before you pay.
+          Your cost is confirmed in the portal before you pay. What you charge
+          is entirely your call.
         </p>
       </div>
     </div>

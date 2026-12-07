@@ -170,7 +170,15 @@ function MagneticPills({ points }: { points: string[] }) {
   );
 }
 
-export default function PainPointsCards({ cards }: { cards: Card[] }) {
+const DEFAULT_END_CTA = { headline: "Pitch big, we will deliver", label: "Lets engage in a meeting", href: "#book" };
+
+export default function PainPointsCards({
+  cards,
+  endCta = DEFAULT_END_CTA,
+}: {
+  cards: Card[];
+  endCta?: { headline: string; label: string; href: string };
+}) {
   // The sticky stack is desktop-only geometry — see STICKY_TOP. Starts false on
   // the server, so SSR emits the plain scrolling flow and hydration is clean.
   const stacked = useMediaQuery(DESKTOP_QUERY);
@@ -321,17 +329,17 @@ export default function PainPointsCards({ cards }: { cards: Card[] }) {
           style={{ scale: textScale, opacity: textOpacity }}
           className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          Pitch big, we will deliver
+          {endCta.headline}
         </motion.h3>
         <motion.a
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, margin: "-50px" }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          href="#book"
-          className="group mt-12 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-8 py-4 text-sm font-semibold text-white transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_0_30px_rgba(24,139,246,0.4)]"
+          href={endCta.href}
+          className="group mt-12 inline-flex items-center gap-2 rounded-full bg-gradient-cta px-8 py-4 text-sm font-semibold text-cta-fg transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_0_30px_rgba(55,202,55,0.4)]"
         >
-          Lets engage in a meeting
+          {endCta.label}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"

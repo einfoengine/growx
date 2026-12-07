@@ -26,7 +26,7 @@ type PlanShape = {
 
 /** Condensed feature lines for the modal — deliberately shorter than the full
  *  list on the pricing cards, since this is a confirmation step and not the
- *  place to re-sell the tier. Keyed by tier name, lowercased. */
+ *  place to pitch the tier again. Keyed by tier name, lowercased. */
 const PLAN_HIGHLIGHTS: Record<string, string[]> = {
   free: [
     "One-click portal ordering",
@@ -331,7 +331,7 @@ export default function OnboardingModal() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="w-full disabled:opacity-60 rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+                    className="w-full disabled:opacity-60 rounded-xl bg-gradient-cta px-4 py-3.5 text-sm font-semibold text-cta-fg transition-all hover:brightness-110 hover:scale-[1.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
                   >
                     {pending ? "Saving…" : "Continue to scheduling"}
                   </button>
@@ -409,7 +409,7 @@ function UnavailableState({
       <a
         href="#book"
         onClick={onClose}
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-cta px-7 py-3 text-sm font-semibold text-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
       >
         <Calendar size={16} aria-hidden="true" />
         Book your onboarding call

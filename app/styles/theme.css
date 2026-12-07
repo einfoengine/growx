@@ -35,6 +35,12 @@
      illustration only: neither meets text contrast on white. */
   --ghl-yellow: #ffbc00;
   --ghl-green: #37ca37;
+  /* Primary action buttons: growX green with dark ink text (8.8:1). White
+     text on this green fails contrast, so never pair it with text-white. */
+  --cta-from: #5fe05f;
+  --cta: #37ca37;
+  --cta-to: #27a827;
+  --cta-fg: #03101d;
   /* Illustration ink: the outline colour of the hero art, reused on cards and
      tiles so every section speaks the same flat-poster language. */
   --ink: #03101d;
@@ -186,6 +192,8 @@
   --color-brand-text: var(--brand-text);
   --color-ghl-yellow: var(--ghl-yellow);
   --color-ghl-green: var(--ghl-green);
+  --color-cta: var(--cta);
+  --color-cta-fg: var(--cta-fg);
   --color-ink: var(--ink);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

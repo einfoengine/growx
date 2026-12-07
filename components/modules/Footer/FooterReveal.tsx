@@ -12,9 +12,10 @@ const SEGMENTS: Segment[] = [
 ];
 
 const WHITE: Rgb = [255, 255, 255];
-const MARK_FROM: Rgb = [24, 139, 246];
-const MARK_TO: Rgb = [61, 74, 255];
+const MARK_FROM: Rgb = [55, 202, 55];
+const MARK_TO: Rgb = [35, 143, 35];
 const HOT: Rgb = [127, 240, 255];
+const HOT_MARK: Rgb = [170, 255, 170];
 const HEAT_STEPS = 8;
 
 const GRID_BG = {
@@ -40,7 +41,7 @@ function DotWordmark() {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const heatPlain = Array.from({ length: HEAT_STEPS }, (_, i) => mix(WHITE, HOT, (i + 1) / HEAT_STEPS));
-    const heatMark = Array.from({ length: HEAT_STEPS }, (_, i) => mix(MARK_FROM, HOT, (i + 1) / HEAT_STEPS));
+    const heatMark = Array.from({ length: HEAT_STEPS }, (_, i) => mix(MARK_FROM, HOT_MARK, (i + 1) / HEAT_STEPS));
 
     let count = 0;
     let homeX = new Float32Array(0);
@@ -297,7 +298,7 @@ export default function FooterReveal({ id, tagline }: { id: string; tagline: str
       <div className="absolute inset-0 opacity-20" style={GRID_BG} />
       <div
         className="absolute h-75 w-150 rounded-full opacity-[0.22] blur-[100px]"
-        style={{ background: "radial-gradient(circle, #155eef 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #37ca37 0%, transparent 70%)" }}
       />
       <DotWordmark />
       <div className="relative z-10 mt-4 font-heading text-[10px] font-bold tracking-[3px] text-white/20 uppercase md:text-xs">

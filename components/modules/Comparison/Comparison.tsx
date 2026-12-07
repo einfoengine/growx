@@ -89,7 +89,7 @@ export default async function Comparison({ moduleTitle, title }: { moduleTitle?:
                         {row.feature}
                       </td>
                       <td className="border-x border-brand/15 bg-brand/[0.06] px-5 py-4 text-center">
-                        <Cell value={row.scalify} accent />
+                        <Cell value={row.growx} accent />
                       </td>
                       <td className="px-5 py-4 text-center">
                         <Cell value={row.inHouse} />
@@ -121,7 +121,7 @@ export default async function Comparison({ moduleTitle, title }: { moduleTitle?:
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
               <a
                 href="#onboard-free"
-                className="cta-attention inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+                className="cta-attention inline-flex items-center gap-2 rounded-full bg-gradient-cta px-7 py-3 font-heading text-sm font-semibold text-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
               >
                 Join free
               </a>

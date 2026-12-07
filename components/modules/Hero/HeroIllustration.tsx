@@ -145,7 +145,7 @@ export default function HeroIllustration({ className = "" }: { className?: strin
       <g transform="translate(818 78)">
         <rect width="128" height="30" rx="15" fill={INK} />
         <text x="16" y="20" fontSize="12" fontWeight="700" fill="#fff">
-          grow<tspan fill={BLUE}>X</tspan> inside
+          grow<tspan fill={GREEN}>X</tspan> inside
         </text>
         <circle cx="110" cy="15" r="5" fill={GREEN} className="animate-art-pulse" />
       </g>

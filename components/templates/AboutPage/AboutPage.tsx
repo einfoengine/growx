@@ -159,7 +159,7 @@ export default function AboutPage({ data }: Props) {
             />
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button label="Become a partner" href="/become-a-partner" icon={<ArrowRight size={15} />} className="cta-attention" />
-              <Button label="Book a discovery call" href="#book" variant="secondary" />
+              <Button label="Book a partner call" href="#book" variant="secondary" />
             </div>
           </div>
         </div>

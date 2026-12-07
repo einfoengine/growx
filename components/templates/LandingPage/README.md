@@ -22,7 +22,6 @@ module is `ServicePricing` (rate card + margin calculator).
 | 8 | Money: rate card + margin calculator + guarantees + tier-discount footnote | `ServicePricing` | `landing.pricing` + `getServicePricingConfig(slug)` — **prices only ever come from data/pages/pricing.json** | white |
 | 9 | How it works | `ProcessJourney` | — | surface |
 | 10 | Testimonials | `Testimonials` | — | white |
-| 11 | Logo wall | `TrustedBy` | — | surface |
 | 12 | Brand lineage | `SisterBrands` | — | white |
 | 13 | Membership packages + free-join | `PricingPlans` | — | surface |
 | 14 | WhyUs trio (numbered cards) + comparison table | `GrowthPillars data` + `Comparison noPaddingTop` | `whyUs[]` + `landing.differentiators` | white |

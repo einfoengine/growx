@@ -61,7 +61,7 @@
     {
       "id": "w-website-3",
       "title": "Scope-locked delivery",
-      "description": "Quoted price is final price. No surprise hours, no scope creep invoices. We scope tightly upfront so everyone wins."
+      "description": "The price you see at order is the final price. No surprise hours, no scope creep invoices. We scope tightly upfront so everyone wins."
     }
   ],
   "faq": [
@@ -83,19 +83,19 @@
     {
       "id": "faq-website-4",
       "question": "Who communicates with the end client?",
-      "answer": "You do, always. We stay behind the curtain, supplying you with updates to pass along or working inside your project management tools."
+      "answer": "You do, by default. We stay behind the curtain, supplying you with updates to pass along or working inside your project management tools. On VIP, a white-label project manager can talk to your client as part of your team, under your brand."
     },
     {
       "id": "faq-website-5",
-      "question": "Can I mark up the price however I like?",
-      "answer": "Yes. Our pricing is your cost. What you charge your client is entirely your call. Most partners mark up 30 to 100%."
+      "question": "Do I set the price my client pays?",
+      "answer": "Yes. Our price is your cost, and your client never sees it. What you charge is entirely your call; it's your service, under your brand."
     }
   ],
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-website-1", "label": "$750 per page, flat" },
-        { "id": "st-website-2", "label": "Shipped in 2–8 weeks" },
+        { "id": "st-website-1", "label": "$550 for a 5-page site, $110 per extra page" },
+        { "id": "st-website-2", "label": "2–8 weeks, you set the pace" },
         { "id": "st-website-3", "label": "100% white-label" },
         { "id": "st-website-4", "label": "14-day fix window" }
       ],
@@ -188,7 +188,7 @@
           "icon": "headset",
           "items": [
             "Dedicated account manager on paid tiers",
-            "Same-day responses on business days",
+            "First reply within 4 business hours, faster on Standard and VIP",
             "Direct Slack or WhatsApp channel to our team",
             "All support white-label — under your brand"
           ]
@@ -197,7 +197,7 @@
     },
     "pains": {
       "id": "mod-website-pains",
-      "eyebrow": "The reselling problem",
+      "eyebrow": "The delivery problem",
       "headline": {
         "parts": [
           { "type": "text", "value": "Selling websites is easy. " },
@@ -271,14 +271,12 @@
           { "type": "highlight", "value": "The margin is yours." }
         ]
       },
-      "sub": "One flat rate per page, quoted before you commit. You invoice your client at your price — we never touch the relationship.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
+      "sub": "One flat rate per page, fixed before you commit. You invoice your client at your price — we never touch the relationship.",
       "guarantees": [
         {
           "id": "g-website-1",
-          "title": "Scope-locked quote",
-          "description": "The quoted price is the final price. Revisions inside scope are included, and scope is agreed before we start."
+          "title": "Scope-locked price",
+          "description": "The price you see at order is the final price. Revisions inside scope are included, and scope is agreed before we start."
         },
         {
           "id": "g-website-2",
@@ -296,7 +294,7 @@
           "description": "Nothing reaches your client before you've signed off. You present the work as yours, because it is."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",
@@ -312,7 +310,7 @@
       {
         "id": "faq-website-6",
         "question": "What if my client finds out you built it?",
-        "answer": "They won't from us. Every file, preview link, and document is branded as yours, and confidentiality is standard in our partner terms. We never contact your client, list the work, or reference the project anywhere."
+        "answer": "They won't from us. Every file, preview link, and document is branded as yours, and confidentiality is standard in our partner terms. We never contact your client as growX, list the work, or reference the project anywhere."
       },
       {
         "id": "faq-website-7",

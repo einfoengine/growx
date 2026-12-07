@@ -2,6 +2,7 @@
   "id": "mod-hero",
   "eyebrow": {
     "label": "The team behind your team",
+    "badge": "for GHL",
     "href": "#gw-mod-pricing"
   },
   "headline": {
@@ -20,8 +21,8 @@
       }
     ]
   },
-  "tagline": "We make sure you fulfill your promise to your clients.",
-  "sub": "growX is the 100% white-label fulfillment partner for HighLevel agencies. You close the deal. We build, run and ship the work under your brand.",
+  "tagline": "Fixed prices. Nothing to manage. Your brand on every deliverable.",
+  "sub": "The white-label delivery team for HighLevel (GHL) agencies. Websites, funnels, SEO, ads and more, built in-house at a fixed price per order. You keep the client and the margin; we handle the work.",
   "ctas": [
     {
       "id": "mod-hero-cta-primary",
@@ -54,5 +55,5 @@
       "label": "First reply in 4 business hours"
     }
   ],
-  "ctaNote": "Free to join. You only pay when you order."
+  "ctaNote": "Free to join. Fixed price per order. No surprise hours."
 }

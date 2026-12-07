@@ -1,6 +1,8 @@
 import aboutData from "@/data/modules/about.json";
 import processPageData from "@/data/pages/process.json";
-import pricingPageData from "@/data/pages/pricing.json";
+import pricingPageJson from "@/data/pages/pricing.json";
+import { UNIT_PRICES } from "@/lib/config/pricing";
+import founderPresencePageData from "@/data/pages/founder-presence.json";
 import webinarPageData from "@/data/pages/webinar.json";
 import serviceWebsiteData from "@/data/services/website.json";
 import serviceSeoAeoData from "@/data/services/seo-aeo.json";
@@ -29,6 +31,7 @@ import blogData from "@/data/modules/blog.json";
 import testimonialsData from "@/data/modules/testimonials.json";
 import type {
   AboutContent,
+  FounderPresencePageContent,
   BlogContent,
   BlogPost,
   PricingPageContent,
@@ -67,8 +70,26 @@ export async function getProcessPage(): Promise<ProcessPageContent> {
   return processPageData as ProcessPageContent;
 }
 
+type UnpricedPricingPage = Omit<PricingPageContent, "services"> & {
+  services: Omit<PricingServiceConfig, "unitPrice">[];
+};
+
+/** Unit prices come from lib/config/pricing so the calculators, catalog and
+ *  checkout always quote the same number. */
+const pricingPageData: PricingPageContent = {
+  ...(pricingPageJson as unknown as UnpricedPricingPage),
+  services: (pricingPageJson as unknown as UnpricedPricingPage).services.map((s) => ({
+    ...s,
+    unitPrice: UNIT_PRICES[s.slug],
+  })),
+};
+
 export async function getPricingPage(): Promise<PricingPageContent> {
-  return pricingPageData as PricingPageContent;
+  return pricingPageData;
+}
+
+export async function getFounderPresencePage(): Promise<FounderPresencePageContent> {
+  return founderPresencePageData as FounderPresencePageContent;
 }
 
 export async function getWebinarPage(): Promise<WebinarPageContent> {
@@ -184,7 +205,7 @@ export async function getServicePricingConfig(
   slug: string
 ): Promise<PricingServiceConfig | null> {
   return (
-    (pricingPageData as PricingPageContent).services.find((s) => s.slug === slug) ?? null
+    pricingPageData.services.find((s) => s.slug === slug) ?? null
   );
 }
 

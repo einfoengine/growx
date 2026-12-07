@@ -5,7 +5,7 @@ import CheckoutClient from "@/components/templates/CheckoutPage/CheckoutClient";
 import type { PlanInfo } from "@/components/templates/PricingPage/EstimateCalculator";
 
 export const metadata: Metadata = {
-  title: "Checkout",
+  title: "Your plan estimate",
   robots: { index: false, follow: false },
 };
 

@@ -94,7 +94,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-hl-1", "label": "$500 per account, monthly" },
+        { "id": "st-hl-1", "label": "$250 per account, monthly" },
         { "id": "st-hl-2", "label": "Onboarding, admin, custom dev" },
         { "id": "st-hl-3", "label": "SLA'd support under your brand" },
         { "id": "st-hl-4", "label": "Month-to-month available" }
@@ -261,8 +261,6 @@
         ]
       },
       "sub": "One flat fee per managed client account, billed monthly. Your agency plan, your subaccounts, your subscription revenue — we're just the department running it.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-hl-1",
@@ -285,7 +283,7 @@
           "description": "Month-to-month is a real option, not a teaser. Commitment discounts are there when you want them."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

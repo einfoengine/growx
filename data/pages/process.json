@@ -2,107 +2,131 @@
   "id": "page-process",
   "hero": {
     "eyebrow": "How it works",
-    "headline": "Book a call, order at fixed prices, deliver under your brand.",
-    "sub": "A productized workflow built for agency owners who need reliable execution without the coordination overhead. No quotes to chase, no vendors to manage, no surprises."
+    "headline": "Look the part first. Then we deliver behind you.",
+    "sub": "We make your own presence attractive and conversion-friendly. Then you keep every order organized in your growX dashboard, and we follow it and deliver. You do a quick pre-ship review, and it ships wherever you want, under your brand."
   },
   "journey": {
     "eyebrow": "The partnership journey",
     "headline": "What happens, and when.",
-    "sub": "From your first order to white-label delivery, every engagement follows the same simple rhythm. You always know exactly where things stand.",
+    "sub": "Five steps, always in the same order. You organize your orders in the dashboard and review before anything ships. We follow the dashboard and deliver.",
     "phases": [
       {
         "id": "journey-phase-1",
         "number": "01",
-        "label": "Join",
-        "title": "Book your 30-minute partner call",
-        "description": "Start with a 30-minute partner call. We map your fulfillment and set up your account on the call. No commitment and no card.",
+        "label": "Attract",
+        "title": "We make you attractive and conversion-friendly first",
+        "description": "Your own presence has to win the call before our work can. We audit it for free, then fix what matters most, so prospects trust you before they book.",
         "steps": [
           {
             "id": "jp1-s1",
-            "title": "Book your partner call",
-            "body": "Create your free account and you are in. Full portal access, the entire service catalog, and standard fixed pricing from the first minute."
+            "title": "Free presence audit",
+            "body": "We review your agency website, founder profiles, Google profile and proof, then hand you the three fixes that matter most."
           },
           {
             "id": "jp1-s2",
-            "title": "Browse the catalog",
-            "body": "Every service is productized with a fixed scope, a fixed price, and a clear SLA. No ambiguous retainers, no hourly rates to decode."
+            "title": "Fix what converts",
+            "body": "A clear offer, a conversion-ready website, booking and tracking, and proof pages. Fixed scope and price, optional, and you approve every piece."
           },
           {
             "id": "jp1-s3",
-            "title": "Grab the partner resource library",
-            "body": "Service descriptions and deliverable samples you can use to sell the work to your own clients before you ever place an order."
+            "title": "Already attractive? Skip it",
+            "body": "If your presence already converts, go straight to your dashboard. Nothing here is required to order."
           }
         ]
       },
       {
         "id": "journey-phase-2",
         "number": "02",
-        "label": "Order",
-        "title": "Order any service in one click",
-        "description": "Pick a service, confirm the scope, and place the order. Fixed price, clear SLA, instant acknowledgment. No back-and-forth quotes.",
+        "label": "Dashboard",
+        "title": "Organize every order in your dashboard",
+        "description": "Your growX dashboard is where you keep all your client orders organized: what's ordered, for which client, the brief, the deadline and where it ships. It's the single source we work from.",
         "steps": [
           {
             "id": "jp2-s1",
-            "title": "One-click ordering",
-            "body": "Choose the service and scope from the catalog and order it on the spot. You see the price and SLA before you confirm."
+            "title": "Set up on a 30-minute call",
+            "body": "We open your free dashboard on the call and walk you through it. No card and no commitment."
           },
           {
             "id": "jp2-s2",
-            "title": "Instant acknowledgment",
-            "body": "Every order gets an automated acknowledgment and a ticket you can track, so nothing ever falls through the cracks."
+            "title": "Every client, every order, one place",
+            "body": "Orders sit by client, with briefs, files, deadlines and delivery destinations kept together. Nothing lives in scattered emails."
           },
           {
             "id": "jp2-s3",
-            "title": "Your account manager on Standard and up",
-            "body": "From the Standard tier, a named account manager who knows your business and clients drives the order for you, over Slack or WhatsApp."
+            "title": "Fixed prices inside",
+            "body": "Every service in the catalog with its defined scope and fixed price, visible before you order."
           }
         ]
       },
       {
         "id": "journey-phase-3",
         "number": "03",
-        "label": "Produce",
-        "title": "Our in-house team builds it",
-        "description": "You stay in control without doing the work. Track every order in the portal, with priority production and expedited SLAs as you move up the tiers.",
+        "label": "Order",
+        "title": "Add the order. We follow the dashboard.",
+        "description": "When your client says yes, add the order to your dashboard. That is the instruction. We work from it and deliver, with no calls, emails or chasing in between.",
         "steps": [
           {
             "id": "jp3-s1",
-            "title": "Built by specialists, in-house",
-            "body": "Your order goes to a specialist team that has run fulfillment since 2019, not a rotating cast of freelancers."
+            "title": "Add it in one click",
+            "body": "Pick the service, attach a short brief or a call recording, and set where it should go. The fixed price is confirmed before work starts."
           },
           {
             "id": "jp3-s2",
-            "title": "Status in the portal",
-            "body": "Follow each order from queued to delivered in the portal, with order-level status updates. No chasing required."
+            "title": "Share access only where needed",
+            "body": "Your client's HighLevel subaccount, domain or ad account, through access you control and can remove at any time."
           },
           {
             "id": "jp3-s3",
-            "title": "Priority as you scale",
-            "body": "Standard jumps the queue over Free. VIP gets front-of-queue production, roughly 20 to 30% faster, plus unlimited revision rounds."
+            "title": "Built exactly as ordered",
+            "body": "Our in-house team builds what the order says, checks it through QA, and moves its status forward in your dashboard as it goes."
           }
         ]
       },
       {
         "id": "journey-phase-4",
         "number": "04",
-        "label": "Deliver",
-        "title": "White-label delivery, ready to present",
-        "description": "Every deliverable ships 100% white-label with full commercial rights, in a format that makes you look good. Your client only ever sees you.",
+        "label": "Review",
+        "title": "You do a pre-ship review",
+        "description": "Nothing reaches your client until you've seen it. Check the finished work, ask for changes if anything's off, and approve.",
         "steps": [
           {
             "id": "jp4-s1",
-            "title": "100% white-label packaging",
-            "body": "Files, reports, and deliverables carry your brand. Nothing leaves our side with growX branding unless you specifically ask for it."
+            "title": "Review the finished work",
+            "body": "Previews, staging links and files land in your dashboard, ready to check."
           },
           {
             "id": "jp4-s2",
-            "title": "We can run client comms, as you",
-            "body": "On the VIP tier, our white-label client project manager talks to your end clients under your brand, from requirements to revisions to updates."
+            "title": "Ask for changes in one place",
+            "body": "Comment on the deliverable. The team fixes it and sends it back for another look."
           },
           {
             "id": "jp4-s3",
-            "title": "Full commercial rights",
-            "body": "Everything we deliver is yours to keep, resell, and build on. Your pricing and your client relationship stay entirely your own."
+            "title": "Approve to ship",
+            "body": "One approval and it's cleared for delivery."
+          }
+        ]
+      },
+      {
+        "id": "journey-phase-5",
+        "number": "05",
+        "label": "Deliver",
+        "title": "Delivered wherever you want it",
+        "description": "Straight into your client's HighLevel account, website, social or ad accounts, or handed to you as files. Your brand on all of it.",
+        "steps": [
+          {
+            "id": "jp5-s1",
+            "title": "Into your client's stack",
+            "body": "Published where the work lives: their HighLevel subaccount, domain, social profiles or ad accounts, or your own drive."
+          },
+          {
+            "id": "jp5-s2",
+            "title": "100% white-label",
+            "body": "Your brand on every file, page and report, with no growX mark anywhere. Commercial rights transfer to you once the order is paid."
+          },
+          {
+            "id": "jp5-s3",
+            "title": "We can run client comms, as you",
+            "body": "On the VIP tier, our white-label client project manager talks to your end clients under your brand, from requirements to revisions to updates."
           }
         ]
       }
@@ -172,7 +196,7 @@
         "id": "part-access",
         "icon": "key-round",
         "title": "Share access where it's needed",
-        "description": "For build and operations work, grant access to the platform the job runs on, such as GoHighLevel, a CRM, or an ad account. You stay the account owner throughout."
+        "description": "For build and operations work, grant access to the platform the job runs on, such as HighLevel, a CRM, or an ad account. You stay the account owner throughout."
       },
       {
         "id": "part-approve",
@@ -214,41 +238,63 @@
     ]
   },
   "whiteLabel": {
+    "id": "process-white-label",
     "eyebrow": "White-label partnership",
-    "headline": "We stay invisible. You take the credit.",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "We stay invisible. "
+        },
+        {
+          "type": "highlight",
+          "value": "You take the credit."
+        }
+      ]
+    },
     "sub": "Every deliverable ships under your brand with full commercial rights. By default your client never knows we exist, and on VIP we speak to them as your team.",
-    "promises": [
+    "items": [
       {
         "id": "wl-1",
         "title": "Invisible by default, your team on VIP",
-        "description": "On Free and Standard we never touch your clients. On VIP, our white-label client project manager talks to them under your brand, as your team, never as growX."
+        "desc": "On Free and Standard we never touch your clients. On VIP, our white-label client project manager talks to them under your brand, as your team, never as growX.",
+        "icon": "eye-off"
       },
       {
         "id": "wl-2",
         "title": "Everything leaves under your brand",
-        "description": "Files, reports, and handoff docs carry your logo and agency name. Nothing leaves our side with growX branding unless you specifically ask for it."
+        "desc": "Files, reports, and handoff docs carry your logo and agency name. Nothing leaves our side with growX branding unless you specifically ask for it.",
+        "icon": "stamp"
       },
       {
         "id": "wl-3",
         "title": "Your pricing is your business",
-        "description": "Our fixed prices are your cost. What you charge your client is entirely your decision. We never know, and it is not our place to."
+        "desc": "Our fixed prices are your cost. What you charge your client is entirely your decision. We never know, and it is not our place to.",
+        "icon": "tag"
       },
       {
         "id": "wl-4",
         "title": "Full commercial rights, always",
-        "description": "Every deliverable is 100% white-label with full commercial rights. Yours to keep, resell, and build on, with no strings attached."
+        "desc": "Every deliverable is 100% white-label with full commercial rights. Yours to keep, deliver as your own work, and build on, with no strings attached.",
+        "icon": "badge-check"
       },
       {
         "id": "wl-5",
         "title": "NDAs available on request",
-        "description": "If your agency or your client requires a non-disclosure agreement, we sign. Standard mutual NDA, returned within a business day, no legal wrangling."
+        "desc": "If your agency or your client requires a non-disclosure agreement, we sign. Standard mutual NDA, returned within a business day, no legal wrangling.",
+        "icon": "signature"
       },
       {
         "id": "wl-6",
         "title": "We escalate to you, never around you",
-        "description": "If an order needs a client decision, we flag it to you with a recommended path forward. You make the call. We execute it."
+        "desc": "If an order needs a client decision, we flag it to you with a recommended path forward. You make the call. We execute it.",
+        "icon": "flag"
       }
-    ]
+    ],
+    "cta": {
+      "label": "Become a partner",
+      "href": "/become-a-partner"
+    }
   },
   "faq": {
     "id": "process-faq",

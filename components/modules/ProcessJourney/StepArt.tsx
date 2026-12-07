@@ -90,7 +90,7 @@ function OrderArt() {
       {/* Three service rows with fixed-price chips; middle row selected. */}
       {[
         { y: 50, w: 56, price: priceOf("seo-aeo"), on: false },
-        { y: 84, w: 70, price: priceOf("websites-funnels"), on: true },
+        { y: 84, w: 70, price: priceOf("website"), on: true },
         { y: 118, w: 48, price: priceOf("content"), on: false },
       ].map((row) => (
         <g key={row.y}>

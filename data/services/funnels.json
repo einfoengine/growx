@@ -24,7 +24,7 @@
     {
       "id": "d-funnels-4",
       "title": "Form & CRM Integration",
-      "description": "Lead capture connected to the client's CRM: HubSpot, GoHighLevel, ActiveCampaign, or similar. No leads lost."
+      "description": "Lead capture connected to the client's CRM: HubSpot, HighLevel, ActiveCampaign, or similar. No leads lost."
     },
     {
       "id": "d-funnels-5",
@@ -46,7 +46,7 @@
     {
       "id": "w-funnels-1",
       "title": "Platform-flexible",
-      "description": "We build in GoHighLevel, Webflow, ClickFunnels, Systeme.io, or custom, whatever your client's stack requires. No forcing a tool that doesn't fit."
+      "description": "We build in HighLevel, Webflow, ClickFunnels, Systeme.io, or custom, whatever your client's stack requires. No forcing a tool that doesn't fit."
     },
     {
       "id": "w-funnels-2",
@@ -56,14 +56,14 @@
     {
       "id": "w-funnels-3",
       "title": "Fast delivery without cutting corners",
-      "description": "Most funnels deliver in 1 to 3 weeks. We move quickly because we have a repeatable process, not because we skip QA."
+      "description": "Most funnels deliver in 3 to 5 weeks, or 3 on Rush. We move quickly because we have a repeatable process, not because we skip QA."
     }
   ],
   "faq": [
     {
       "id": "faq-funnels-1",
       "question": "What platforms do you build funnels in?",
-      "answer": "GoHighLevel is our preferred stack for agencies because of the white-label capabilities. We also build in ClickFunnels, Webflow, Systeme.io, and custom WordPress. We'll recommend based on what the client already uses."
+      "answer": "HighLevel is our preferred stack for agencies because of the white-label capabilities. We also build in ClickFunnels, Webflow, Systeme.io, and custom WordPress. We'll recommend based on what the client already uses."
     },
     {
       "id": "faq-funnels-2",
@@ -73,7 +73,7 @@
     {
       "id": "faq-funnels-3",
       "question": "How long does a funnel build take?",
-      "answer": "A standard lead-gen funnel typically completes in 1 to 3 weeks. More complex multi-step funnels with extensive automation may take 3 to 5 weeks. The exact SLA is confirmed on the order, up front."
+      "answer": "A standard lead-gen funnel completes in 5 weeks, or 3 weeks on Rush. Complex multi-step funnels with heavy automation can take up to 8 weeks. The exact SLA is confirmed on the order, up front."
     },
     {
       "id": "faq-funnels-4",
@@ -84,9 +84,9 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-funnels-1", "label": "$1,500 per funnel, flat" },
+        { "id": "st-funnels-1", "label": "$450 per funnel, flat" },
         { "id": "st-funnels-2", "label": "Strategy, build, emails, tracking" },
-        { "id": "st-funnels-3", "label": "Shipped in 3–8 weeks" },
+        { "id": "st-funnels-3", "label": "3–8 weeks, you set the pace" },
         { "id": "st-funnels-4", "label": "100% white-label" }
       ],
       "ctaNote": "30 minutes with our founding team. No pitch deck, no pressure.",
@@ -250,14 +250,12 @@
           { "type": "highlight", "value": "The margin is yours." }
         ]
       },
-      "sub": "One flat rate per funnel, quoted before you commit. You invoice your client at your price — we never touch the relationship.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
+      "sub": "One flat rate per funnel, fixed before you commit. You invoice your client at your price — we never touch the relationship.",
       "guarantees": [
         {
           "id": "g-funnels-1",
-          "title": "Scope-locked quote",
-          "description": "The quoted price is the final price. The funnel map is agreed before we build, and revisions inside scope are included."
+          "title": "Scope-locked price",
+          "description": "The price you see at order is the final price. The funnel map is agreed before we build, and revisions inside scope are included."
         },
         {
           "id": "g-funnels-2",
@@ -275,7 +273,7 @@
           "description": "The map, the pages, and the emails all clear your sign-off before your client sees anything."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

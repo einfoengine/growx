@@ -11,14 +11,14 @@ type HeroWorkDeckProps = {
 
 // Real deliverables already shipped on the site (portfolio + services art).
 const DEFAULT_IMAGES = [
-  "/assets/portfolio/web-1.png",
+  "/assets/portfolio/web-1.webp",
   "/assets/services/s01.webp",
-  "/assets/portfolio/social-1.png",
+  "/assets/portfolio/social-1.webp",
   "/assets/services/s03.webp",
-  "/assets/portfolio/web-3.png",
+  "/assets/portfolio/web-3.webp",
   "/assets/services/s05.webp",
-  "/assets/portfolio/social-2.png",
-  "/assets/portfolio/web-2.png",
+  "/assets/portfolio/social-2.webp",
+  "/assets/portfolio/web-2.webp",
 ];
 
 // The visible pile, bottom to top: a loose stack of three, like cards tossed

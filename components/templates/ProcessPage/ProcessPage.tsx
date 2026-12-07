@@ -5,9 +5,10 @@ import {
   BarChart3,
   Layout,
   FileText,
-  UserPlus,
-  MousePointerClick,
-  Cog,
+  Sparkles,
+  LayoutDashboard,
+  Send,
+  ScanEye,
   PackageCheck,
   KeyRound,
   CircleCheckBig,
@@ -28,7 +29,7 @@ import Hero from "@/components/modules/Hero";
 import Faq from "@/components/modules/Faq";
 import SectionTitle from "@/components/modules/SectionTitle/SectionTitle";
 import { accentTile } from "@/lib/ui/accents";
-import WhiteLabelWall from "./WhiteLabelWall";
+import ServicesCatalog from "@/components/modules/Services/ServicesCatalog";
 
 const CHANNEL_ICONS: Record<string, typeof Check> = {
   Slack: MessageSquare,
@@ -37,8 +38,8 @@ const CHANNEL_ICONS: Record<string, typeof Check> = {
   "Monthly Reports": FileText,
 };
 
-// One icon per journey phase, in order (Join, Order, Produce, Deliver).
-const PHASE_ICONS: LucideIcon[] = [UserPlus, MousePointerClick, Cog, PackageCheck];
+// One icon per journey phase, in order (Attract, Dashboard, Demand, Review, Deliver).
+const PHASE_ICONS: LucideIcon[] = [Sparkles, LayoutDashboard, Send, ScanEye, PackageCheck];
 
 // Icon keys used by the "your part" and "quality" data sections.
 const INFO_ICONS: Record<string, LucideIcon> = {
@@ -56,13 +57,13 @@ type Props = { data: ProcessPageContent };
 function processHeroToHeroContent(page: ProcessPageContent): HeroContent {
   return {
     id: `${page.id}-hero`,
-    eyebrow: { label: page.hero.eyebrow, href: "#process-journey" },
+    eyebrow: { label: page.hero.eyebrow, href: "#gw-process-journey" },
     headline: { parts: [{ type: "text", value: page.hero.headline }] },
     sub: page.hero.sub,
     ctas: [
       {
         id: `${page.id}-hero-cta-book`,
-        label: "Book a discovery call",
+        label: "Book a partner call",
         href: "#book",
         variant: "primary",
       },
@@ -309,12 +310,7 @@ export default function ProcessPage({ data }: Props) {
       </section>
 
       {/* ── White-Label (pinned horizontal card scroll) ───────── */}
-      <WhiteLabelWall
-        eyebrow={data.whiteLabel.eyebrow}
-        headline={data.whiteLabel.headline}
-        sub={data.whiteLabel.sub}
-        promises={data.whiteLabel.promises}
-      />
+      <ServicesCatalog data={data.whiteLabel} />
 
       {/* ── FAQ (shared module, same as the home page) ────────── */}
       <Faq
@@ -341,7 +337,7 @@ export default function ProcessPage({ data }: Props) {
               eyebrow="Ready to start"
               headlineText="Let's put this into motion."
               headlineClassName="mt-5 font-heading text-3xl font-bold leading-[1.28] tracking-tight text-balance sm:text-4xl md:text-5xl"
-              sub="Create your free partner account and place your first white-label order today. No commitment, no card, no sales call required."
+              sub="Book a 30-minute partner call, get your dashboard, and add your first order. We follow it and deliver. No commitment and no card."
               subClassName="mx-auto mt-5 max-w-xl text-base text-muted"
               align="center"
             />

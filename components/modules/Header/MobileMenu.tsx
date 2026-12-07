@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import type { CTA, Link as LinkType } from "@/lib/content";
@@ -16,6 +16,8 @@ type MobileMenuProps = {
   cta: CTA;
 };
 
+const noopSubscribe = () => () => {};
+
 export default function MobileMenu({
   id = "mod-header-mobile",
   nav,
@@ -23,10 +25,9 @@ export default function MobileMenu({
 }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   const closeAll = useCallback(() => {
     setOpen(false);
@@ -112,7 +113,17 @@ export default function MobileMenu({
                         }
                         className="flex w-full items-center justify-between py-4 text-base font-medium text-gray-900"
                       >
-                        {item.label}
+                        <span className="inline-flex items-center gap-2">
+                          {item.featured && (
+                            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ghl-green" />
+                          )}
+                          {item.label}
+                          {item.featured && (
+                            <span className="rounded-full bg-ghl-green px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#03101d] uppercase">
+                              New
+                            </span>
+                          )}
+                        </span>
                         <ChevronDown
                           size={16}
                           aria-hidden="true"

@@ -35,7 +35,7 @@
       "title": "Agency Landing Page",
       "client": "US digital marketing agency",
       "tag": "Web Design",
-      "image": "/assets/portfolio/web-1.png",
+      "image": "/assets/portfolio/web-1.webp",
       "category": "web",
       "featured": true,
       "description": "A high-converting agency landing page built to turn cold traffic into booked calls. The design focuses on social proof, clear service positioning, and a frictionless booking flow.",
@@ -50,18 +50,8 @@
       "media": [
         {
           "type": "image",
-          "src": "/assets/portfolio/web-1.png",
+          "src": "/assets/portfolio/web-1.webp",
           "alt": "Agency landing page hero section"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-2.png",
-          "alt": "Services and social proof section"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-3.png",
-          "alt": "Mobile responsive view"
         }
       ]
     },
@@ -71,7 +61,7 @@
       "title": "E-Commerce Storefront",
       "client": "Home & lifestyle e-commerce brand",
       "tag": "Web Development",
-      "image": "/assets/portfolio/web-2.png",
+      "image": "/assets/portfolio/web-2.webp",
       "category": "web",
       "description": "A full-stack e-commerce storefront with product filtering, cart, and checkout - built for speed and conversion. Mobile-first design with seamless Shopify integration on the back end.",
       "problem": "The brand's existing store was slow, visually dated, and losing mobile users at checkout. Mobile conversion trailed desktop badly, and page loads dragged.",
@@ -85,18 +75,8 @@
       "media": [
         {
           "type": "image",
-          "src": "/assets/portfolio/web-2.png",
+          "src": "/assets/portfolio/web-2.webp",
           "alt": "Product listing page"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-3.png",
-          "alt": "Product detail and cart"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-1.png",
-          "alt": "Checkout flow"
         }
       ]
     },
@@ -106,7 +86,7 @@
       "title": "SaaS Analytics Dashboard",
       "client": "B2B fintech SaaS",
       "tag": "Web Development",
-      "image": "/assets/portfolio/web-3.png",
+      "image": "/assets/portfolio/web-3.webp",
       "category": "web",
       "description": "A complex data dashboard for a fintech analytics platform - built for power users who need real-time metrics, custom chart configurations, and exportable reports at their fingertips.",
       "problem": "The client had a working product but an interface that frustrated power users. Feature discovery was poor, chart rendering was slow, and the codebase lacked the performance headroom for real-time data feeds.",
@@ -121,18 +101,8 @@
       "media": [
         {
           "type": "image",
-          "src": "/assets/portfolio/web-3.png",
+          "src": "/assets/portfolio/web-3.webp",
           "alt": "Main dashboard overview"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-1.png",
-          "alt": "Chart configuration panel"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-2.png",
-          "alt": "Report export interface"
         }
       ]
     },
@@ -142,7 +112,7 @@
       "title": "Brand Awareness Campaign",
       "client": "Boutique creative agency",
       "tag": "Social Media",
-      "image": "/assets/portfolio/social-1.png",
+      "image": "/assets/portfolio/social-1.webp",
       "category": "social",
       "featured": true,
       "description": "A 60-day multi-platform brand awareness campaign across Instagram and LinkedIn. Included content strategy, creative production, copy, and community management - all delivered white-label.",
@@ -158,18 +128,8 @@
       "media": [
         {
           "type": "image",
-          "src": "/assets/portfolio/social-1.png",
+          "src": "/assets/portfolio/social-1.webp",
           "alt": "Instagram grid overview"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/social-2.png",
-          "alt": "LinkedIn post series"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-1.png",
-          "alt": "Story template set"
         }
       ]
     },
@@ -179,7 +139,7 @@
       "title": "Growth Masterclass Reel",
       "client": "Growth marketing agency",
       "tag": "Video Reel",
-      "image": "/assets/portfolio/social-2.png",
+      "image": "/assets/portfolio/social-2.webp",
       "category": "video",
       "featured": true,
       "description": "A series of short-form video reels produced for a high-ticket coaching programme launch. Includes hook-driven scripts, motion graphics, captions, and platform-specific exports for Instagram, TikTok, and YouTube Shorts.",
@@ -194,18 +154,8 @@
       "media": [
         {
           "type": "image",
-          "src": "/assets/portfolio/social-2.png",
+          "src": "/assets/portfolio/social-2.webp",
           "alt": "Reel thumbnail series"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/social-1.png",
-          "alt": "Motion graphics still"
-        },
-        {
-          "type": "image",
-          "src": "/assets/portfolio/web-1.png",
-          "alt": "Caption and hook overlay"
         }
       ]
     }

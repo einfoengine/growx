@@ -18,6 +18,12 @@ import {
   TrendingUp,
   UserPlus,
   Video,
+  EyeOff,
+  Stamp,
+  Tag,
+  BadgeCheck,
+  Signature,
+  Flag,
 } from "lucide-react";
 import type { ServiceIcon } from "@/lib/content/types";
 
@@ -38,6 +44,12 @@ export const SERVICE_ICON_BY_KEY: Record<ServiceIcon, ComponentType<IconProps>> 
   "user-plus": UserPlus,
   headset: Headset,
   terminal: Terminal,
+  "eye-off": EyeOff,
+  stamp: Stamp,
+  tag: Tag,
+  "badge-check": BadgeCheck,
+  signature: Signature,
+  flag: Flag,
 };
 
 /** One entry in a service's modal media gallery. Supports images and videos;
@@ -101,7 +113,7 @@ export const GROUPS: Group[] = [
         highlights: [
           { title: "Fast without cutting corners", body: "Most projects ship in 2 to 4 weeks with quality intact, because we've done this enough times to move fast and right." },
           { title: "Invisible to your client", body: "White-label by default: your logo, your email, your Slack. Your client never knows we exist, exactly as it should be." },
-          { title: "Scope-locked delivery", body: "The quoted price is the final price, with no surprise hours or scope-creep invoices, because we scope tightly upfront." },
+          { title: "Scope-locked delivery", body: "The price you see at order is the final price, with no surprise hours or scope-creep invoices, because we scope tightly upfront." },
         ],
       },
       {
@@ -121,9 +133,9 @@ export const GROUPS: Group[] = [
         ],
         long: "We design, build, and launch complete lead-generation funnels for your clients under your brand, from strategy and landing pages through CRM integration, email automation, and conversion tracking. Every build starts with offer positioning and funnel mapping, then ships fully QA'd and live. Platform-flexible and scoped to whatever stack your client already runs.",
         highlights: [
-          { title: "Platform-flexible builds", body: "GoHighLevel, Webflow, ClickFunnels, Systeme.io, or custom: we build in whatever your client's stack requires instead of forcing a tool that doesn't fit." },
+          { title: "Platform-flexible builds", body: "HighLevel, Webflow, ClickFunnels, Systeme.io, or custom: we build in whatever your client's stack requires instead of forcing a tool that doesn't fit." },
           { title: "Strategy before build", body: "We scope the offer, audience, and conversion goal before writing a line, because funnels built on clear strategy convert and ones built on assumptions don't." },
-          { title: "Fast delivery, full QA", body: "Most funnels go live in 1 to 3 weeks off a repeatable process, and we run real leads through every step before launch." },
+          { title: "Fast delivery, full QA", body: "Most funnels go live in 3 to 5 weeks off a repeatable process, and we run real leads through every step before launch." },
         ],
       },
     ],

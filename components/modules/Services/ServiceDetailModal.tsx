@@ -276,7 +276,7 @@ export default function ServiceDetailModal({
               <a
                 href="#book"
                 onClick={handleBook}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-brand px-4 py-3.5 text-sm font-semibold text-white transition-all hover:scale-[1.01] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-cta px-4 py-3.5 text-sm font-semibold text-cta-fg transition-all hover:scale-[1.01] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 Book a meeting
                 <ArrowUpRight size={16} aria-hidden="true" />

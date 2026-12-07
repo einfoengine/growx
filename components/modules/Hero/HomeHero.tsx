@@ -44,7 +44,7 @@ export default function HomeHero({ data }: { data: HeroContent }) {
       <div className="container-1200 flex flex-col items-center pt-28 text-center sm:pt-32 lg:pt-32">
         <Link
           href={data.eyebrow.href}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 font-heading text-xs font-semibold tracking-wide light:border-black/10 light:bg-black/4"
+          className="relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5 font-heading text-xs font-semibold tracking-wide light:border-black/10 light:bg-black/4"
         >
           <span aria-hidden="true" className="flex gap-1">
             <span className="h-2 w-2 rounded-full bg-brand" />
@@ -52,6 +52,11 @@ export default function HomeHero({ data }: { data: HeroContent }) {
             <span className="h-2 w-2 rounded-full bg-ghl-green" />
           </span>
           {data.eyebrow.label}
+          {data.eyebrow.badge && (
+            <span className="absolute -top-3.5 -right-9 rotate-12 rounded-md border-2 border-[#03101d] bg-white px-1.5 py-0.5 font-heading text-[10px] leading-none font-extrabold tracking-wide whitespace-nowrap text-[#03101d] uppercase shadow-[2px_2px_0_#03101d] motion-safe:transition-transform motion-safe:hover:rotate-6">
+              {data.eyebrow.badge}
+            </span>
+          )}
         </Link>
 
         <h1
@@ -71,7 +76,7 @@ export default function HomeHero({ data }: { data: HeroContent }) {
           <Link
             id={`${primary.id}-top`}
             href={primary.href}
-            className="cta-attention inline-flex items-center gap-2 rounded-full bg-gradient-brand px-8 py-4 font-heading text-base font-semibold text-white transition-[filter,transform] hover:scale-[1.03] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="cta-attention inline-flex items-center gap-2 rounded-full bg-gradient-cta px-8 py-4 font-heading text-base font-semibold text-cta-fg transition-[filter,transform] hover:scale-[1.03] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             {primary.label}
             <ArrowRight size={18} aria-hidden="true" />
@@ -115,7 +120,7 @@ export default function HomeHero({ data }: { data: HeroContent }) {
           <Link
             id={primary.id}
             href={primary.href}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-brand px-6 py-3 font-heading text-sm font-semibold text-white shadow-[0_12px_28px_rgba(61,74,255,0.35)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-cta px-6 py-3 font-heading text-sm font-semibold text-cta-fg shadow-[0_12px_28px_rgba(39,168,39,0.35)] transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto"
           >
             {primary.label}
             <ArrowRight size={16} aria-hidden="true" />

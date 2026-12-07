@@ -21,12 +21,12 @@
     {
       "id": "diff-client-pm",
       "title": "White-label client PM",
-      "description": "On the VIP tier we talk to your end clients directly, under your brand. Requirements, revisions, updates. Nobody else in the space delivers this."
+      "description": "On the VIP tier we talk to your end clients directly, under your brand. Requirements, revisions, updates."
     },
     {
       "id": "diff-fullstack",
       "title": "Full-stack under one roof",
-      "description": "Every service an agency resells, from websites to video to CRM operations, delivered by one accountable team instead of a patchwork of vendors."
+      "description": "Every service an agency offers its clients, from websites to video to CRM operations, delivered by one accountable team instead of a patchwork of vendors."
     },
     {
       "id": "diff-pricing",
@@ -41,7 +41,7 @@
     {
       "id": "diff-support",
       "title": "US-hours support",
-      "description": "A dedicated support team aligned to US business hours, with response benchmarks that meet or beat US B2B standards."
+      "description": "A dedicated support team aligned to US business hours, with a first reply within 4 business hours on every tier."
     }
   ],
   "stats": [

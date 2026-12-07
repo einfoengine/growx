@@ -98,7 +98,7 @@ export default function Analytics() {
             <button
               type="button"
               onClick={() => choose("granted")}
-              className="rounded-full bg-gradient-brand px-5 py-2 text-xs font-semibold text-white transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
+              className="rounded-full bg-gradient-cta px-5 py-2 text-xs font-semibold text-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text"
             >
               Accept
             </button>

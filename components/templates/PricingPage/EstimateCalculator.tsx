@@ -13,14 +13,15 @@ function usd(n: number): string {
 }
 
 /** The estimate: pick a membership, pull in the services from the cart, and see
- *  what it costs with growX, what the same work costs elsewhere, the year-one
- *  saving, and the benefits. All figures come from the shared pricing config. */
+ *  the fixed cost with growX, any partner discount, and the benefits. All
+ *  figures come from the shared pricing config. */
 export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
   const { plan, services, setPlan, removeService } = useCart();
   const activePlan: TierKey = plan ?? "free";
   const est = buildEstimate(activePlan, services);
   const planInfo = plans.find((p) => p.key === activePlan);
   const hasServices = services.length > 0;
+  const discountSaved = est.lines.reduce((t, l) => t + (l.service.price - l.ourPrice), 0);
 
   return (
     <section id="gw-pricing-estimate" className="relative isolate bg-background text-foreground">
@@ -31,7 +32,7 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
             { type: "text", value: "Build your plan, " },
             { type: "highlight", value: "see the math." },
           ]}
-          sub="Choose a membership and your services. We show what it costs with growX, what it would cost anywhere else, and what you keep."
+          sub="Choose a membership and your services. We show your fixed cost with growX. What you charge your client is up to you."
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
@@ -110,34 +111,53 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
           {/* Right: the verdict */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="overflow-hidden rounded-xl border-2 border-[#03101d] bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,#123fbf_0%,#06205e_45%,#03101d_100%)] text-white shadow-[6px_6px_0_var(--ink)]">
-              <div className="space-y-px">
-                <Row label="With growX" primary>
-                  {est.oneOffWithUs > 0 && <Amount value={`${usd(est.oneOffWithUs)} one-off`} />}
-                  <Amount value={`${usd(est.monthlyWithUs)}/mo`} strong />
-                </Row>
-                <Row label="If it wasn't us">
-                  {est.oneOffElsewhere > 0 && <Amount value={`${usd(est.oneOffElsewhere)} one-off`} muted />}
-                  <Amount value={`${usd(est.monthlyElsewhere)}/mo`} muted />
-                </Row>
-              </div>
-
-              <div className="bg-white/5 px-6 py-5 text-center">
-                <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-white/80">
-                  Your year-one saving
-                </p>
-                <p className="mt-2 inline-block -rotate-1 rounded-xl border-2 border-[#03101d] bg-ghl-yellow px-5 py-1 font-heading text-4xl font-bold text-[#03101d]">{usd(est.yearOneSavings)}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  You keep {usd(est.yearOneSavings)} in year one and gain a team you never
-                  have to hire, manage, or carry.
-                </p>
-              </div>
+              {hasServices ? (
+                <>
+                  <div className="bg-white/5 px-6 py-6 text-center">
+                    <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-white/80">
+                      Your cost with growX
+                    </p>
+                    <p className="mt-2 inline-block -rotate-1 rounded-xl border-2 border-[#03101d] bg-ghl-yellow px-5 py-1 font-heading text-4xl font-bold text-[#03101d]">
+                      {usd(est.monthlyWithUs)}
+                      <span className="text-lg">/mo</span>
+                    </p>
+                    {est.oneOffWithUs > 0 && (
+                      <p className="mt-2 font-mono text-sm font-semibold text-white">+ {usd(est.oneOffWithUs)} one-off</p>
+                    )}
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">
+                      {discountSaved > 0
+                        ? `Your ${TIERS[activePlan].name} discount takes ${usd(discountSaved)} off these orders. `
+                        : ""}
+                      Fixed prices, confirmed before we start. No hires, no payroll.
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div className="px-6 py-10 text-center">
+                  <p className="font-heading text-lg font-bold">Your estimate appears here</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    Add a service from the catalog above to see your fixed monthly and one-off
+                    cost with growX.
+                  </p>
+                  <a
+                    href="#gw-pricing-services"
+                    className="mt-5 inline-flex items-center justify-center rounded-full bg-gradient-cta px-5 py-2.5 font-heading text-sm font-semibold text-cta-fg"
+                  >
+                    Browse the catalog
+                  </a>
+                </div>
+              )}
 
               <div className="px-6 py-6">
                 <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-white/50">
                   What you get
                 </p>
                 <ul className="mt-3 space-y-2">
-                  {[...(planInfo?.features.slice(0, 4) ?? []), "100% white-label, full commercial rights", "Fixed prices, cancel anytime"].map(
+                  {[
+                    ...(planInfo?.features.filter((f) => !/white-label/i.test(f)).slice(0, 4) ?? []),
+                    "100% white-label, full commercial rights",
+                    "Fixed prices, cancel anytime",
+                  ].map(
                     (b) => (
                       <li key={b} className="flex items-start gap-2.5 text-sm text-white/80">
                         <Check size={15} strokeWidth={3} className="mt-0.5 shrink-0 text-ghl-green" aria-hidden="true" />
@@ -165,34 +185,5 @@ export default function EstimateCalculator({ plans }: { plans: PlanInfo[] }) {
         </div>
       </div>
     </section>
-  );
-}
-
-function Row({
-  label,
-  primary = false,
-  children,
-}: {
-  label: string;
-  primary?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`flex items-center justify-between gap-4 px-6 py-4 ${primary ? "bg-white/5" : ""}`}>
-      <span className="text-sm text-white/70">{label}</span>
-      <span className="flex flex-col items-end gap-0.5 text-right">{children}</span>
-    </div>
-  );
-}
-
-function Amount({ value, strong = false, muted = false }: { value: string; strong?: boolean; muted?: boolean }) {
-  return (
-    <span
-      className={`font-mono text-sm font-semibold ${
-        strong ? "text-white" : muted ? "text-white/50 line-through" : "text-white/80"
-      }`}
-    >
-      {value}
-    </span>
   );
 }

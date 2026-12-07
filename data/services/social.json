@@ -79,7 +79,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-social-1", "label": "$350 per platform, monthly" },
+        { "id": "st-social-1", "label": "$200 per platform, monthly" },
         { "id": "st-social-2", "label": "Calendar, design, captions, scheduling" },
         { "id": "st-social-3", "label": "100% under your agency's name" },
         { "id": "st-social-4", "label": "Month-to-month available" }
@@ -246,8 +246,6 @@
         ]
       },
       "sub": "One flat management fee per platform, billed monthly. You set your client's retainer — and the margin renews every month the feed stays alive.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-social-1",
@@ -270,7 +268,7 @@
           "description": "Month-to-month is a real option, not a teaser. Commitment discounts are there when you want them."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

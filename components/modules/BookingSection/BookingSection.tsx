@@ -103,11 +103,21 @@ export default function BookingSection({
           {/* GHL's embed script keeps the iframe hidden until the calendar is
               ready, so the loader sits underneath and holds the frame height. */}
           <div className="relative min-h-168 bg-white">
-            <div className="absolute inset-0 grid place-items-center">
-              <div className="flex flex-col items-center gap-3 text-sm font-medium text-[#4b5563]">
-                <span aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-[3px] border-brand/25 border-t-brand motion-reduce:animate-none" />
-                Loading the calendar…
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-8">
+              <div aria-hidden="true" className="w-full max-w-sm">
+                <div className="mx-auto h-4 w-32 animate-pulse rounded bg-[#e5e9ef] motion-reduce:animate-none" />
+                <div className="mt-5 grid grid-cols-7 gap-2">
+                  {Array.from({ length: 35 }, (_, i) => (
+                    <span key={i} className="aspect-square animate-pulse rounded-md bg-[#eef1f5] motion-reduce:animate-none" />
+                  ))}
+                </div>
               </div>
+              <p role="status" className="text-center text-sm font-medium text-[#4b5563]">
+                Loading the calendar…{" "}
+                <a href={GHL_BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#03101d] underline underline-offset-4">
+                  Open it in a new tab
+                </a>
+              </p>
             </div>
             {loaded && (
               <iframe

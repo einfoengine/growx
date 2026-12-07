@@ -4,12 +4,22 @@
     {
       "id": "nav-services",
       "label": "Services",
-      "href": "/#gw-mod-services",
+      "href": "/services",
       "children": [
         {
           "id": "nav-service-website",
-          "label": "Website Design & Development",
+          "label": "Websites",
           "href": "/services/website"
+        },
+        {
+          "id": "nav-service-funnels",
+          "label": "Funnels",
+          "href": "/services/funnels"
+        },
+        {
+          "id": "nav-svc-highlevel",
+          "label": "HighLevel Services",
+          "href": "/services/highlevel"
         },
         {
           "id": "nav-service-seo-aeo",
@@ -22,19 +32,14 @@
           "href": "/services/ppc"
         },
         {
-          "id": "nav-service-content",
-          "label": "Content & Copywriting",
-          "href": "/services/content"
-        },
-        {
           "id": "nav-service-social",
           "label": "Social Media Management",
           "href": "/services/social"
         },
         {
-          "id": "nav-service-funnels",
-          "label": "Funnel Building",
-          "href": "/services/funnels"
+          "id": "nav-service-content",
+          "label": "Content & Copywriting",
+          "href": "/services/content"
         },
         {
           "id": "nav-svc-video-production",
@@ -47,14 +52,35 @@
           "href": "/services/video-editing"
         },
         {
-          "id": "nav-svc-highlevel",
-          "label": "HighLevel Services",
-          "href": "/services/highlevel"
-        },
-        {
           "id": "nav-service-all",
           "label": "All services",
           "href": "/services"
+        }
+      ]
+    },
+    {
+      "id": "nav-founders",
+      "label": "For Founders",
+      "href": "/founder-presence",
+      "featured": true,
+      "children": [
+        {
+          "id": "nav-founders-brand",
+          "label": "Personal brand",
+          "href": "/founder-presence#gw-founder-presence-audience",
+          "blurb": "Become the founder agency owners follow."
+        },
+        {
+          "id": "nav-founders-presence",
+          "label": "Website, proof & profiles",
+          "href": "/founder-presence#gw-founder-presence-catalog",
+          "blurb": "Your agency, properly online and kept current."
+        },
+        {
+          "id": "nav-founders-how",
+          "label": "How it works",
+          "href": "/founder-presence#gw-founder-presence-steps",
+          "blurb": "Free audit, fix sprint, optional monthly plan."
         }
       ]
     },

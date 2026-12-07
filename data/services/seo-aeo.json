@@ -84,7 +84,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-seo-1", "label": "$400 per cluster, monthly" },
+        { "id": "st-seo-1", "label": "$300 per cluster, monthly" },
         { "id": "st-seo-2", "label": "SEO + AEO in one retainer" },
         { "id": "st-seo-3", "label": "100% white-label reports" },
         { "id": "st-seo-4", "label": "Month-to-month available" }
@@ -251,8 +251,6 @@
         ]
       },
       "sub": "One flat rate per keyword cluster, billed monthly. You set your client's retainer — the recurring margin is yours, every month it renews.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-seo-1",
@@ -275,7 +273,7 @@
           "description": "No bought links, no shortcuts that put your client's domain at risk under your name."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

@@ -94,9 +94,9 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-vp-1", "label": "$1,200 per video, flat" },
+        { "id": "st-vp-1", "label": "$800 per video, flat" },
         { "id": "st-vp-2", "label": "Script to final cut, in-house" },
-        { "id": "st-vp-3", "label": "Shipped in 2–6 weeks" },
+        { "id": "st-vp-3", "label": "2–6 weeks, you set the pace" },
         { "id": "st-vp-4", "label": "White-label + source files" }
       ],
       "ctaNote": "30 minutes with our founding team. No pitch deck, no pressure.",
@@ -260,14 +260,12 @@
           { "type": "highlight", "value": "The margin is yours." }
         ]
       },
-      "sub": "One flat rate per video, quoted before you commit. You invoice your client at your price — we never touch the relationship.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
+      "sub": "One flat rate per video, fixed before you commit. You invoice your client at your price — we never touch the relationship.",
       "guarantees": [
         {
           "id": "g-vp-1",
-          "title": "Scope-locked quote",
-          "description": "The quoted price is the final price. Length, style, and deliverables are agreed before production starts."
+          "title": "Scope-locked price",
+          "description": "The price you see at order is the final price. Length, style, and deliverables are agreed before production starts."
         },
         {
           "id": "g-vp-2",
@@ -285,7 +283,7 @@
           "description": "Your client owns the video, the rights, and the project files. Nothing is held back or licensed back."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

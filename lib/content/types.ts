@@ -3,6 +3,10 @@ export type Link = {
   label: string;
   href: string;
   children?: Link[];
+  /** Short line under a child link in a featured menu. */
+  blurb?: string;
+  /** Renders as the highlighted "special" menu in the main nav. */
+  featured?: boolean;
 };
 
 export type SocialIcon = "linkedin" | "instagram" | "facebook" | "youtube";
@@ -71,7 +75,8 @@ export type HeroRating = {
 
 export type HeroContent = {
   id: string;
-  eyebrow: { label: string; href: string };
+  /** badge: a small tilted sticker over the pill, e.g. "for GHL". */
+  eyebrow: { label: string; href: string; badge?: string };
   headline: { parts: HeadlinePart[] };
   tagline?: string;
   sub: string;
@@ -115,7 +120,13 @@ export type ServiceIcon =
   | "film"
   | "user-plus"
   | "headset"
-  | "terminal";
+  | "terminal"
+  | "eye-off"
+  | "stamp"
+  | "tag"
+  | "badge-check"
+  | "signature"
+  | "flag";
 
 export type ServiceCard = {
   id: string;
@@ -200,6 +211,7 @@ export type PainPointsContent = {
   headline: { parts: HeadlinePart[] };
   sub: string;
   cards: PainCard[];
+  endCta?: { headline: string; label: string; href: string };
 };
 
 export type FaqItem = {
@@ -249,7 +261,7 @@ export type PricingContent = {
 
 export type ComparisonRow = {
   feature: string;
-  scalify: boolean | string;
+  growx: boolean | string;
   inHouse: boolean | string;
   traditional: boolean | string;
   marketplace: boolean | string;
@@ -281,9 +293,6 @@ export type ServiceLandingPricing = {
   eyebrow: string;
   headline: { parts: HeadlinePart[] };
   sub: string;
-  /** Markup presets for the margin calculator, e.g. [1.5, 2, 3]. */
-  markupOptions: number[];
-  defaultMarkup: number;
   /** Risk-reversal bullets rendered under the calculator. */
   guarantees: ServiceDeliverable[];
   /** Soft alternative for the not-ready (e.g. the free-portal line). */
@@ -574,11 +583,6 @@ export type ProcessCadenceItem = {
   action: string;
 };
 
-export type ProcessPromise = {
-  id: string;
-  title: string;
-  description: string;
-};
 
 /** One item in the "what we need from you" and "quality & revisions" sections.
  *  `icon` is a key resolved to a lucide icon in the ProcessPage template. */
@@ -623,11 +627,14 @@ export type ProcessPageContent = {
     sub: string;
     items: ProcessInfoItem[];
   };
+  /** Rendered by the shared ServicesCatalog grid, like the home catalog. */
   whiteLabel: {
+    id: string;
     eyebrow: string;
-    headline: string;
+    headline: { parts: HeadlinePart[] };
     sub: string;
-    promises: ProcessPromise[];
+    items: { id: string; title: string; desc: string; icon: ServiceIcon }[];
+    cta?: { label: string; href: string };
   };
   /** Reuses the shared FAQ module — same component as the home page. */
   faq: FaqContent;
@@ -675,4 +682,38 @@ export type BlogContent = {
   headline: { parts: HeadlinePart[] };
   sub: string;
   posts: BlogPost[];
+};
+
+export type FounderPresencePageContent = {
+  id: string;
+  meta: { title: string; description: string };
+  hero: HeroContent;
+  platforms: string[];
+  catalog: {
+    id: string;
+    eyebrow: string;
+    headline: { parts: HeadlinePart[] };
+    sub: string;
+    items: { id: string; title: string; desc: string; icon: ServiceIcon }[];
+  };
+  pains: FounderPresenceSection;
+  audience: FounderPresenceSection;
+  steps: FounderPresenceSection;
+  faq: FaqContent;
+  closing: CtaBannerContent;
+};
+
+export type FounderPresenceSection = {
+  id: string;
+  eyebrow: string;
+  headline: { parts: HeadlinePart[] };
+  sub: string;
+  cards: {
+    id: string;
+    label?: string;
+    icon?: string;
+    title: string;
+    blurb?: string;
+    points?: string[];
+  }[];
 };

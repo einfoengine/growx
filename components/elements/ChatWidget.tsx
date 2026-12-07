@@ -12,12 +12,12 @@ import { GHL_CHAT_WIDGET } from "@/lib/config/conversion";
 const LAUNCHER_STYLE = `
 .lc_text-widget--bubble{
   border-radius:10px !important;
-  background:linear-gradient(135deg,#188bf6 0%,#0b6bf2 100%) !important;
-  box-shadow:0 12px 28px -8px rgba(24,139,246,.55) !important;
+  background:linear-gradient(135deg,#5fe05f 0%,#27a827 100%) !important;
+  box-shadow:0 12px 28px -8px rgba(39,168,39,.55) !important;
   border:none !important;
 }
 .lc_text-widget--bubble .icon,
-.lc_text-widget--bubble svg{ color:#fff !important; fill:#fff !important; }
+.lc_text-widget--bubble svg{ color:#03101d !important; fill:#03101d !important; }
 .lc_text-widget--prompt{ display:none !important; }
 `;
 

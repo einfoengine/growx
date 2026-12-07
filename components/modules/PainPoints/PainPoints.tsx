@@ -38,7 +38,7 @@ export default async function PainPoints({
         {title}
         {moduleTitle && <ModuleTitle id="gw-pain-points-module-title">{moduleTitle}</ModuleTitle>}
 
-        <PainPointsCards cards={painData.cards} />
+        <PainPointsCards cards={painData.cards} endCta={painData.endCta} />
       </div>
     </section>
   );

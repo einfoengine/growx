@@ -19,8 +19,8 @@ export default function FooterLogo({ id }: { id?: string }) {
       >
         <defs>
           <linearGradient id="footer-logo-x" x1="0" y1="0" x2="0" y2="104" gradientUnits="userSpaceOnUse">
-            <stop offset="0.15" stopColor="#188bf6" />
-            <stop offset="0.86" stopColor="#3d4aff" />
+            <stop offset="0.15" stopColor="#37ca37" />
+            <stop offset="0.86" stopColor="#238f23" />
           </linearGradient>
         </defs>
       <path d="M136.007 74.4884C119.043 74.4884 105.967 61.0591 105.967 44.5669C105.967 28.1926 119.279 14.8811 136.007 14.8811C153.088 14.8811 165.928 28.3104 165.928 44.5669C165.928 61.0591 152.852 74.4884 136.007 74.4884ZM136.007 67.5381C148.611 67.5381 158.624 57.1716 158.624 44.6847C158.624 32.1978 148.611 21.8314 136.007 21.8314C123.284 21.8314 113.271 32.1978 113.271 44.6847C113.271 57.1716 123.284 67.5381 136.007 67.5381Z" fill="currentColor" />

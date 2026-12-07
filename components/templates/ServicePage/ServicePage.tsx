@@ -64,7 +64,7 @@ export default function ServicePage({ data }: Props) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button
                   id={`${data.id}-cta-primary`}
-                  label="Book a discovery call"
+                  label="Book a partner call"
                   href="#book"
                   icon={<ArrowRight size={15} />}
                 />
@@ -229,7 +229,7 @@ export default function ServicePage({ data }: Props) {
               align="center"
             />
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button label="Book a discovery call" href="#book" icon={<ArrowRight size={15} />} />
+              <Button label="Book a partner call" href="#book" icon={<ArrowRight size={15} />} />
               <Button label="View all services" href="/#gw-mod-services" variant="secondary" />
             </div>
           </div>

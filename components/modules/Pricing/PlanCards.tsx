@@ -159,7 +159,7 @@ function SplitFocus() {
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a
             href="#onboard-free"
-            className="cta-attention group inline-flex items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 font-heading text-sm font-semibold text-white transition-[filter] hover:brightness-110"
+            className="cta-attention group inline-flex items-center gap-2 rounded-full bg-gradient-cta px-6 py-3 font-heading text-sm font-semibold text-cta-fg transition-[filter] hover:brightness-110"
           >
             Join free
             <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />

@@ -1,0 +1,402 @@
+{
+  "id": "page-founder-presence",
+  "meta": {
+    "title": "Founder Presence",
+    "description": "growX builds and runs your personal brand and your agency's online presence: positioning, profiles, website, proof, content and campaigns, from about two hours a month of your time."
+  },
+  "hero": {
+    "id": "founder-presence-hero",
+    "eyebrow": {
+      "label": "For agency founders",
+      "href": "#gw-founder-presence-steps"
+    },
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Your clients know your work.\nDoes the market know "
+        },
+        {
+          "type": "highlight",
+          "value": "you"
+        },
+        {
+          "type": "text",
+          "value": "?"
+        }
+      ]
+    },
+    "tagline": "Founder Presence by growX",
+    "sub": "We build and run your personal brand and your agency's online presence: positioning, profiles, website, proof, content and campaigns. You give us about two hours a month. We do the rest, in your voice and under your name.",
+    "ctas": [
+      {
+        "id": "founder-presence-cta-audit",
+        "label": "Get a free presence audit",
+        "href": "#book",
+        "variant": "primary"
+      },
+      {
+        "id": "founder-presence-cta-how",
+        "label": "See how it works",
+        "href": "#gw-founder-presence-steps",
+        "variant": "ghost"
+      }
+    ],
+    "ctaNote": "Free audit, no commitment. You see the fixed scope and price before anything starts.",
+    "stats": [
+      {
+        "id": "founder-presence-stat-audit",
+        "label": "Free presence audit"
+      },
+      {
+        "id": "founder-presence-stat-time",
+        "label": "About 2 hours a month from you"
+      },
+      {
+        "id": "founder-presence-stat-voice",
+        "label": "Your voice, your name"
+      },
+      {
+        "id": "founder-presence-stat-team",
+        "label": "Same in-house team as client work"
+      }
+    ]
+  },
+  "platforms": [
+    "LinkedIn",
+    "YouTube",
+    "Facebook Groups",
+    "Instagram",
+    "Skool Communities",
+    "Google Business Profile",
+    "HighLevel Websites",
+    "Email Newsletter"
+  ],
+  "catalog": {
+    "id": "founder-presence-catalog",
+    "eyebrow": "What we build and run",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "You and your agency, "
+        },
+        {
+          "type": "highlight",
+          "value": "properly online."
+        }
+      ]
+    },
+    "sub": "Two halves of one presence: the founder people follow, and the agency they hire. We handle both.",
+    "items": [
+      {
+        "id": "fp-item-positioning",
+        "title": "Founder positioning",
+        "desc": "One clear topic you're known for, the audience you speak to, and the offer it leads to.",
+        "icon": "target"
+      },
+      {
+        "id": "fp-item-profiles",
+        "title": "Personal profiles",
+        "desc": "LinkedIn, YouTube, Facebook and Instagram profiles rewritten and designed to turn visits into conversations.",
+        "icon": "user-plus"
+      },
+      {
+        "id": "fp-item-content",
+        "title": "Content from one recording",
+        "desc": "One monthly session becomes short videos, posts and a newsletter, edited in your voice.",
+        "icon": "clapperboard"
+      },
+      {
+        "id": "fp-item-social",
+        "title": "Social management",
+        "desc": "A monthly calendar you approve once, then written, designed, scheduled and published for you.",
+        "icon": "share-2"
+      },
+      {
+        "id": "fp-item-website",
+        "title": "Agency website",
+        "desc": "A fast HighLevel site with a clear offer, booking calendar and tracking, kept up to date every month.",
+        "icon": "code"
+      },
+      {
+        "id": "fp-item-proof",
+        "title": "Proof assets",
+        "desc": "Case studies, reviews and before-and-after write-ups built from your real client results.",
+        "icon": "pen-tool"
+      },
+      {
+        "id": "fp-item-local",
+        "title": "Google Business Profile",
+        "desc": "A complete, active profile with posts, photos and a steady review request flow.",
+        "icon": "search"
+      },
+      {
+        "id": "fp-item-campaigns",
+        "title": "Campaigns",
+        "desc": "Email to your list and seasonal offers that bring old leads and past clients back.",
+        "icon": "funnel"
+      }
+    ]
+  },
+  "pains": {
+    "id": "founder-presence-pains",
+    "eyebrow": "The founder's blind spot",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Great at client work. "
+        },
+        {
+          "type": "highlight",
+          "value": "Invisible"
+        },
+        {
+          "type": "text",
+          "value": " online."
+        }
+      ]
+    },
+    "sub": "Busy founders rarely lack results. They lack the time to show them, so prospects judge them on what little they can find.",
+    "cards": [
+      {
+        "id": "fp-pain-founder",
+        "icon": "user-x",
+        "title": "Nobody knows the founder",
+        "blurb": "Prospects buy from people. Your profiles say little about you, so the trust has to start from zero on every call.",
+        "points": [
+          "Bare or outdated personal profiles",
+          "No point of view people can follow",
+          "Referrals that can't find you online"
+        ]
+      },
+      {
+        "id": "fp-pain-agency",
+        "icon": "trending-down",
+        "title": "A website that undersells you",
+        "blurb": "Built when the agency started and never updated. It no longer matches what you sell or who you sell to.",
+        "points": [
+          "Offer and niche that drifted years ago",
+          "No case studies, or old ones",
+          "No tracking on where calls come from"
+        ]
+      },
+      {
+        "id": "fp-pain-content",
+        "icon": "clock",
+        "title": "Posting that stopped",
+        "blurb": "Content is the first thing to go when client work gets busy. Then every profile looks inactive.",
+        "points": [
+          "Last post months ago",
+          "Google profile half filled in",
+          "Old leads going cold with no nurture"
+        ]
+      }
+    ]
+  },
+  "audience": {
+    "id": "founder-presence-audience",
+    "eyebrow": "Who it's for",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Built for founders who "
+        },
+        {
+          "type": "highlight",
+          "value": "already deliver."
+        }
+      ]
+    },
+    "sub": "Three starting points, one system. The audit tells you which one you're at.",
+    "cards": [
+      {
+        "id": "fp-aud-established",
+        "label": "Most common",
+        "icon": "bar-chart-3",
+        "title": "Established, under-marketed",
+        "blurb": "A steady agency with real results, and a presence that hasn't kept up.",
+        "points": [
+          "Rebuild the website and proof",
+          "Restart consistent content",
+          "Keep it running monthly"
+        ]
+      },
+      {
+        "id": "fp-aud-brand",
+        "label": "Personal brand",
+        "icon": "headset",
+        "title": "Ready to be a known name",
+        "blurb": "You have the know-how and the opinions. You want to be the founder people follow.",
+        "points": [
+          "Sharp founder positioning",
+          "Video-first content plan",
+          "Show up where agency owners gather"
+        ]
+      },
+      {
+        "id": "fp-aud-starter",
+        "label": "Starter",
+        "icon": "wrench",
+        "title": "Small or new agency",
+        "blurb": "A fixed starter package to look established from day one, without a monthly commitment.",
+        "points": [
+          "Website and booking set up",
+          "Profiles completed",
+          "A launch content batch"
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "id": "founder-presence-steps",
+    "eyebrow": "How it works",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Audit. Fix. "
+        },
+        {
+          "type": "highlight",
+          "value": "Keep it running."
+        }
+      ]
+    },
+    "sub": "Three fixed-scope steps. Take the first one free, and stop after any of them.",
+    "cards": [
+      {
+        "id": "fp-step-audit",
+        "label": "Step 01",
+        "icon": "search",
+        "title": "Free presence audit",
+        "blurb": "We score you and your agency across the places prospects look, then hand you the three fixes that matter most.",
+        "points": [
+          "Personal profiles and content",
+          "Website, offer and proof",
+          "Google profile and reviews"
+        ]
+      },
+      {
+        "id": "fp-step-fix",
+        "label": "Step 02",
+        "icon": "code",
+        "title": "Fix sprint",
+        "blurb": "A one-off, fixed-scope rebuild of what the audit found, signed off by you piece by piece.",
+        "points": [
+          "Positioning and profiles rewritten",
+          "Website refreshed on HighLevel",
+          "Case studies and tracking set up"
+        ]
+      },
+      {
+        "id": "fp-step-monthly",
+        "label": "Step 03",
+        "icon": "link-2",
+        "title": "Monthly presence plan",
+        "blurb": "Optional. We keep you and your agency visible every month, with a report on what it's doing.",
+        "points": [
+          "Content from one recording",
+          "Social, website and campaigns",
+          "Monthly numbers report"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "id": "founder-presence-faq",
+    "eyebrow": "Common questions",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Asked before "
+        },
+        {
+          "type": "highlight",
+          "value": "every audit."
+        }
+      ]
+    },
+    "sub": "What founders ask before handing us their name and their brand.",
+    "items": [
+      {
+        "id": "fp-faq-time",
+        "question": "How much of my time does this take?",
+        "answer": "About two hours a month on the monthly plan: one 60 to 90 minute recording session and a calendar approval. The fix sprint needs a kickoff call and your sign-off on each piece. Everything else is done for you."
+      },
+      {
+        "id": "fp-faq-camera",
+        "question": "Do I have to be on camera?",
+        "answer": "For a personal brand, yes. People follow people, and video is where trust builds fastest. If you'd rather not, we focus on your agency's presence and written content instead, and tell you honestly what that changes."
+      },
+      {
+        "id": "fp-faq-results",
+        "question": "Do you guarantee more leads?",
+        "answer": "No. We commit to the work: a clear position, profiles and a website that convert, proof prospects can read, and consistent content. Leads also depend on your offer, outreach and sales, and a personal brand takes months, not weeks. Every month you get a report on enquiries, booked calls and reach, so you judge the work on real numbers."
+      },
+      {
+        "id": "fp-faq-price",
+        "question": "How is it priced?",
+        "answer": "Every package has a fixed scope and a fixed price, shown in your audit before you commit. Nothing starts until you approve it, and the monthly plan has no lock-in."
+      },
+      {
+        "id": "fp-faq-voice",
+        "question": "Will it sound like me?",
+        "answer": "Yes. Everything starts from your own words in the monthly recording, and nothing goes live without your approval. No growX mark appears anywhere."
+      },
+      {
+        "id": "fp-faq-clients",
+        "question": "Can you publish my client results?",
+        "answer": "Only with your clients' permission, or with names removed. We draft the case studies; you decide what gets published."
+      },
+      {
+        "id": "fp-faq-missed",
+        "question": "What if I miss a recording session?",
+        "answer": "We pause the content that depends on it rather than invent posts in your voice. Website upkeep, scheduling of approved posts and reporting carry on."
+      },
+      {
+        "id": "fp-faq-partner",
+        "question": "Do I need to be a fulfillment partner?",
+        "answer": "No. Founder Presence works on its own. If you also send us client work, the same team and account manager handle both."
+      }
+    ]
+  },
+  "closing": {
+    "id": "founder-presence-closing",
+    "eyebrow": "Ready when you are",
+    "headline": {
+      "parts": [
+        {
+          "type": "text",
+          "value": "Get seen. Get "
+        },
+        {
+          "type": "highlight",
+          "value": "chosen"
+        },
+        {
+          "type": "text",
+          "value": "."
+        }
+      ]
+    },
+    "sub": "Start with a free presence audit of you and your agency. You get the three fixes that matter most, with a fixed scope and price, before anything starts.",
+    "ctas": [
+      {
+        "id": "founder-presence-closing-audit",
+        "label": "Get a free presence audit",
+        "href": "#book",
+        "variant": "primary"
+      },
+      {
+        "id": "founder-presence-closing-services",
+        "label": "See fulfillment services",
+        "href": "/services",
+        "variant": "ghost"
+      }
+    ]
+  }
+}

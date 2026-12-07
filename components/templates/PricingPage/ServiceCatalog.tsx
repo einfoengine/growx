@@ -30,10 +30,10 @@ export default function ServiceCatalog() {
             { type: "text", value: "Add the " },
             { type: "highlight", value: "services you sell." },
           ]}
-          sub="Every service carries one fixed price. Add what you need to your cart and the calculator below shows what it costs and what you save."
+          sub="Every service carries one fixed price. Add what you need to your cart and the calculator below shows your total."
         />
 
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 flex flex-wrap justify-center gap-5 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.625rem)] lg:[&>*]:w-[calc(33.333%-0.834rem)]">
           {PRICING_SERVICES.map((s, i) => {
             const inCart = hasService(s.slug);
             return (
@@ -75,7 +75,7 @@ export default function ServiceCatalog() {
                   className={`mt-auto inline-flex w-full items-center justify-center gap-1.5 rounded-full px-5 py-2.5 font-heading text-sm font-semibold transition ${
                     inCart
                       ? "border-2 border-[#03101d] bg-ghl-green text-[#03101d] hover:opacity-90"
-                      : "bg-gradient-brand text-white hover:opacity-90"
+                      : "bg-gradient-cta text-cta-fg hover:opacity-90"
                   }`}
                 >
                   {inCart ? (
@@ -95,7 +95,7 @@ export default function ServiceCatalog() {
 
         <p className="mt-10 flex items-center justify-center gap-2 text-sm text-muted">
           <ArrowDown size={15} className="text-brand" aria-hidden="true" />
-          See your estimate and savings below
+          See your estimate below
         </p>
       </div>
     </section>

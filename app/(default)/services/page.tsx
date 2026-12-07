@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FounderPresenceBand from "@/components/modules/FounderPresenceBand/FounderPresenceBand";
 import {
   ArrowRight,
     Check,
@@ -158,6 +159,8 @@ export default async function ServicesOverviewRoute() {
           </ScrollFadeIn>
         </div>
       </section>
+
+      <FounderPresenceBand />
 
       {/* ── Bottom CTA ── */}
       <section

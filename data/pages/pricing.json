@@ -55,7 +55,7 @@
       {
         "id": "pricing-faq-delivery",
         "question": "What are your delivery times?",
-        "answer": "Every service carries a fixed SLA that you see before you order, so the timeline is set upfront rather than quoted after. Most work turns around in days, and higher tiers move to the front of the queue with reserved capacity."
+        "answer": "Every service carries a fixed SLA that you see before you order, so the timeline is set upfront rather than quoted after. Websites take 2 to 4 weeks, funnels 3 to 5 and videos 2 to 4, depending on the pace you pick. Higher tiers move to the front of the queue with reserved capacity."
       },
       {
         "id": "pricing-faq-highlevel",
@@ -113,10 +113,9 @@
     {
       "slug": "website",
       "icon": "code",
-      "unitPrice": 750,
       "unit": "page",
       "unitLabel": "Pages",
-      "minQty": 3,
+      "minQty": 5,
       "maxQty": 20,
       "qtyStep": 1,
       "billing": "one-off",
@@ -204,7 +203,6 @@
     {
       "slug": "seo-aeo",
       "icon": "search",
-      "unitPrice": 400,
       "unit": "keyword cluster",
       "unitLabel": "Keyword Clusters",
       "minQty": 1,
@@ -289,7 +287,6 @@
     {
       "slug": "social",
       "icon": "share-2",
-      "unitPrice": 350,
       "unit": "platform",
       "unitLabel": "Platforms",
       "minQty": 1,
@@ -386,7 +383,6 @@
     {
       "slug": "content",
       "icon": "pen-tool",
-      "unitPrice": 250,
       "unit": "piece",
       "unitLabel": "Pieces",
       "minQty": 1,
@@ -474,7 +470,6 @@
     {
       "slug": "ppc",
       "icon": "target",
-      "unitPrice": 800,
       "unit": "channel",
       "unitLabel": "Ad Channels",
       "minQty": 1,
@@ -565,7 +560,6 @@
     {
       "slug": "funnels",
       "icon": "funnel",
-      "unitPrice": 1500,
       "unit": "funnel",
       "unitLabel": "Funnels",
       "minQty": 1,
@@ -621,7 +615,7 @@
           "label": "Preferred platform",
           "type": "select",
           "options": [
-            "GoHighLevel",
+            "HighLevel",
             "ClickFunnels",
             "Webflow + Stripe",
             "WordPress / WooCommerce",
@@ -658,7 +652,6 @@
     {
       "slug": "video-production",
       "icon": "clapperboard",
-      "unitPrice": 1200,
       "unit": "video",
       "unitLabel": "Videos",
       "minQty": 1,
@@ -739,7 +732,6 @@
     {
       "slug": "video-editing",
       "icon": "film",
-      "unitPrice": 150,
       "unit": "video",
       "unitLabel": "Videos / month",
       "minQty": 4,
@@ -824,7 +816,6 @@
     {
       "slug": "highlevel",
       "icon": "terminal",
-      "unitPrice": 500,
       "unit": "account",
       "unitLabel": "Client accounts",
       "minQty": 1,

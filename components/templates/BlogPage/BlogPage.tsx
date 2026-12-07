@@ -85,7 +85,7 @@ export default function BlogPage({ content }: { content: BlogContent }) {
 
           {/* Rest — grid */}
           {rest.length > 0 && (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-6 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.75rem)] lg:[&>*]:w-[calc(33.333%-1rem)]">
               {rest.map((post) => (
                 <BlogCard key={post.id} post={post} />
               ))}
@@ -109,7 +109,7 @@ export default function BlogPage({ content }: { content: BlogContent }) {
             align="center"
           />
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button label="Book a discovery call" href="#book" icon={<ArrowRight size={15} />} darkBg />
+            <Button label="Book a partner call" href="#book" icon={<ArrowRight size={15} />} darkBg />
             <Button label="View pricing" href="/pricing" variant="secondary" darkBg />
           </div>
         </div>

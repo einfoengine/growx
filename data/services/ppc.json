@@ -79,7 +79,7 @@
   "landing": {
     "hero": {
       "stats": [
-        { "id": "st-ppc-1", "label": "$800 per channel, monthly" },
+        { "id": "st-ppc-1", "label": "$350 per channel, monthly" },
         { "id": "st-ppc-2", "label": "Google, Meta, TikTok & more" },
         { "id": "st-ppc-3", "label": "No markup on ad spend" },
         { "id": "st-ppc-4", "label": "Month-to-month available" }
@@ -246,8 +246,6 @@
         ]
       },
       "sub": "One flat management fee per ad channel, billed monthly. Your client's spend goes to the platforms untouched — and your margin renews every month.",
-      "markupOptions": [1.5, 2, 3],
-      "defaultMarkup": 2,
       "guarantees": [
         {
           "id": "g-ppc-1",
@@ -270,7 +268,7 @@
           "description": "Month-to-month is a real option, not a teaser. Commitment discounts are there when you want them."
         }
       ],
-      "note": "Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
+      "note": "Prices shown are standard rates. Standard partners save 10% and VIP partners 15% on every order. Not ready to talk? Create a free partner account and browse the whole catalog at your own pace."
     },
     "differentiators": {
       "eyebrow": "Why growX",

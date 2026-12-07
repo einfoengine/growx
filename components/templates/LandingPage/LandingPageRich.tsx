@@ -9,7 +9,6 @@ import Portfolio from "@/components/modules/Portfolio/Portfolio";
 import ServicePricing from "@/components/modules/ServicePricing/ServicePricing";
 import ProcessJourney from "@/components/modules/ProcessJourney/ProcessJourney";
 import Testimonials from "@/components/modules/Testimonials/Testimonials";
-import TrustedBy from "@/components/modules/TrustedBy/TrustedBy";
 import PricingPlans from "@/components/modules/Pricing";
 import Comparison from "@/components/modules/Comparison";
 import Faq from "@/components/modules/Faq";
@@ -211,7 +210,7 @@ export default async function LandingPageRich({ data }: Props) {
           deliverable in the home catalog's exact bordered diamond-node grid. */}
       <ServicesCatalog data={deliverablesData} />
 
-      {/* 4 — Agitate: the real cost of reselling without a bench — the home
+      {/* 4 — Agitate: the real cost of selling without a delivery bench — the home
           problems section, fed with this service's pains. */}
       {painsData && landing.pains && (
         <GrowthPillars
@@ -280,7 +279,7 @@ export default async function LandingPageRich({ data }: Props) {
       {/* 7 — Mechanics: the same how-it-works section the home page uses. */}
       <ProcessJourney />
 
-      {/* 8-10 — The home trust cluster, in home order: quotes → logo wall →
+      {/* 8-10 — The home trust cluster, in home order: quotes →
           lineage. The offer below lands on maximum credibility. */}
       <Testimonials
         title={
@@ -292,7 +291,6 @@ export default async function LandingPageRich({ data }: Props) {
           />
         }
       />
-      <TrustedBy />
       <SisterBrands />
 
       {/* 11 — The membership packages: what paid members get on every order,

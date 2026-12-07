@@ -42,7 +42,7 @@ export default async function LandingPageClassic({ data }: Props) {
     ctas: [
       {
         id: `${data.id}-cta-book`,
-        label: "Book a discovery call",
+        label: "Book a partner call",
         href: "#book",
         variant: "primary",
       },

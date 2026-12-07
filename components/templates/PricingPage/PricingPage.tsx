@@ -20,7 +20,7 @@ type Props = {
 const TIER_KEY: Record<string, TierKey> = { Free: "free", Standard: "standard", VIP: "vip" };
 
 /** /pricing, focused on the transaction: the plans, the service catalog with
- *  add-to-cart, an estimate-and-savings calculator, a booking calendar, and a
+ *  add-to-cart, an estimate calculator, a booking calendar, and a
  *  free-signup close. Non-pricing sections (how it works, testimonials, etc.)
  *  live on other pages. */
 export default async function PricingPage({ pageData }: Props) {
@@ -71,7 +71,7 @@ export default async function PricingPage({ pageData }: Props) {
       {/* Service catalog with add-to-cart */}
       <ServiceCatalog />
 
-      {/* Estimate, savings, and checkout */}
+      {/* Estimate and checkout */}
       <EstimateCalculator plans={plans} />
 
       {/* Purchase-mechanics objections, answered before the ask */}

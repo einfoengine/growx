@@ -114,8 +114,6 @@ export default function ServicePricing({ config, content, title, moduleTitle }: 
           <ScrollFadeIn delay={0.3}>
             <MarginCalculator
               config={config}
-              markupOptions={content.markupOptions}
-              defaultMarkup={content.defaultMarkup}
             />
           </ScrollFadeIn>
         </div>

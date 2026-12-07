@@ -5,6 +5,7 @@ import { getHeader, getServices } from "@/lib/content";
 import MobileMenu from "./MobileMenu";
 import HeaderShell from "./HeaderShell";
 import ServicesMegaMenu from "./ServicesMegaMenu";
+import FoundersMenu from "./FoundersMenu";
 import PortalLoginLink from "./PortalLoginLink";
 import ThemeToggle from "@/components/elements/ThemeToggle";
 
@@ -33,7 +34,9 @@ export default async function Header() {
         >
           <ul className="flex items-center gap-5 xl:gap-8">
             {data.nav.map((item) =>
-              item.children ? (
+              item.featured ? (
+                <FoundersMenu key={item.id} item={item} />
+              ) : item.children ? (
                 <ServicesMegaMenu key={item.id} item={item} services={services} />
               ) : (
                 <li key={item.id}>
@@ -71,7 +74,7 @@ export default async function Header() {
               href={data.cta.href}
               // The site's one main action ("Join free"): the only brand-filled
               // control in the bar.
-              className="group inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-gradient-brand px-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-[filter] hover:brightness-110"
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-gradient-cta px-4 text-sm font-semibold text-cta-fg shadow-lg shadow-black/10 transition-[filter] hover:brightness-110"
             >
               <Handshake
                 size={17}

@@ -29,8 +29,8 @@ export type ServicesCatalogData = {
 // group so the card can carry its label and the group's colour.
 /** Catalog card number → pricing slug, for the "from" price on each card. */
 const PRICE_SLUG: Record<string, string> = {
-  S01: "websites-funnels",
-  S02: "websites-funnels",
+  S01: "website",
+  S02: "funnels",
   S03: "seo-aeo",
   S04: "meta-ppc",
   S05: "content",
@@ -45,7 +45,7 @@ const PRICE_SLUG: Record<string, string> = {
 function fromPrice(n: string): string | null {
   const svc = getService(PRICE_SLUG[n] ?? "");
   if (!svc) return null;
-  const suffix = svc.unit ? ` ${svc.unit}` : svc.billing === "monthly" ? "/mo" : "";
+  const suffix = `${svc.unit ? ` ${svc.unit}` : ""}${svc.billing === "monthly" ? "/mo" : ""}`;
   return `From $${svc.price.toLocaleString("en-US")}${suffix}`;
 }
 
@@ -107,7 +107,7 @@ export default function ServicesCatalog({
 
         {/* Every service in one view: ink cards with a tri-colour icon tile. */}
         <ScrollFadeIn delay={0.2}>
-          <ul className="mt-0 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <ul className={`mt-0 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 ${data && data.items.length % 4 !== 0 && data.items.length % 3 === 0 ? "" : "lg:grid-cols-4"}`}>
             {data
               ? data.items.map((item, i) => {
                   const Icon = SERVICE_ICON_BY_KEY[item.icon];

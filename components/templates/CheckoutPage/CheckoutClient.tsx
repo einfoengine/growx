@@ -39,7 +39,7 @@ export default function CheckoutClient({ plans }: { plans: PlanInfo[] }) {
     <section id="tpl-checkout-client" className="relative isolate min-h-[70vh] bg-background">
       <div className="container-1200 pb-24 pt-32 sm:pt-36">
         <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Your order</h1>
+          <h1 className={`text-3xl font-bold tracking-tight text-foreground sm:text-4xl ${isEmpty ? "text-center" : ""}`}>Your plan estimate</h1>
 
           {isEmpty ? (
             <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-border bg-surface px-6 py-16 text-center">
@@ -121,24 +121,18 @@ export default function CheckoutClient({ plans }: { plans: PlanInfo[] }) {
                   <dl className="space-y-2 text-sm">
                     {est.oneOffWithUs > 0 && (
                       <div className="flex justify-between">
-                        <dt className="text-muted">One-off today</dt>
+                        <dt className="text-muted">Estimated one-off</dt>
                         <dd className="font-mono font-semibold text-foreground">{usd(est.oneOffWithUs)}</dd>
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <dt className="text-muted">Monthly</dt>
+                      <dt className="text-muted">Estimated monthly</dt>
                       <dd className="font-mono font-semibold text-foreground">{usd(est.monthlyWithUs)}/mo</dd>
                     </div>
-                    {est.yearOneSavings > 0 && (
-                      <div className="flex justify-between border-t border-border pt-2">
-                        <dt className="font-semibold text-brand">Year-one saving</dt>
-                        <dd className="font-mono font-semibold text-brand">{usd(est.yearOneSavings)}</dd>
-                      </div>
-                    )}
                   </dl>
 
                   <button onClick={complete} className="btn btn-primary mt-6 w-full">
-                    Complete signup
+                    Request this plan
                     <ArrowRight size={16} className="ml-1.5" aria-hidden="true" />
                   </button>
                   <Link href="#book" className="btn btn-secondary mt-3 w-full">
@@ -146,8 +140,8 @@ export default function CheckoutClient({ plans }: { plans: PlanInfo[] }) {
                   </Link>
                   <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
                     <Check size={14} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
-                    Signing up is free. You confirm and pay for each order inside the
-                    partner portal, never before.
+                    Nothing is charged here. Signing up is free, and you confirm and pay
+                    for each order inside the partner portal, never before.
                   </p>
                   {planInfo && planInfo.features[0] && (
                     <p className="mt-3 text-xs text-muted">{planInfo.features[0]}</p>
